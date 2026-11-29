@@ -1,0 +1,41 @@
+# Dönem Projesi 049 — Sonuç Bildirmeyen Klinik Araştırmalar · Çalışma Planı
+
+Roller: **Claude** = planlama, prompt, kontrol/test · **Gemini (Antigravity)** = geliştirme · **Kullanıcı** = son testler.
+Her adımın sonunda Gemini `durum/adim-XX.md` dosyasına özet yazar; Claude kontrol eder, onaylarsa sonraki prompt verilir.
+
+## Sabit kararlar
+- Ortam: yerel Windows · Python 3.11 (.venv) · PySpark 3.5.3 + delta-spark 3.2.1 · Java 17 · PyTorch CUDA (RTX 4050 6 GB)
+- Dil: Türkçe (kod yorumları, rapor, sunum) · Rapor: Word (.docx) · Sunum: PowerPoint (.pptx) · Demo: Streamlit · GitHub'a yüklenecek
+- Veri: ClinicalTrials.gov API v2, `fields=protocolSection,derivedSection,hasResults` (resultsSection çekilmez → disk küçük)
+
+## Hedef değişken
+- `kayboldu = 1`: overallStatus ∈ {TERMINATED, WITHDRAWN, SUSPENDED} **veya** (COMPLETED ve hasResults = false)
+- `kayboldu = 0`: COMPLETED ve hasResults = true
+- Üç sınıflı alternatif: {erken_sonlanma, sonuçsuz_tamamlanma, bildirildi}
+- **Olgunluk filtresi:** birincil tamamlanma tarihi ≤ bugün − 3 yıl (sağ sansür önlemi); yalnız INTERVENTIONAL çalışmalar
+
+## Sızıntı kuralı (zorlu görev)
+Yasak alanlar: overallStatus, whyStopped, lastUpdatePostDate, resultsFirstPostDate, gerçekleşen (ACTUAL) tarih ve katılımcı sayıları, referencesModule.
+Dikkat: API **güncel** kaydı verir, kayıt anını değil. `enrollmentInfo.count` WITHDRAWN için ACTUAL=0 → ağır sızıntı; yalnız ESTIMATED tipinde kullanılabilir ya da hiç kullanılmaz. Eğitim/test ayrımı zamansal (kayıt yılına göre).
+
+## Adımlar
+| # | Adım | Çıktı |
+|---|---|---|
+| 0 | Ortam kurulumu + duman testi + git init | .venv, requirements.txt, scripts/00_ortam_testi.py |
+| 1 | Veri alma (sayfalı, devam ettirilebilir) | data/raw/*.jsonl.gz, sayım = API countTotal |
+| 2 | Bronze → Silver Delta (studies, sites, interventions, conditions, sponsors) | data/delta/*, veri kalite raporu |
+| 3 | Etiket + olgunluk + sızıntısız özellik tablosu (Gold) | data/delta/gold_features |
+| 4 | Betimsel analiz + HLL (ülke×faz×yıl, approx_count_distinct) | reports/figures |
+| 5 | MinHash-LSH kurum eşleştirme (Türkiye merkezleri) | kurum_eslesme tablosu, örnek doğrulama |
+| 6 | MLlib sınıflandırma, zamansal ayrım, sızıntılı vs sızıntısız karşılaştırma | metrikler (ROC-AUC, PR-AUC) |
+| 7 | Çürütme: "endüstri sonucu daha çok saklar" — faz + hastalık alanı kontrollü | tabakalı oranlar, kontrollü regresyon |
+| 8 | Türkiye köprüsü: TR vs dünya, OpenAlex NCT eşleştirmesi, TİTCK (en iyi çaba) | TR raporu |
+| 9 | PubMedBERT ince ayar (30–50 bin örneklem) + ablasyon (yapısal / yapısal+metin) | models/, ablasyon tablosu |
+| 10 | Streamlit demo | app/ |
+| 11 | Word rapor, PowerPoint sunum, README, GitHub | docs/ |
+
+## Klasör yapısı
+```
+donem-projesi-049/
+  scripts/   data/raw  data/delta   models/   reports/figures   app/   docs/   durum/
+```

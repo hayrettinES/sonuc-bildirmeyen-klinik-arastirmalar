@@ -1,0 +1,30 @@
+# Sonuç Bildirmeyen Klinik Araştırmalar — Sabitlenmiş Python Bağımlılıkları
+# Python 3.11.9 (.venv)
+#
+# NOT: PyTorch CUDA 12.4 sürümü ayrı olarak aşağıdaki komutla kurulmalıdır:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# (Kurulu sürüm: torch==2.6.0+cu124)
+
+# Büyük Veri & Delta Lake
+pyspark==3.5.3
+delta-spark==3.2.1
+
+# Veri İşleme, İstatistik ve Görselleştirme
+pandas==3.1.1
+pyarrow==26.0.1
+requests==2.34.2
+tqdm==4.70.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# NLP / BiomedBERT
+transformers==5.24.1
+datasets==5.2.0
+accelerate==1.16.0
+
+# Uygulama ve Raporlama
+streamlit==1.67.0
+python-docx==1.2.0
+python-pptx==1.0.2
