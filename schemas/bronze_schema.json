@@ -1,0 +1,1739 @@
+{
+  "fields": [
+    {
+      "metadata": {},
+      "name": "derivedSection",
+      "nullable": true,
+      "type": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "conditionBrowseModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "ancestors",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "id",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "term",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "meshes",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "id",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "term",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "interventionBrowseModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "ancestors",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "id",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "term",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "meshes",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "id",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "term",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "miscInfoModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "removedCountries",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": "string",
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "submissionTracking",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "estimatedResultsFirstSubmitDate",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "firstMcpInfo",
+                        "nullable": true,
+                        "type": {
+                          "fields": [
+                            {
+                              "metadata": {},
+                              "name": "postDateStruct",
+                              "nullable": true,
+                              "type": {
+                                "fields": [
+                                  {
+                                    "metadata": {},
+                                    "name": "date",
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "metadata": {},
+                                    "name": "type",
+                                    "nullable": true,
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "struct"
+                              }
+                            }
+                          ],
+                          "type": "struct"
+                        }
+                      },
+                      {
+                        "metadata": {},
+                        "name": "submissionInfos",
+                        "nullable": true,
+                        "type": {
+                          "containsNull": true,
+                          "elementType": {
+                            "fields": [
+                              {
+                                "metadata": {},
+                                "name": "mcpReleaseN",
+                                "nullable": true,
+                                "type": "long"
+                              },
+                              {
+                                "metadata": {},
+                                "name": "releaseDate",
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              {
+                                "metadata": {},
+                                "name": "resetDate",
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              {
+                                "metadata": {},
+                                "name": "unreleaseDate",
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              {
+                                "metadata": {},
+                                "name": "unreleaseDateUnknown",
+                                "nullable": true,
+                                "type": "boolean"
+                              }
+                            ],
+                            "type": "struct"
+                          },
+                          "type": "array"
+                        }
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "versionHolder",
+                  "nullable": true,
+                  "type": "string"
+                }
+              ],
+              "type": "struct"
+            }
+          }
+        ],
+        "type": "struct"
+      }
+    },
+    {
+      "metadata": {},
+      "name": "hasResults",
+      "nullable": true,
+      "type": "boolean"
+    },
+    {
+      "metadata": {},
+      "name": "protocolSection",
+      "nullable": true,
+      "type": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "armsInterventionsModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "armGroups",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "description",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "interventionNames",
+                          "nullable": true,
+                          "type": {
+                            "containsNull": true,
+                            "elementType": "string",
+                            "type": "array"
+                          }
+                        },
+                        {
+                          "metadata": {},
+                          "name": "label",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "type",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "interventions",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "armGroupLabels",
+                          "nullable": true,
+                          "type": {
+                            "containsNull": true,
+                            "elementType": "string",
+                            "type": "array"
+                          }
+                        },
+                        {
+                          "metadata": {},
+                          "name": "description",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "name",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "otherNames",
+                          "nullable": true,
+                          "type": {
+                            "containsNull": true,
+                            "elementType": "string",
+                            "type": "array"
+                          }
+                        },
+                        {
+                          "metadata": {},
+                          "name": "type",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "conditionsModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "conditions",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": "string",
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "keywords",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": "string",
+                    "type": "array"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "contactsLocationsModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "centralContacts",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "email",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "name",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "phone",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "phoneExt",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "role",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "locations",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "city",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "contacts",
+                          "nullable": true,
+                          "type": {
+                            "containsNull": true,
+                            "elementType": {
+                              "fields": [
+                                {
+                                  "metadata": {},
+                                  "name": "email",
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                {
+                                  "metadata": {},
+                                  "name": "name",
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                {
+                                  "metadata": {},
+                                  "name": "phone",
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                {
+                                  "metadata": {},
+                                  "name": "phoneExt",
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                {
+                                  "metadata": {},
+                                  "name": "role",
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              ],
+                              "type": "struct"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        {
+                          "metadata": {},
+                          "name": "country",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "facility",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "geoPoint",
+                          "nullable": true,
+                          "type": {
+                            "fields": [
+                              {
+                                "metadata": {},
+                                "name": "lat",
+                                "nullable": true,
+                                "type": "double"
+                              },
+                              {
+                                "metadata": {},
+                                "name": "lon",
+                                "nullable": true,
+                                "type": "double"
+                              }
+                            ],
+                            "type": "struct"
+                          }
+                        },
+                        {
+                          "metadata": {},
+                          "name": "state",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "status",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "zip",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "overallOfficials",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "affiliation",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "name",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "role",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "descriptionModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "briefSummary",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "detailedDescription",
+                  "nullable": true,
+                  "type": "string"
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "designModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "bioSpec",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "description",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "retention",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "designInfo",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "allocation",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "interventionModel",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "interventionModelDescription",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "maskingInfo",
+                        "nullable": true,
+                        "type": {
+                          "fields": [
+                            {
+                              "metadata": {},
+                              "name": "masking",
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            {
+                              "metadata": {},
+                              "name": "maskingDescription",
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            {
+                              "metadata": {},
+                              "name": "whoMasked",
+                              "nullable": true,
+                              "type": {
+                                "containsNull": true,
+                                "elementType": "string",
+                                "type": "array"
+                              }
+                            }
+                          ],
+                          "type": "struct"
+                        }
+                      },
+                      {
+                        "metadata": {},
+                        "name": "observationalModel",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "primaryPurpose",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "timePerspective",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "enrollmentInfo",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "count",
+                        "nullable": true,
+                        "type": "long"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "expandedAccessTypes",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "individual",
+                        "nullable": true,
+                        "type": "boolean"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "intermediate",
+                        "nullable": true,
+                        "type": "boolean"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "treatment",
+                        "nullable": true,
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "nPtrsToThisExpAccNctId",
+                  "nullable": true,
+                  "type": "long"
+                },
+                {
+                  "metadata": {},
+                  "name": "patientRegistry",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "phases",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": "string",
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "studyType",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "targetDuration",
+                  "nullable": true,
+                  "type": "string"
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "eligibilityModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "eligibilityCriteria",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "genderBased",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "genderDescription",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "healthyVolunteers",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "maximumAge",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "minimumAge",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "samplingMethod",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "sex",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "stdAges",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": "string",
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "studyPopulation",
+                  "nullable": true,
+                  "type": "string"
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "identificationModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "acronym",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "briefTitle",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "nctId",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "nctIdAliases",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": "string",
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "officialTitle",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "orgStudyIdInfo",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "id",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "link",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "organization",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "class",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "fullName",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "secondaryIdInfos",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "domain",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "id",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "link",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "type",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "ipdSharingStatementModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "accessCriteria",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "description",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "infoTypes",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": "string",
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "ipdSharing",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "timeFrame",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "url",
+                  "nullable": true,
+                  "type": "string"
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "outcomesModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "otherOutcomes",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "description",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "measure",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "timeFrame",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "primaryOutcomes",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "description",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "measure",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "timeFrame",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "secondaryOutcomes",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "description",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "measure",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "timeFrame",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "oversightModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "fdaaa801Violation",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "isFdaRegulatedDevice",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "isFdaRegulatedDrug",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "isPpsd",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "isUnapprovedDevice",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "isUsExport",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "oversightHasDmc",
+                  "nullable": true,
+                  "type": "boolean"
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "referencesModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "availIpds",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "comment",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "id",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "type",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "url",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "references",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "citation",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "pmid",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "retractions",
+                          "nullable": true,
+                          "type": {
+                            "containsNull": true,
+                            "elementType": {
+                              "fields": [
+                                {
+                                  "metadata": {},
+                                  "name": "pmid",
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                {
+                                  "metadata": {},
+                                  "name": "source",
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              ],
+                              "type": "struct"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        {
+                          "metadata": {},
+                          "name": "type",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "seeAlsoLinks",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "label",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "url",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "sponsorCollaboratorsModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "collaborators",
+                  "nullable": true,
+                  "type": {
+                    "containsNull": true,
+                    "elementType": {
+                      "fields": [
+                        {
+                          "metadata": {},
+                          "name": "class",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        {
+                          "metadata": {},
+                          "name": "name",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      ],
+                      "type": "struct"
+                    },
+                    "type": "array"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "leadSponsor",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "class",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "name",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "responsibleParty",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "investigatorAffiliation",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "investigatorFullName",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "investigatorTitle",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "oldNameTitle",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "oldOrganization",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "statusModule",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "completionDateStruct",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "date",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "delayedPosting",
+                  "nullable": true,
+                  "type": "boolean"
+                },
+                {
+                  "metadata": {},
+                  "name": "dispFirstPostDateStruct",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "date",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "dispFirstSubmitDate",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "dispFirstSubmitQcDate",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "expandedAccessInfo",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "hasExpandedAccess",
+                        "nullable": true,
+                        "type": "boolean"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "nctId",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "statusForNctId",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "lastKnownStatus",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "lastUpdatePostDateStruct",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "date",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "lastUpdateSubmitDate",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "overallStatus",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "primaryCompletionDateStruct",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "date",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "resultsFirstPostDateStruct",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "date",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "resultsFirstSubmitDate",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "resultsFirstSubmitQcDate",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "startDateStruct",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "date",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "statusVerifiedDate",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "studyFirstPostDateStruct",
+                  "nullable": true,
+                  "type": {
+                    "fields": [
+                      {
+                        "metadata": {},
+                        "name": "date",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      {
+                        "metadata": {},
+                        "name": "type",
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "struct"
+                  }
+                },
+                {
+                  "metadata": {},
+                  "name": "studyFirstSubmitDate",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "studyFirstSubmitQcDate",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "whyStopped",
+                  "nullable": true,
+                  "type": "string"
+                }
+              ],
+              "type": "struct"
+            }
+          }
+        ],
+        "type": "struct"
+      }
+    }
+  ],
+  "type": "struct"
+}

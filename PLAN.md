@@ -14,6 +14,13 @@ Her adımın sonunda Gemini `durum/adim-XX.md` dosyasına özet yazar; Claude ko
 - Üç sınıflı alternatif: {erken_sonlanma, sonuçsuz_tamamlanma, bildirildi}
 - **Olgunluk filtresi:** birincil tamamlanma tarihi ≤ bugün − 3 yıl (sağ sansür önlemi); yalnız INTERVENTIONAL çalışmalar
 
+### Adım 1 sonrası bulgular (Claude doğrulaması, veri 2026-11-27)
+- Olgun (birincil tamamlanma ≤ 2023-11) girişimsel çalışmalar: erken sonlanma 35.956 · sonuçsuz tamamlanma 151.989 · sonuçlu tamamlanma 57.167 · UNKNOWN 46.149
+- **Sınıf dengesi tersine:** "kayboldu" çoğunluk (~%77). Metrik olarak PR-AUC + ROC-AUC + dengeli doğruluk.
+- **UNKNOWN** (durumu 2+ yıldır doğrulanmamış): ana modelde dışarıda; duyarlılık analizinde "kayboldu"ya dahil edilerek tekrar.
+- **Yasal yükümlülük karıştırıcısı:** hasResults = CT.gov'a sonuç girişi; bu esas olarak ABD FDAAA kapsamındaki (ABD merkezli / FDA düzenlemeli) çalışmalar için zorunlu. Türkiye ve endüstri karşılaştırmalarında `has_us_site`, `isFdaRegulatedDrug/Device` kontrol değişkeni olmalı; aksi hâlde "Türkiye daha çok kaybediyor" sonucu yanıltıcı olur.
+- Türkiye tam eşleşme: `country == "Turkey (Türkiye)"` → 27.588 çalışma.
+
 ## Sızıntı kuralı (zorlu görev)
 Yasak alanlar: overallStatus, whyStopped, lastUpdatePostDate, resultsFirstPostDate, gerçekleşen (ACTUAL) tarih ve katılımcı sayıları, referencesModule.
 Dikkat: API **güncel** kaydı verir, kayıt anını değil. `enrollmentInfo.count` WITHDRAWN için ACTUAL=0 → ağır sızıntı; yalnız ESTIMATED tipinde kullanılabilir ya da hiç kullanılmaz. Eğitim/test ayrımı zamansal (kayıt yılına göre).

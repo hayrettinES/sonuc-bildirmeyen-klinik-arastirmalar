@@ -305,5 +305,5 @@
 
 ## 4. Git Durumu
 
-- `git config user.name` (`hayrettinES`) ve `user.email` (`efeakpolat1352@gmail.com`) ayarlıdır.
+- Git kullanıcı bilgisi ayarlı.
 - `.gitignore` ile `data/`, `.venv/`, `models/`, `tools/hadoop/` dışlanmış olup ilk commit (`Adım 0-1: ortam kurulumu ve ham veri çekimi`) atıldı.
