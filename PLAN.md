@@ -34,6 +34,13 @@ Her adımın sonunda Gemini `durum/adim-XX.md` dosyasına özet yazar; Claude ko
 - Ham oranlar: TR %86,0 kayboldu (erken sonlanma yalnız %3,6!), dünya %77,0; ABD merkezli %59,0, ABD dışı %89,2 → Türkiye farkının büyük kısmı ABD yükümlülüğünden gelebilir; Adım 8'de kontrol edilecek.
 - Endüstri ham oranı %63,2, OTHER (akademi) %84,0 → "endüstri daha çok saklar" ham veride bile ters yönde.
 
+### Adım 4 sonrası bulgular
+- Katı sponsor geçmişi: Claude'un bağımsız kaba kuvvet testinde de 0 gerçek uyuşmazlık. Evren 259.009.
+- Türkiye kayıt yılına göre kayboldu: ~%40–53 (2008–2015) → %99,5 (2023); dünya %70 → %93. Türkiye'de 2016 sonrası patlama (olası neden: uzmanlık tezi / tek merkezli akademik kayıtlar).
+- Türkiye içinde INDUSTRY %27,4 vs OTHER %98,1 kayboldu.
+- HLL bu ölçekte kesin sayımdan hızlı değil (1,24 sn vs 1,49+ sn); avantajı sabit bellek + tek geçişli GROUPING SETS. Raporda dürüstçe böyle yazılacak.
+- Etik kararı: kurum düzeyinde "kaybetme oranı" sıralaması yayımlanmaz; yalnız kurum türü düzeyinde raporlanır.
+
 ## Sızıntı kuralı (zorlu görev)
 Yasak alanlar: overallStatus, whyStopped, lastUpdatePostDate, resultsFirstPostDate, gerçekleşen (ACTUAL) tarih ve katılımcı sayıları, referencesModule.
 Dikkat: API **güncel** kaydı verir, kayıt anını değil. `enrollmentInfo.count` WITHDRAWN için ACTUAL=0 → ağır sızıntı; yalnız ESTIMATED tipinde kullanılabilir ya da hiç kullanılmaz. Eğitim/test ayrımı zamansal (kayıt yılına göre).

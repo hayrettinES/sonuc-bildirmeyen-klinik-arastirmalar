@@ -124,6 +124,14 @@ def main() -> int:
             "ABD Merkezli": "#2e8b57",
         }
         isaretler = {"Tüm Dünya": "o", "Türkiye Merkezli": "s", "ABD Merkezli": "^"}
+
+        def wilson_ga_yuzde(k: np.ndarray, n: np.ndarray, z: float = 1.959964) -> tuple[np.ndarray, np.ndarray]:
+            p = k / n
+            payda = 1.0 + (z**2) / n
+            merkez = (p + (z**2) / (2.0 * n)) / payda
+            yaricap = (z * np.sqrt((p * (1.0 - p) + (z**2) / (4.0 * n)) / n)) / payda
+            return 100.0 * np.clip(merkez - yaricap, 0.0, 1.0), 100.0 * np.clip(merkez + yaricap, 0.0, 1.0)
+
         for seri in ["Tüm Dünya", "Türkiye Merkezli", "ABD Merkezli"]:
             alt = pdf_yil[pdf_yil["seri"] == seri].sort_values("kayit_yili")
             ax.plot(
@@ -134,16 +142,31 @@ def main() -> int:
                 color=renkler[seri],
                 label=f"{seri} (N={int(alt['toplam'].sum()):,})",
             )
-            # İlk, son ve her 2 yılda bir değer etiketi yaz
+            if seri == "Türkiye Merkezli":
+                alt_ci, ust_ci = wilson_ga_yuzde(
+                    alt["kayboldu"].to_numpy(dtype=float),
+                    alt["toplam"].to_numpy(dtype=float),
+                )
+                ax.fill_between(
+                    alt["kayit_yili"],
+                    alt_ci,
+                    ust_ci,
+                    color=renkler[seri],
+                    alpha=0.18,
+                    label="Türkiye %95 Wilson GA",
+                )
+            # İlk, son ve her 3 yılda bir değer etiketi yaz
             for _, row in alt.iterrows():
                 yil = int(row["kayit_yili"])
                 if yil in (2008, 2011, 2014, 2017, 2020, 2023):
-                    offset = 2.0 if seri != "ABD Merkezli" else -3.8
+                    offset = 7 if seri != "ABD Merkezli" else -13
+                    if seri == "Türkiye Merkezli" and yil <= 2014:
+                        offset = -14
                     ax.annotate(
                         f"%{row['kayboldu_orani']:.1f}",
                         (yil, row["kayboldu_orani"]),
                         textcoords="offset points",
-                        xytext=(0, offset * 3),
+                        xytext=(0, offset),
                         ha="center",
                         fontsize=8,
                         color=renkler[seri],
@@ -153,7 +176,7 @@ def main() -> int:
         ax.set_xlabel("Kayıt Yılı")
         ax.set_ylabel("Kayboldu Oranı (%)")
         ax.set_xticks(range(2008, 2024))
-        ax.set_ylim(40, 102)
+        ax.set_ylim(20, 105)
         ax.legend(frameon=True, loc="lower right")
         fig.tight_layout()
         fig.savefig(GRAFIK_DIZINI / "01_kayit_yili_kayboldu.png")

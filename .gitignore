@@ -1,5 +1,7 @@
 .venv/
-data/
+data/raw/
+data/delta/
+data/_spark_tmp/
 models/
 tools/hadoop/
 __pycache__/
