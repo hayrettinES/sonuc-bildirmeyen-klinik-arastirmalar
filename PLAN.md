@@ -21,6 +21,11 @@ Her adımın sonunda Gemini `durum/adim-XX.md` dosyasına özet yazar; Claude ko
 - **Yasal yükümlülük karıştırıcısı:** hasResults = CT.gov'a sonuç girişi; bu esas olarak ABD FDAAA kapsamındaki (ABD merkezli / FDA düzenlemeli) çalışmalar için zorunlu. Türkiye ve endüstri karşılaştırmalarında `has_us_site`, `isFdaRegulatedDrug/Device` kontrol değişkeni olmalı; aksi hâlde "Türkiye daha çok kaybediyor" sonucu yanıltıcı olur.
 - Türkiye tam eşleşme: `country == "Turkey (Türkiye)"` → 27.588 çalışma.
 
+### Adım 2 sonrası bulgular
+- API'de `browseBranches` yok (Claude canlı API'de de doğruladı); hastalık alanı = MeSH `ancestors` içinden üst düzey C/F03 kategorileri (çoklu bayrak + tek "ana_alan").
+- Uç değerler: start_date 1900/2099 yer tutucuları, max_age 200 yıl, enrollment 188 milyon → Gold'da kırpma/eksik kabul.
+- Konum listesi zamanla güncellenir → `n_locations`, `n_countries` şüpheli sızıntı; Adım 3'te WITHDRAWN vs COMPLETED karşılaştırmasıyla sınanacak.
+
 ## Sızıntı kuralı (zorlu görev)
 Yasak alanlar: overallStatus, whyStopped, lastUpdatePostDate, resultsFirstPostDate, gerçekleşen (ACTUAL) tarih ve katılımcı sayıları, referencesModule.
 Dikkat: API **güncel** kaydı verir, kayıt anını değil. `enrollmentInfo.count` WITHDRAWN için ACTUAL=0 → ağır sızıntı; yalnız ESTIMATED tipinde kullanılabilir ya da hiç kullanılmaz. Eğitim/test ayrımı zamansal (kayıt yılına göre).
