@@ -26,6 +26,14 @@ Her adımın sonunda Gemini `durum/adim-XX.md` dosyasına özet yazar; Claude ko
 - Uç değerler: start_date 1900/2099 yer tutucuları, max_age 200 yıl, enrollment 188 milyon → Gold'da kırpma/eksik kabul.
 - Konum listesi zamanla güncellenir → `n_locations`, `n_countries` şüpheli sızıntı; Adım 3'te WITHDRAWN vs COMPLETED karşılaştırmasıyla sınanacak.
 
+### Adım 3 sonrası bulgular (Claude doğrulaması)
+- Evren/etiket sayıları bağımsız sorguyla birebir (263.342; 49.545 / 31.991 / 136.471 / UNKNOWN 45.335).
+- Sponsor geçmişi: kaba kuvvet self-join ile 3.000 örneklemde %99,3 uyumlu; ancak tanım, değerlendirilen çalışmanın kayıt anında henüz kayıtlı olmayan (geriye dönük kaydedilmiş) çalışmaları da sayıyordu → katı tanıma geçilecek (j'nin olayları max(olay, kayit_j) gününe kaydırılır).
+- Geriye dönük kayıt: 2024–2026'da kaydedilen 4.007 çalışma %97–99 "kayboldu" → kayıttan sonra da 3 yıl gerekir: evrene `study_first_submit_date ≤ 2023-11-27` eklenecek; `geriye_donuk_kayit` (kayıt > başlangıç) güvenli özellik olarak eklenecek.
+- Merkez sızıntısı doğrulandı: WITHDRAWN'ların %33,7'sinde 0 merkez (COMPLETED %7,1).
+- Ham oranlar: TR %86,0 kayboldu (erken sonlanma yalnız %3,6!), dünya %77,0; ABD merkezli %59,0, ABD dışı %89,2 → Türkiye farkının büyük kısmı ABD yükümlülüğünden gelebilir; Adım 8'de kontrol edilecek.
+- Endüstri ham oranı %63,2, OTHER (akademi) %84,0 → "endüstri daha çok saklar" ham veride bile ters yönde.
+
 ## Sızıntı kuralı (zorlu görev)
 Yasak alanlar: overallStatus, whyStopped, lastUpdatePostDate, resultsFirstPostDate, gerçekleşen (ACTUAL) tarih ve katılımcı sayıları, referencesModule.
 Dikkat: API **güncel** kaydı verir, kayıt anını değil. `enrollmentInfo.count` WITHDRAWN için ACTUAL=0 → ağır sızıntı; yalnız ESTIMATED tipinde kullanılabilir ya da hiç kullanılmaz. Eğitim/test ayrımı zamansal (kayıt yılına göre).

@@ -87,13 +87,17 @@ def sure_kaydet(anahtar: str, sure_sn: float) -> None:
 
 def sponsor_gecmisi_hesapla(studies):
     """
-    TÜM silver_studies üzerinden zaman-güvenli sponsor geçmişini O(N log N)
-    pencere fonksiyonlarıyla (birebir self-join eşdeğeri, kendi kaydını hariç tutarak) hesaplar.
+    TÜM silver_studies üzerinden KATI zaman-güvenli sponsor geçmişini O(N log N)
+    pencere fonksiyonlarıyla (birebir self-join eşdeğeri) hesaplar.
 
-    - sponsor_onceki_calisma: aynı sponsorun bu çalışmanın study_first_submit_date'inden
-      ÖNCE kaydedilmiş çalışma sayısı.
-    - sponsor_onceki_bildirme_orani: aynı sponsorun (primary_completion_date + 1 yıl < kayıt_tarihi)
-      koşulunu sağlayan çalışmaları arasında (results_first_post_date < kayıt_tarihi) olanların oranı.
+    Katı tanım (j çalışmasının i çalışmasının kayıt anında gerçekten kayıtlı olması):
+    - sponsor_onceki_calisma: kayit_j < kayit_i
+    - olgunlaşmış önceki çalışma (payda): kayit_j < kayit_i VE (primary_completion_j + 1 yıl) < kayit_i
+      <=> max(olgun_j, kayit_j) < kayit_i
+    - sonuç bildirmiş önceki çalışma (pay): kayit_j < kayit_i VE olgun_j < kayit_i VE sonuc_j < kayit_i
+      <=> max(olgun_j, sonuc_j, kayit_j) < kayit_i
+    Not: Her olay günü >= kayit_j olduğundan rangeBetween(unboundedPreceding, -1)
+    hiçbir çalışmanın kendi kaydını saymaz (ek kendini dışlama düzeltmesine gerek yoktur).
     """
     baz = studies.select(
         F.col("nctId"),
@@ -104,14 +108,22 @@ def sponsor_gecmisi_hesapla(studies):
     ).withColumn(
         "kayit_gun", F.datediff(F.col("kayit_t"), F.lit("1970-01-01"))
     ).withColumn(
-        "olgun_gun", F.datediff(F.col("olgun_t"), F.lit("1970-01-01"))
+        # Katı tanım: olgunluk olayı max(olgun_t, kayit_t) gününe kaydırılır
+        "etkin_olgun_gun",
+        F.when(
+            F.col("olgun_t").isNotNull(),
+            F.datediff(
+                F.greatest(F.col("olgun_t"), F.col("kayit_t")),
+                F.lit("1970-01-01"),
+            ),
+        ),
     ).withColumn(
-        # Hem (olgun_t < T) hem (sonuc_t < T) <=> greatest(olgun_t, sonuc_t) < T
+        # Katı tanım: bildirim olayı max(olgun_t, sonuc_t, kayit_t) gününe kaydırılır
         "etkin_bildirim_gun",
         F.when(
             F.col("olgun_t").isNotNull() & F.col("sonuc_t").isNotNull(),
             F.datediff(
-                F.greatest(F.col("olgun_t"), F.col("sonuc_t")),
+                F.greatest(F.col("olgun_t"), F.col("sonuc_t"), F.col("kayit_t")),
                 F.lit("1970-01-01"),
             ),
         ),
@@ -125,9 +137,9 @@ def sponsor_gecmisi_hesapla(studies):
         F.lit(0).alias("d_olgun"),
         F.lit(0).alias("d_bildirim"),
     )
-    olay_olgun = baz.filter(F.col("olgun_gun").isNotNull()).select(
+    olay_olgun = baz.filter(F.col("etkin_olgun_gun").isNotNull()).select(
         F.col("sponsor_norm"),
-        F.col("olgun_gun").alias("gun"),
+        F.col("etkin_olgun_gun").alias("gun"),
         F.lit(0).alias("d_kayit"),
         F.lit(1).alias("d_olgun"),
         F.lit(0).alias("d_bildirim"),
@@ -178,65 +190,25 @@ def sponsor_gecmisi_hesapla(studies):
     sponsor_tarih_ozet = birlesik_gunler.select(
         F.col("sponsor_norm"),
         F.col("gun").alias("kayit_gun"),
-        F.coalesce(F.sum("d_kayit").over(w), F.lit(0)).alias("ham_onceki_calisma"),
-        F.coalesce(F.sum("d_olgun").over(w), F.lit(0)).alias("ham_onceki_olgun"),
-        F.coalesce(F.sum("d_bildirim").over(w), F.lit(0)).alias("ham_onceki_bildirim"),
+        F.coalesce(F.sum("d_kayit").over(w), F.lit(0)).alias("onceki_calisma"),
+        F.coalesce(F.sum("d_olgun").over(w), F.lit(0)).alias("onceki_olgun"),
+        F.coalesce(F.sum("d_bildirim").over(w), F.lit(0)).alias("onceki_bildirim"),
     )
 
-    # Kendi kaydı geriye dönük (olgun_gun < kayit_gun) ise kendisini hariç tut
-    sonuc = (
-        baz.join(sponsor_tarih_ozet, on=["sponsor_norm", "kayit_gun"], how="left")
-        .withColumn(
-            "kendi_olgun_once",
-            F.when(
-                F.col("olgun_gun").isNotNull() & (F.col("olgun_gun") < F.col("kayit_gun")),
-                F.lit(1),
-            ).otherwise(F.lit(0)),
+    # Oranı yuvarlamadan tam double olarak sakla
+    sonuc = baz.join(sponsor_tarih_ozet, on=["sponsor_norm", "kayit_gun"], how="left").select(
+        F.col("nctId"),
+        F.coalesce(F.col("onceki_calisma"), F.lit(0)).cast("int").alias("sponsor_onceki_calisma"),
+        F.when(
+            F.coalesce(F.col("onceki_olgun"), F.lit(0)) > 0,
+            F.coalesce(F.col("onceki_bildirim"), F.lit(0)).cast("double")
+            / F.col("onceki_olgun").cast("double"),
         )
-        .withColumn(
-            "kendi_bildirim_once",
-            F.when(
-                F.col("etkin_bildirim_gun").isNotNull()
-                & (F.col("etkin_bildirim_gun") < F.col("kayit_gun")),
-                F.lit(1),
-            ).otherwise(F.lit(0)),
-        )
-        .withColumn(
-            "sponsor_onceki_calisma",
-            F.coalesce(F.col("ham_onceki_calisma"), F.lit(0)).cast("int"),
-        )
-        .withColumn(
-            "onceki_olgun_net",
-            F.greatest(
-                F.lit(0),
-                F.coalesce(F.col("ham_onceki_olgun"), F.lit(0)) - F.col("kendi_olgun_once"),
-            ),
-        )
-        .withColumn(
-            "onceki_bildirim_net",
-            F.greatest(
-                F.lit(0),
-                F.coalesce(F.col("ham_onceki_bildirim"), F.lit(0))
-                - F.col("kendi_bildirim_once"),
-            ),
-        )
-        .select(
-            F.col("nctId"),
-            F.col("sponsor_onceki_calisma"),
-            F.when(
-                F.col("onceki_olgun_net") > 0,
-                F.round(
-                    F.col("onceki_bildirim_net").cast("double")
-                    / F.col("onceki_olgun_net").cast("double"),
-                    6,
-                ),
-            )
-            .otherwise(F.lit(None).cast("double"))
-            .alias("sponsor_onceki_bildirme_orani"),
-            F.when(F.col("onceki_olgun_net") == 0, F.lit(1))
-            .otherwise(F.lit(0))
-            .alias("sponsor_gecmis_yok"),
-        )
+        .otherwise(F.lit(None).cast("double"))
+        .alias("sponsor_onceki_bildirme_orani"),
+        F.when(F.coalesce(F.col("onceki_olgun"), F.lit(0)) == 0, F.lit(1))
+        .otherwise(F.lit(0))
+        .alias("sponsor_gecmis_yok"),
     )
     return sonuc
 
@@ -284,10 +256,14 @@ def main() -> int:
             F.col("completion_date"),
             F.col("start_date"),
         )
-        evren = df3.filter(
+        df4 = df3.filter(
             olgunluk_tarihi.isNotNull() & (olgunluk_tarihi <= F.to_date(F.lit(OLGUNLUK_ESIGI)))
         )
-        n4 = evren.count()
+        n4 = df4.count()
+
+        # Revizyon 1 (A2): Kayıttan sonra da en az 3 yıl geçmiş olsun (geriye dönük 2024-2026 kayıtları dışarıda)
+        evren = df4.filter(F.col("study_first_submit_date") <= F.to_date(F.lit(OLGUNLUK_ESIGI)))
+        n5 = evren.count()
 
         huni = [
             {"asama": "0. Tüm silver_studies", "satir": n0},
@@ -300,6 +276,10 @@ def main() -> int:
             {
                 "asama": f"4. Olgunluk <= {OLGUNLUK_ESIGI} (coalesce(primary_comp, comp, start))",
                 "satir": n4,
+            },
+            {
+                "asama": f"5. study_first_submit_date <= {OLGUNLUK_ESIGI} (kayıttan sonra ≥ 3 yıl)",
+                "satir": n5,
             },
         ]
         for h in huni:
@@ -476,6 +456,17 @@ def main() -> int:
                 F.col("n_conditions").cast("int"),
                 F.col("n_keywords").cast("int"),
                 F.col("kayit_yili").cast("int"),
+                # Revizyon 1 (A3): Geriye dönük kayıt ve başlangıç tarihi boş bayrakları
+                F.when(
+                    F.col("start_date").isNotNull()
+                    & (F.col("study_first_submit_date") > F.col("start_date")),
+                    F.lit(1),
+                )
+                .otherwise(F.lit(0))
+                .alias("geriye_donuk_kayit"),
+                F.when(F.col("start_date").isNull(), F.lit(1))
+                .otherwise(F.lit(0))
+                .alias("baslangic_bos"),
                 F.coalesce(F.length("brief_summary"), F.lit(0)).cast("int").alias("ozet_uzunlugu"),
                 F.coalesce(F.length("eligibility_criteria"), F.lit(0))
                 .cast("int")
