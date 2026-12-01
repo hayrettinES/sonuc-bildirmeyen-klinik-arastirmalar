@@ -144,3 +144,44 @@
 
 1. **`05a_kurum_eslestirme.py` ilk çalıştırmasında `0,5` eşiği zincirlemesinin `kurum_turu`'nu bozması:** İlk çalıştırmada `kurum_turu` bileşen bazında atanınca, `11.428` adlık zincirlenmiş bileşenin tamamı `"city hospital"` içerdiği için `SEHIR_HASTANESI` olarak etiketlendi. **Çözüm:** `kurum_turu` her `norm_ad` için tekil olarak atanacak şekilde düzeltildi; hem korumasız `0,5` zincirleme denetimi hem de korumalı Union-Find (`≤ 0,35` + aynı kurum türü + şehir/üniversite kökü çelişki engeli) birlikte raporlandı.
 2. **`05b_kurum_analizi.py` ölçeklenme testinde `limit()` kaynaklı tek-çekirdek darboğazı:** `dunya_fac.limit(boyut)` Spark'ta veriyi 1 bölüme (single partition) düşürdüğü için LSH tek çekirdekte takıldı. **Çözüm:** `limit(boyut).repartition(64)` eklenerek 20 çekirdeğe yayıldı ve 10k/50k/100k deneyi hatasız tamamlandı.
+
+---
+
+## 6. Revizyon 1 — LSH Kalite Düzeltmesi (Maskeleme + Jenerik/Bölüm Kelimesi Temizleme)
+
+> **Değişiklik Özeti:** Kimliksiz yer tutucular `MASKELI` olarak eşleştirmeden çıkarıldı; belge sıklığı `>%2` olan jenerik kalıplar, rakam dizileri, `site`/`id` ve bölüm/uzmanlık adları (şehir adları, `"city"` ve kurum özel adları korunarak) shingle öncesinde temizlendi. `07_kurum_turu_kayboldu.png` (lejant alta alındı, `veri yok` ve `n=` etiketleri eklendi), `08_lsh_esik_f1.png` (ham vs temizlenmiş) ve `09_lsh_olceklenme.png` (ham vs temizlenmiş) güncellendi.
+
+### a) Maskeleme (A1) ve Jenerik Kelime Çıkarma (A2)
+
+- **Maskelenen (eşleştirmeye sokulmayan) ham ad sayısı:** **`1.014`** (`Local Institution - XXXX`, `Investigational Site Number ...`, `Research Site ...`, `Site Reference ID ...`, `Clinical Trial Site ...`, yalnız rakamlar vb.).
+- **Aktif eşleştirme havuzu:** `17.446 − 1.014 = 16.432` ham ad → `8.635` temiz tekil ad → **`6.561`** kanonik kurum (**`%60,07`** azalma).
+- **LSH süresi ve kenar sayısı (`≤ 0,5`):** `369.950` kenar (`277 sn`) → **`8.106` kenar (`8,38 sn`, 33× hızlanma)**; korumalı kabul edilen kenar: **`4.855`**.
+- **Veriden türetilen `>%2` belge sıklığı listesi (`14.650` tekil `norm_ad` üzerinden):**
+  - *Silinenler:* `university` (%37,3), `hospital` (%31,7), `of` (%24,4), `and` (%20,7), `faculty` (%19,1), `research` (%14,8), `medicine` (%14,6), `site` (%12,9), `training` (%10,3), `department` (%8,9), `health` (%8,9), `sciences` (%5,9), `medical` (%4,0), `center` (%3,7), `dr` (%3,5), `oncology` (%3,3), `id` (%3,0), `rehabilitation` (%2,9), `investigational` (%2,5), `education` (%2,3), `dentistry` (%2,1) + ek şirket/kurum kalıpları (`inc`, `llc`, `pharmaceuticals`, `therapeutics`, `ministry`, `saglik`, `bakanligi` vb.) ve bölüm/uzmanlık adları (`neurology`, `cardiology`, `pediatrics`, `bolumu`, `klinigi`, `anabilim`, `dali` vb.).
+  - *Elle gözden geçirilip KORUNANLAR:* `istanbul` (%6,5), `ankara` (%5,7), diğer tüm 81 il adı, `city` (%4,1), `hacettepe` (%2,4), `ege` (%2,1).
+
+### b) Altın Küme Karşılaştırması (A3 & A4 — Aynı `kurum_altin_kume.csv`, $N = 200$)
+
+| Yöntem | Eşik | TP | FP | FN | TN | Kesinlik (P) | Duyarlılık (R) | F1 Skoru |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ham LSH | `≤ 0,3` | 15 | 35 | 23 | 127 | 0,3000 | 0,3947 | 0,3409 |
+| Ham LSH | `≤ 0,4` | 27 | 75 | 11 | 87 | 0,2647 | 0,7105 | 0,3857 |
+| Ham LSH | `≤ 0,5` | 37 | 116 | 1 | 46 | 0,2418 | 0,9737 | 0,3874 |
+| Ham LSH | `≤ 0,6` | 38 | 162 | 0 | 0 | 0,1900 | 1,0000 | 0,3193 |
+| Temizlenmiş + Maskeli | `≤ 0,3` | 29 | 1 | 9 | 161 | 0,9667 | 0,7632 | 0,8529 |
+| Temizlenmiş + Maskeli | `≤ 0,4` | 30 | 1 | 8 | 161 | 0,9677 | 0,7895 | 0,8696 |
+| **Temizlenmiş + Maskeli** | **`≤ 0,5`** | **34** | **2** | **4** | **160** | **0,9444** | **0,8947** | **0,9189** |
+| Temizlenmiş + Maskeli | `≤ 0,6` | 35 | 4 | 3 | 158 | 0,8974 | 0,9211 | 0,9091 |
+| **Nihai Korumalı Pipeline (`kurum_id` eşleşmesi, A4)** | **`≤ 0,5` + koruma** | **33** | **1** | **5** | **161** | **0,9706** | **0,8684** | **0,9167** |
+
+> **Sonuç:** Jenerik/bölüm temizleme + maskeleme ile altın küme F1 skoru **`0,3874` → `0,9189`** (nihai korumalı pipeline'da **`0,9167`**, kesinlik **`%97,06`**, yalnız **1** yanlış pozitif!) düzeyine yükselmiştir. Temizlenen bileşenlerde `Ege University` (`229` ad), `Gazi University` (`131` ad), `Istanbul University - Cerrahpasa` (`307` ad), `Ondokuz Mayıs University` (`123` ad), `Dokuz Eylül University` (`117` ad) ve `Istanbul Medipol University Hospital` (`107` ad) saf kurum kümeleri olarak ayrışmıştır.
+
+### c) Ölçeklenebilirlik Karşılaştırması: Ham vs Temizlenmiş Dünya `facility` (A5, `numHashTables=3`, `≤ 0,4`)
+
+| Boyut ($N$) | Ham Süre (sn) | Temiz Süre (sn) | Hızlanma | Ham Eşleşen Çift | Temiz Eşleşen Çift |
+| ---: | ---: | ---: | :---: | ---: | ---: |
+| `10.000` | 19,31 | **11,08** | `1,7×` | 73.244 | **461** |
+| `50.000` | 308,97 | **70,51** | **`4,4×`** | 1.939.390 | **12.275** |
+| `100.000` | 1.053,61 | **257,30** | **`4,1×`** | 7.573.319 | **49.335** |
+
+(`50k` süresi `70,51 sn < 120 sn` olduğundan `100k` da çalıştırılmıştır; temizleme eşleşen gürültülü çift sayısını ~155 kat azaltmıştır.)

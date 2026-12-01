@@ -1,17 +1,18 @@
 """
-ADIM 5a — MinHash-LSH ile Türkiye kurum adlarının eşleştirilmesi.
-  --orneklem : 4 Jaccard mesafe bandından tabakalı 200 aday çifti örnekler
-               (data/etiket/kurum_altin_kume_taslak.csv).
-  (varsayılan): data/etiket/kurum_altin_kume.csv üzerinden 0.3/0.4/0.5/0.6
-               eşiklerini değerlendirir, en iyi eşikle bağlı bileşenleri bulur,
-               zincirleme riskini denetler ve Delta tablolarını üretir:
-                 - data/delta/silver_tr_kurum_eslesme
-                 - data/delta/gold_tr_kurum (yalnız iç kullanım)
+ADIM 5a (Revizyon 1) — MinHash-LSH ile Türkiye kurum adlarının eşleştirilmesi.
+Yenilikler (Revizyon 1):
+  - A1: Kimliksiz yer tutucu adlar (Local Institution, Investigational Site, Research Site,
+        Site Reference, yalnız rakam vb.) MASKELI olarak işaretlenir ve eşleştirmeye sokulmaz.
+  - A2: Belge sıklığı >%2 olan jenerik kalıp kelimeler (şehir adları, 'city' ve kurum özel
+        adları hariç), rakam dizileri, 'site'/'id' ve bölüm/uzmanlık adları shingle öncesi
+        temizlenir (boş kalırsa orijinal norm_ad korunur).
+  - A3: Aynı altın küme (data/etiket/kurum_altin_kume.csv) üzerinde {ham, temizlenmiş} ×
+        {0.3, 0.4, 0.5, 0.6} kesinlik/duyarlılık/F1 karşılaştırması.
+  - A4: Nihai korumalı pipeline'ın altın küme üzerinde (aynı kurum_id -> 1) değerlendirilmesi.
 """
 
 from __future__ import annotations
 
-import argparse
 import csv
 import json
 import re
@@ -33,12 +34,11 @@ from scripts.spark_oturum import delta_yolu, spark_oturumu_olustur
 DELTA_KOK = PROJE_KOKU / "data" / "delta"
 ETIKET_DIZINI = PROJE_KOKU / "data" / "etiket"
 ALTIN_KUME_CSV = ETIKET_DIZINI / "kurum_altin_kume.csv"
-TASLAK_CSV = ETIKET_DIZINI / "kurum_altin_kume_taslak.csv"
 OZET_JSON = DELTA_KOK / "_adim05a_eslestirme.json"
 
 ESIKLER = [0.3, 0.4, 0.5, 0.6]
 
-# Zincirleme riski denetimi için başlıca Türkiye şehir adları (ASCII normalize)
+# Türkiye 81 il adı (ASCII normalize) — temizlemede KESİNLİKLE korunur
 TR_SEHIRLER = {
     "adana", "adiyaman", "afyon", "afyonkarahisar", "agri", "aksaray", "amasya",
     "ankara", "antalya", "ardahan", "artvin", "aydin", "balikesir", "bartin",
@@ -53,25 +53,58 @@ TR_SEHIRLER = {
     "tokat", "trabzon", "tunceli", "usak", "van", "yalova", "yozgat", "zonguldak",
 }
 
+# A1: Maskeli / kimliksiz yer tutucu desenleri (normalize edilmiş metin üzerinde)
+MASKELI_DESEN = (
+    r"(^|\b)(local institution|investigational site|investigator site|"
+    r"investigative site|site number|site reference|research site|"
+    r"clinical research site|clinical trial site|clinical study site|"
+    r"clinical site|study site|trial site|site tr\d+)(\b|$)|^\d[\d\s]*$"
+)
+
+# A2: >%2 belge sıklığından türetilen jenerik kalıp kelimeler (şehirler, 'city', özel adlar HARİÇ)
+JENERIK_KELIMELER_DF2 = [
+    "university", "hospital", "hospitals", "hastaneleri", "of", "and",
+    "faculty", "research", "medicine", "site", "training", "department",
+    "health", "sciences", "science", "medical", "center", "centre", "dr",
+    "id", "investigational", "education", "educational", "state", "school",
+    "diseases", "institution", "local", "clinic", "clinics", "application",
+    "uygulama", "institute", "enstitusu", "ministry", "saglik", "bakanligi",
+    "provincial", "directorate", "mudurlugu", "il", "turkiye", "turkey", "tr",
+    "foundation", "vakfi", "the", "for", "in", "at", "unit", "unitesi",
+    "division", "prof", "no", "number", "inc", "llc", "ltd", "corp", "co",
+    "gmbh", "ag", "sa", "pharmaceuticals", "pharmaceutical", "therapeutics",
+    "pharma", "biotech", "biosciences", "universty", "universtesi", "univeristesi",
+    "univesity", "hospita", "hospit", "reseach", "reserch", "resarch", "traning",
+]
+
+# Bölüm ve uzmanlık adları (shingle öncesi temizlenir)
+BOLUM_UZMANLIK_KELIMELERI = [
+    "oncology", "onkoloji", "rehabilitation", "dentistry", "dental", "physical",
+    "therapy", "physiotherapy", "dept", "bolumu", "bolum", "klinigi", "klinik",
+    "anabilim", "dali", "bilim", "neurology", "noroloji", "cardiology", "kardiyoloji",
+    "pediatrics", "pediatric", "ophthalmology", "urology", "hematology", "hematoloji",
+    "nephrology", "nefroloji", "gastroenterology", "endocrinology", "rheumatology",
+    "dermatology", "psychiatry", "radiology", "surgery", "internal", "ic",
+    "hastaliklari", "cocuk", "sagligi", "orthopedics", "gynecology", "gynaecology",
+    "obstetrics", "ob", "gyn", "anesthesiology", "anaesthesiology", "anestesia",
+    "reanimation", "periodontology", "periodontics", "orthodontics", "prosthodontics",
+    "endodontics", "restorative", "pedodontics", "oral", "implantology", "nursing",
+    "midwifery", "pharmacy", "pulmonology", "chest", "gogus", "cerrahisi", "dahiliye",
+    "medikal", "nuclear", "genetic", "metabolism", "perinatology", "sports", "sport",
+    "stem", "cell", "transplantation", "nternal", "hematologi", "phisical", "therspy",
+    "recruiting", "a", "b", "c", "mf", "t", "f",
+]
+
+TUM_TEMIZLENECEK_KELIMELER = sorted(set(JENERIK_KELIMELER_DF2 + BOLUM_UZMANLIK_KELIMELERI))
+
 
 def kurum_adi_normalize_spark(sutun: Column) -> Column:
-    """
-    Yerel Spark SQL ifadeleriyle Türkçe kurum adı normalizasyonu:
-    - Türkçe karakterleri ASCII'ye çevirir
-    - Küçük harfe çevirir, noktalama işaretlerini boşluk yapar
-    - Yaygın kısaltmaları açar ve TR/EN eş kelimeleri tek forma indirger
-    """
-    # Önce büyük/küçük Türkçe harfleri ASCII'ye çevir (İ -> i, I -> i)
-    c = F.translate(
-        sutun,
-        "İIıŞşĞğÜüÖöÇç",
-        "iiissgguuoocc",
-    )
+    """Yerel Spark SQL ifadeleriyle Türkçe kurum adı normalizasyonu."""
+    c = F.translate(sutun, "İIıŞşĞğÜüÖöÇç", "iiissgguuoocc")
     c = F.lower(c)
     c = F.regexp_replace(c, r"[^a-z0-9]+", " ")
     c = F.trim(F.regexp_replace(c, r"\s+", " "))
 
-    # Kısaltmalar ve TR/EN eşleştirme sözlüğü (kelime sınırlarıyla)
     donusumler = [
         (r"\bsbu\b", "health sciences university"),
         (r"\bsaglik bilimleri\b", "health sciences"),
@@ -108,180 +141,85 @@ def kurum_adi_normalize_spark(sutun: Column) -> Column:
     for desen, yerine in donusumler:
         c = F.regexp_replace(c, desen, yerine)
 
-    c = F.trim(F.regexp_replace(c, r"\s+", " "))
-    return c
+    return F.trim(F.regexp_replace(c, r"\s+", " "))
 
 
-def ad_havuzu_olustur(spark) -> DataFrame:
+def kurum_adi_temizle_spark(norm_sutun: Column) -> Column:
     """
-    Türkiye facility ve TR çalışmalarının lead_sponsor_name ad havuzunu oluşturur.
-    Dönen sütunlar: ham_ad, norm_ad, kaynak, n_calisma, endustri_sponsor_mi
+    A2: Shingle üretmeden önce rakam dizilerini, 'site'/'id', >%2 DF jenerik kalıp
+    kelimeleri ve bölüm/uzmanlık adlarını temizler. Şehir adları ve 'city' korunur.
+    Temizlik sonrası metin <3 karakter kalırsa orijinal norm_ad döndürülür.
     """
-    sites = spark.read.format("delta").load(delta_yolu("silver_sites"))
-    studies = spark.read.format("delta").load(delta_yolu("silver_studies"))
+    # Tüm rakam dizilerini sil
+    t = F.regexp_replace(norm_sutun, r"\b\d+\b", " ")
+    # Jenerik + bölüm kelimelerini tek regex ile kelime sınırlarında sil
+    kelime_regex = r"\b(" + "|".join(re.escape(w) for w in TUM_TEMIZLENECEK_KELIMELER) + r")\b"
+    t = F.regexp_replace(t, kelime_regex, " ")
+    t = F.trim(F.regexp_replace(t, r"\s+", " "))
+    return F.when(F.length(t) >= 3, t).otherwise(norm_sutun)
 
-    # (i) Türkiye lokasyon facility adları
-    site_adlar = (
-        sites.filter(
-            (F.col("country") == F.lit("Turkey (Türkiye)"))
-            & F.col("facility").isNotNull()
-            & (F.trim(F.col("facility")) != "")
-        )
-        .select(
-            F.trim(F.col("facility")).alias("ham_ad"),
-            F.col("nctId"),
-            F.lit("SITE").alias("kaynak_tip"),
-            F.lit(0).alias("endustri_flag"),
-        )
+
+def kurum_adi_temizle_py(norm_ad: str) -> str:
+    """Altın küme değerlendirmesi için Spark temizlemesinin birebir Python eşdeğeri."""
+    t = re.sub(r"\b\d+\b", " ", norm_ad)
+    kelime_regex = r"\b(" + "|".join(re.escape(w) for w in TUM_TEMIZLENECEK_KELIMELER) + r")\b"
+    t = re.sub(kelime_regex, " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if len(t) >= 3 else norm_ad
+
+
+def maskeli_mi_py(norm_ad: str) -> bool:
+    """Bir normalize adın maskeli/kimliksiz yer tutucu olup olmadığını kontrol eder."""
+    return bool(re.search(MASKELI_DESEN, norm_ad))
+
+
+def uc_gram_jaccard_mesafe(a: str, b: str) -> float:
+    """İki metin arasındaki karakter 3-gram Jaccard mesafesini (1 - Jaccard) hesaplar."""
+    sa = {a[i : i + 3] for i in range(max(1, len(a) - 2))}
+    sb = {b[i : i + 3] for i in range(max(1, len(b) - 2))}
+    birlesim = len(sa | sb)
+    if birlesim == 0:
+        return 1.0
+    return 1.0 - (len(sa & sb) / birlesim)
+
+
+def kurum_turu_tekil(norm_ad: str, endustri_mi: bool, maskeli_mi: bool) -> str:
+    """Tek bir normalize kurum adından kurum türünü belirler (zincirlemeden bağımsız)."""
+    if endustri_mi:
+        return "ENDUSTRI"
+    if maskeli_mi:
+        return "DIGER"
+    if "city hospital" in norm_ad:
+        return "SEHIR_HASTANESI"
+    if "training and research" in norm_ad:
+        return "EGITIM_ARASTIRMA"
+    if "university" in norm_ad:
+        return "UNIVERSITE"
+    ozel_desen = (
+        r"\b(private|acibadem|memorial|medical park|medicana|liv hospital|"
+        r"florence nightingale|american hospital|amerikan|anadolu medical|"
+        r"anadolu saglik|guven hospital|bayindir|hisar|kolan|dunyagoz|avrupa goz|"
+        r"grup florence|vkf|vehbi koc)\b"
     )
-
-    # (ii) has_tr_site çalışmalarının lead_sponsor_name adları
-    sponsor_adlar = (
-        studies.filter(
-            (F.col("has_tr_site") == F.lit(True))
-            & F.col("lead_sponsor_name").isNotNull()
-            & (F.trim(F.col("lead_sponsor_name")) != "")
-        )
-        .select(
-            F.trim(F.col("lead_sponsor_name")).alias("ham_ad"),
-            F.col("nctId"),
-            F.lit("SPONSOR").alias("kaynak_tip"),
-            F.when(F.col("lead_sponsor_class") == F.lit("INDUSTRY"), F.lit(1))
-            .otherwise(F.lit(0))
-            .alias("endustri_flag"),
-        )
-    )
-
-    birlesik = site_adlar.unionByName(sponsor_adlar)
-
-    havuz = (
-        birlesik.groupBy("ham_ad")
-        .agg(
-            F.countDistinct("nctId").alias("n_calisma"),
-            F.collect_set("kaynak_tip").alias("_kaynaklar"),
-            F.max("endustri_flag").alias("endustri_sponsor_mi"),
-        )
-        .withColumn(
-            "kaynak",
-            F.when(F.size("_kaynaklar") > 1, F.lit("HER_IKISI")).otherwise(
-                F.element_at("_kaynaklar", 1)
-            ),
-        )
-        .withColumn("norm_ad", kurum_adi_normalize_spark(F.col("ham_ad")))
-        .filter(F.length("norm_ad") >= 3)
-        .drop("_kaynaklar")
-    )
-    return havuz
+    if re.search(ozel_desen, norm_ad):
+        return "OZEL"
+    return "DIGER"
 
 
-def lsh_aday_ciftleri_uret(havuz: DataFrame, maks_esik: float = 0.6):
-    """
-    Tekil norm_ad'ler üzerinde karakter 3-gram + CountVectorizer(binary=True) +
-    MinHashLSH(numHashTables=10) ile approxSimilarityJoin çalıştırır.
-    """
-    # Her tekil norm_ad için en sık ham_ad'ı temsilci olarak tut
-    norm_df = (
-        havuz.groupBy("norm_ad")
-        .agg(
-            F.sum("n_calisma").alias("norm_n_calisma"),
-            F.max(F.struct(F.col("n_calisma"), F.col("ham_ad"))).alias("_rep"),
-        )
-        .select(
-            F.monotonically_increasing_id().alias("norm_id"),
-            F.col("norm_ad"),
-            F.col("_rep.ham_ad").alias("temsilci_ham_ad"),
-            F.col("norm_n_calisma"),
-        )
-        .withColumn(
-            "uc_gramlar",
-            F.expr(
-                "array_distinct(transform(sequence(1, greatest(length(norm_ad) - 2, 1)), "
-                "i -> substring(norm_ad, i, 3)))"
-            ),
-        )
-    )
-
-    # CountVectorizer(binary=True): çarpışmasız tam 3-gram sözlüğü -> kesin Jaccard kümesi
-    cv = CountVectorizer(inputCol="uc_gramlar", outputCol="ozellikler", binary=True, minDF=1)
-    cv_model = cv.fit(norm_df)
-    vec_df = cv_model.transform(norm_df).cache()
-    n_norm = vec_df.count()
-
-    mh = MinHashLSH(
-        inputCol="ozellikler",
-        outputCol="hashler",
-        numHashTables=10,
-        seed=42,
-    )
-    mh_model = mh.fit(vec_df)
-
-    ciftler = (
-        mh_model.approxSimilarityJoin(vec_df, vec_df, maks_esik, distCol="jaccard_mesafe")
-        .filter(F.col("datasetA.norm_id") < F.col("datasetB.norm_id"))
-        .select(
-            F.col("datasetA.norm_ad").alias("norm_a"),
-            F.col("datasetB.norm_ad").alias("norm_b"),
-            F.col("datasetA.temsilci_ham_ad").alias("ham_a"),
-            F.col("datasetB.temsilci_ham_ad").alias("ham_b"),
-            F.round(F.col("jaccard_mesafe"), 4).alias("jaccard_mesafe"),
-        )
-    )
-    return norm_df, ciftler, n_norm, len(cv_model.vocabulary)
-
-
-def orneklem_cikar(ciftler: DataFrame) -> int:
-    """4 mesafe bandından tabakalı 200 aday çifti CSV olarak kaydeder."""
-    ETIKET_DIZINI.mkdir(parents=True, exist_ok=True)
-    bantlar = [
-        ("0.00-0.30", (F.col("jaccard_mesafe") > 0.0) & (F.col("jaccard_mesafe") < 0.30), 50),
-        ("0.30-0.40", (F.col("jaccard_mesafe") >= 0.30) & (F.col("jaccard_mesafe") < 0.40), 50),
-        ("0.40-0.50", (F.col("jaccard_mesafe") >= 0.40) & (F.col("jaccard_mesafe") < 0.50), 50),
-        ("0.50-0.60", (F.col("jaccard_mesafe") >= 0.50) & (F.col("jaccard_mesafe") <= 0.60), 50),
-    ]
-    secilenler = []
-    for bant_adi, kosul, adet in bantlar:
-        satirlar = (
-            ciftler.filter(kosul)
-            .orderBy(F.rand(42))
-            .limit(adet)
-            .collect()
-        )
-        print(f"  Bant {bant_adi}: {len(satirlar)} çift örneklendi")
-        for r in satirlar:
-            secilenler.append(
-                {
-                    "bant": bant_adi,
-                    "jaccard_mesafe": r["jaccard_mesafe"],
-                    "ham_a": r["ham_a"],
-                    "ham_b": r["ham_b"],
-                    "norm_a": r["norm_a"],
-                    "norm_b": r["norm_b"],
-                    "ayni_kurum": "",
-                }
-            )
-
-    with TASLAK_CSV.open("w", encoding="utf-8", newline="") as f:
-        yazici = csv.DictWriter(
-            f,
-            fieldnames=[
-                "bant",
-                "jaccard_mesafe",
-                "ham_a",
-                "ham_b",
-                "norm_a",
-                "norm_b",
-                "ayni_kurum",
-            ],
-        )
-        yazici.writeheader()
-        yazici.writerows(secilenler)
-
-    print(f"Toplam {len(secilenler)} aday çift kaydedildi -> {TASLAK_CSV}")
-    return 0
+def ad_meta_cikar(norm_ad: str) -> tuple[set[str], set[str]]:
+    """Şehir adlarını ve üniversite köklerini çıkarır."""
+    kelimeler = set(norm_ad.split())
+    sehirler = kelimeler & TR_SEHIRLER
+    uni_kokler = set()
+    for m in re.finditer(r"\b([a-z]{3,})\s+university\b", norm_ad):
+        w = m.group(1)
+        if w not in {"the", "and", "for", "health", "sciences", "faculty", "medical", "hospital"}:
+            uni_kokler.add(w)
+    return sehirler, uni_kokler
 
 
 class UnionFind:
-    """Bağlı bileşenler için hızlı yol sıkıştırmalı Union-Find."""
+    """Yol sıkıştırmalı Union-Find."""
 
     def __init__(self) -> None:
         self.ebeveyn: dict[str, str] = {}
@@ -301,66 +239,134 @@ class UnionFind:
             self.ebeveyn[rb] = ra
 
 
-def kurum_turu_tekil(norm_ad: str, endustri_mi: bool) -> str:
-    """Tek bir normalize kurum adından kurum türünü belirler (zincirlemeden etkilenmez)."""
-    if endustri_mi:
-        return "ENDUSTRI"
-    if "city hospital" in norm_ad:
-        return "SEHIR_HASTANESI"
-    if "training and research" in norm_ad:
-        return "EGITIM_ARASTIRMA"
-    if "university" in norm_ad:
-        return "UNIVERSITE"
-    ozel_desen = (
-        r"\b(private|acibadem|memorial|medical park|medicana|liv hospital|"
-        r"florence nightingale|american hospital|amerikan|anadolu medical|"
-        r"anadolu saglik|guven hospital|bayindir|hisar|kolan|dunyagoz|avrupa goz|"
-        r"grup florence|vkf|vehbi koc)\b"
-    )
-    if re.search(ozel_desen, norm_ad):
-        return "OZEL"
-    return "DIGER"
+def ad_havuzu_olustur(spark) -> DataFrame:
+    """Türkiye facility + TR lead_sponsor_name ad havuzunu oluşturur."""
+    sites = spark.read.format("delta").load(delta_yolu("silver_sites"))
+    studies = spark.read.format("delta").load(delta_yolu("silver_studies"))
 
-
-def ad_meta_cikar(norm_ad: str) -> tuple[set[str], set[str], bool]:
-    """Bir normalize addan şehirler, üniversite kökleri ve anonim/maskeli yer tutucu bilgisini çıkarır."""
-    kelimeler = set(norm_ad.split())
-    sehirler = kelimeler & TR_SEHIRLER
-    uni_kokler = set()
-    for m in re.finditer(r"\b([a-z]{3,})\s+university\b", norm_ad):
-        w = m.group(1)
-        if w not in {"the", "and", "for", "health", "sciences", "faculty", "medical", "hospital"}:
-            uni_kokler.add(w)
-    maskeli = bool(
-        re.search(
-            r"\b(local institution|investigational site|investigator site|"
-            r"site reference|research site|clinical trial site|clinical study site|"
-            r"site tr\d+)\b",
-            norm_ad,
+    site_adlar = (
+        sites.filter(
+            (F.col("country") == F.lit("Turkey (Türkiye)"))
+            & F.col("facility").isNotNull()
+            & (F.trim(F.col("facility")) != "")
+        )
+        .select(
+            F.trim(F.col("facility")).alias("ham_ad"),
+            F.col("nctId"),
+            F.lit("SITE").alias("kaynak_tip"),
+            F.lit(0).alias("endustri_flag"),
         )
     )
-    return sehirler, uni_kokler, maskeli
+
+    sponsor_adlar = (
+        studies.filter(
+            (F.col("has_tr_site") == F.lit(True))
+            & F.col("lead_sponsor_name").isNotNull()
+            & (F.trim(F.col("lead_sponsor_name")) != "")
+        )
+        .select(
+            F.trim(F.col("lead_sponsor_name")).alias("ham_ad"),
+            F.col("nctId"),
+            F.lit("SPONSOR").alias("kaynak_tip"),
+            F.when(F.col("lead_sponsor_class") == F.lit("INDUSTRY"), F.lit(1))
+            .otherwise(F.lit(0))
+            .alias("endustri_flag"),
+        )
+    )
+
+    havuz = (
+        site_adlar.unionByName(sponsor_adlar)
+        .groupBy("ham_ad")
+        .agg(
+            F.countDistinct("nctId").alias("n_calisma"),
+            F.collect_set("kaynak_tip").alias("_kaynaklar"),
+            F.max("endustri_flag").alias("endustri_sponsor_mi"),
+        )
+        .withColumn(
+            "kaynak",
+            F.when(F.size("_kaynaklar") > 1, F.lit("HER_IKISI")).otherwise(
+                F.element_at("_kaynaklar", 1)
+            ),
+        )
+        .withColumn("norm_ad", kurum_adi_normalize_spark(F.col("ham_ad")))
+        .filter(F.length("norm_ad") >= 3)
+        .withColumn("maskeli_mi", F.col("norm_ad").rlike(MASKELI_DESEN))
+        .withColumn("temiz_ad", kurum_adi_temizle_spark(F.col("norm_ad")))
+        .drop("_kaynaklar")
+    )
+    return havuz
+
+
+def altin_kume_degerlendir(altin_kayitlar: list[dict[str, Any]]) -> dict[str, Any]:
+    """
+    A3: Aynı altın küme üzerinde {ham, temizlenmiş} × {0.3, 0.4, 0.5, 0.6}
+    kesinlik / duyarlılık / F1 tablosunu üretir.
+    Maskeli ad içeren çiftler temizlenmiş yöntemde kesinlikle 0 (farklı) tahmin edilir.
+    """
+    ham_tablo = []
+    temiz_tablo = []
+
+    # Her çift için temizlenmiş Jaccard mesafesini ve maskeli durumunu hesapla
+    zengin = []
+    for r in altin_kayitlar:
+        na, nb = r["norm_a"], r["norm_b"]
+        mask = maskeli_mi_py(na) or maskeli_mi_py(nb)
+        ta, tb = kurum_adi_temizle_py(na), kurum_adi_temizle_py(nb)
+        d_temiz = 1.0 if mask else uc_gram_jaccard_mesafe(ta, tb)
+        zengin.append(
+            {
+                "y": int(r["ayni_kurum"]),
+                "d_ham": float(r["jaccard_mesafe"]),
+                "d_temiz": d_temiz,
+                "maskeli": mask,
+            }
+        )
+
+    for esik in ESIKLER:
+        for mod, hedef_liste, anahtar in [
+            ("ham", ham_tablo, "d_ham"),
+            ("temizlenmis", temiz_tablo, "d_temiz"),
+        ]:
+            tp = fp = fn = tn = 0
+            for z in zengin:
+                tahmin = 1 if (z[anahtar] <= esik and (mod == "ham" or not z["maskeli"])) else 0
+                if tahmin == 1 and z["y"] == 1:
+                    tp += 1
+                elif tahmin == 1 and z["y"] == 0:
+                    fp += 1
+                elif tahmin == 0 and z["y"] == 1:
+                    fn += 1
+                else:
+                    tn += 1
+            p = tp / (tp + fp) if (tp + fp) else 0.0
+            r_val = tp / (tp + fn) if (tp + fn) else 0.0
+            f1 = 2 * p * r_val / (p + r_val) if (p + r_val) else 0.0
+            hedef_liste.append(
+                {
+                    "esik": esik,
+                    "tp": tp,
+                    "fp": fp,
+                    "fn": fn,
+                    "tn": tn,
+                    "kesinlik": round(p, 4),
+                    "duyarlilik": round(r_val, 4),
+                    "f1": round(f1, 4),
+                }
+            )
+    return {"ham": ham_tablo, "temizlenmis": temiz_tablo}
 
 
 def zincirleme_denetle(bilesen_uyeleri: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
-    """
-    30'dan fazla ham ad içeren bileşenlerde farklı şehir veya farklı 'university'
-    kökü birleşmesi (zincirleme riski) olup olmadığını denetler.
-    """
+    """30'dan fazla ham ad içeren bileşenleri denetler."""
     riskliler = []
     for kok, uyeler in bilesen_uyeleri.items():
         if len(uyeler) <= 30:
             continue
-        sehirler = set()
-        uni_kokler = set()
+        sehirler, uni_kokler = set(), set()
         for u in uyeler:
-            kelimeler = set(u["norm_ad"].split())
-            sehirler.update(kelimeler & TR_SEHIRLER)
-            # "X university" kalıbından önceki kelimeyi kök olarak al
-            for m in re.finditer(r"\b([a-z]{3,})\s+university\b", u["norm_ad"]):
-                w = m.group(1)
-                if w not in {"the", "and", "for", "health", "sciences", "faculty", "medical", "hospital"}:
-                    uni_kokler.add(w)
+            s, uk = ad_meta_cikar(u["norm_ad"])
+            sehirler.update(s)
+            uni_kokler.update(uk)
         riskliler.append(
             {
                 "bilesen_koku": kok,
@@ -374,322 +380,334 @@ def zincirleme_denetle(bilesen_uyeleri: dict[str, list[dict[str, Any]]]) -> list
     return riskliler
 
 
-def tam_eslestirme(spark, havuz: DataFrame, ciftler: DataFrame, n_norm: int, vocab_size: int, baslangic: float) -> int:
-    """Altın küme değerlendirmesi, bağlı bileşenler ve Delta yazımı."""
+def main() -> int:
+    baslangic = time.monotonic()
     if not ALTIN_KUME_CSV.exists():
-        print(f"[HATA] Altın küme bulunamadı: {ALTIN_KUME_CSV}. Önce --orneklem çalıştırıp etiketleyin.")
+        print(f"[HATA] Altın küme bulunamadı: {ALTIN_KUME_CSV}")
         return 1
 
-    # 1. Altın kümeyi yükle ve 0.3 / 0.4 / 0.5 / 0.6 eşiklerini değerlendir
-    altin_kayitlar = []
     with ALTIN_KUME_CSV.open("r", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            altin_kayitlar.append(
-                {
-                    "jaccard_mesafe": float(row["jaccard_mesafe"]),
-                    "ayni_kurum": int(row["ayni_kurum"]),
-                }
+        altin_kayitlar = list(csv.DictReader(f))
+
+    # A3: Altın küme karşılaştırması ({ham, temizlenmiş} × {0.3, 0.4, 0.5, 0.6})
+    print("=== A3: Altın Küme Karşılaştırması (Ham vs Temizlenmiş) ===")
+    karsilastirma = altin_kume_degerlendir(altin_kayitlar)
+    for mod in ["ham", "temizlenmis"]:
+        print(f"  -- {mod.upper()} --")
+        for r in karsilastirma[mod]:
+            print(
+                f"    Eşik <= {r['esik']:.1f} | TP={r['tp']:2d} FP={r['fp']:3d} FN={r['fn']:2d} TN={r['tn']:3d} | "
+                f"P={r['kesinlik']:.4f} R={r['duyarlilik']:.4f} F1={r['f1']:.4f}"
             )
 
-    esik_sonuclari = []
-    en_iyi_esik = 0.4
-    en_iyi_f1 = -1.0
-    for esik in ESIKLER:
-        tp = sum(1 for r in altin_kayitlar if r["jaccard_mesafe"] <= esik and r["ayni_kurum"] == 1)
-        fp = sum(1 for r in altin_kayitlar if r["jaccard_mesafe"] <= esik and r["ayni_kurum"] == 0)
-        fn = sum(1 for r in altin_kayitlar if r["jaccard_mesafe"] > esik and r["ayni_kurum"] == 1)
-        tn = sum(1 for r in altin_kayitlar if r["jaccard_mesafe"] > esik and r["ayni_kurum"] == 0)
-        kesinlik = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-        duyarlilik = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-        f1 = (2 * kesinlik * duyarlilik / (kesinlik + duyarlilik)) if (kesinlik + duyarlilik) > 0 else 0.0
-        esik_sonuclari.append(
-            {
-                "esik": esik,
-                "tp": tp,
-                "fp": fp,
-                "fn": fn,
-                "tn": tn,
-                "kesinlik": round(kesinlik, 4),
-                "duyarlilik": round(duyarlilik, 4),
-                "f1": round(f1, 4),
-            }
-        )
-        print(
-            f"  Eşik <= {esik:.1f} | TP={tp:3d} FP={fp:3d} FN={fn:3d} TN={tn:3d} | "
-            f"Kesinlik={kesinlik:.4f} Duyarlılık={duyarlilik:.4f} F1={f1:.4f}"
-        )
-        if f1 > en_iyi_f1:
-            en_iyi_f1 = f1
-            en_iyi_esik = esik
+    en_iyi_satir = max(karsilastirma["temizlenmis"], key=lambda x: x["f1"])
+    en_iyi_esik = en_iyi_satir["esik"]
+    print(f"\nTemizlenmiş en iyi eşik: {en_iyi_esik} (F1={en_iyi_satir['f1']:.4f})")
 
-    print(f"\nSeçilen en iyi eşik (F1={en_iyi_f1:.4f}): {en_iyi_esik}")
-
-    # 2. Seçilen eşikteki kenarları driver'da Union-Find ile birleştir
-    # Önce KORUMASIZ (ham) bağlı bileşenlerde zincirleme riskini ölç
-    kenarlar = (
-        ciftler.filter(F.col("jaccard_mesafe") <= F.lit(en_iyi_esik))
-        .select("norm_a", "norm_b", "jaccard_mesafe")
-        .collect()
-    )
-    print(f"Seçilen eşikteki (<= {en_iyi_esik}) LSH kenar sayısı: {len(kenarlar):,}")
-
-    havuz_satirlari = havuz.collect()
-    # Her norm_ad için tekil kurum_turu ve zincirleme koruma meta verisi
-    norm_endustri: dict[str, bool] = defaultdict(bool)
-    for r in havuz_satirlari:
-        if int(r["endustri_sponsor_mi"]) == 1:
-            norm_endustri[r["norm_ad"]] = True
-
-    norm_tur: dict[str, str] = {}
-    norm_meta: dict[str, tuple[set[str], set[str], bool]] = {}
-    for r in havuz_satirlari:
-        na = r["norm_ad"]
-        if na not in norm_tur:
-            norm_tur[na] = kurum_turu_tekil(na, norm_endustri[na])
-            norm_meta[na] = ad_meta_cikar(na)
-
-    # 2a) Korumasız (ham) Union-Find — zincirleme riski denetimi için
-    uf_ham = UnionFind()
-    for r in havuz_satirlari:
-        uf_ham.bul(r["norm_ad"])
-    for k in kenarlar:
-        uf_ham.birlestir(k["norm_a"], k["norm_b"])
-
-    bilesenler_ham: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for r in havuz_satirlari:
-        kok = uf_ham.bul(r["norm_ad"])
-        bilesenler_ham[kok].append(
-            {
-                "ham_ad": r["ham_ad"],
-                "norm_ad": r["norm_ad"],
-                "n_calisma": int(r["n_calisma"]),
-            }
-        )
-    zincirleme_rapor_ham = zincirleme_denetle(bilesenler_ham)
-    print(f"Korumasız LSH -> >30 ham ad içeren bileşen sayısı: {len(zincirleme_rapor_ham)} (en büyük: {zincirleme_rapor_ham[0]['ham_ad_sayisi'] if zincirleme_rapor_ham else 0:,})")
-
-    # 2b) Zincirleme korumalı Union-Find (kurum türü, şehir, üniversite kökü çelişkisi ve maskeli yer tutucular engellenir;
-    #     ayrıca yüksek kesinlik için koruma eşiği <= 0.35 uygulanır)
-    uf = UnionFind()
-    for r in havuz_satirlari:
-        uf.bul(r["norm_ad"])
-    kabul_edilen_kenar = 0
-    for k in kenarlar:
-        if float(k["jaccard_mesafe"]) > 0.35:
-            continue
-        na, nb = k["norm_a"], k["norm_b"]
-        if norm_tur.get(na) != norm_tur.get(nb):
-            continue
-        seh_a, uni_a, mask_a = norm_meta[na]
-        seh_b, uni_b, mask_b = norm_meta[nb]
-        if mask_a or mask_b:
-            continue
-        # İkisinde de şehir varsa ve kesişimleri boşsa farklı şehirlerdir -> birleştirme
-        if seh_a and seh_b and not (seh_a & seh_b):
-            continue
-        # İkisinde de üniversite kökü varsa ve kesişimleri boşsa farklı üniversitelerdir -> birleştirme
-        if uni_a and uni_b and not (uni_a & uni_b):
-            continue
-        uf.birlestir(na, nb)
-        kabul_edilen_kenar += 1
-
-    print(f"Zincirleme korumalı kabul edilen kenar sayısı (<=0.35 + kural): {kabul_edilen_kenar:,}")
-
-    # Korumalı bileşenlere göre grupla
-    bilesenler: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for r in havuz_satirlari:
-        kok = uf.bul(r["norm_ad"])
-        bilesenler[kok].append(
-            {
-                "ham_ad": r["ham_ad"],
-                "norm_ad": r["norm_ad"],
-                "kaynak": r["kaynak"],
-                "n_calisma": int(r["n_calisma"]),
-                "endustri_sponsor_mi": int(r["endustri_sponsor_mi"]),
-                "kurum_turu": norm_tur[r["norm_ad"]],
-            }
-        )
-
-    zincirleme_rapor_korumali = zincirleme_denetle(bilesenler)
-    print(f"Korumalı LSH -> >30 ham ad içeren bileşen sayısı: {len(zincirleme_rapor_korumali)}")
-
-    # Her bileşene kurum_id, kanonik_ad ve kurum_turu (çoğunluk/tekil) ata
-    sirali_bilesenler = sorted(
-        bilesenler.items(),
-        key=lambda kv: (-sum(u["n_calisma"] for u in kv[1]), -len(kv[1]), kv[0]),
-    )
-
-    eslesme_satirlari = []
-    ornek_bilesenler = []
-    tur_sayilari: Counter[str] = Counter()
-    for idx, (kok, uyeler) in enumerate(sirali_bilesenler, 1):
-        kurum_id = f"K{idx:05d}"
-        en_sik = max(uyeler, key=lambda u: (u["n_calisma"], -len(u["ham_ad"])))
-        kanonik_ad = en_sik["ham_ad"]
-        # Korumalı bileşende tüm üyeler aynı kurum_turu'ndadır
-        kurum_turu = en_sik["kurum_turu"]
-        tur_sayilari[kurum_turu] += 1
-
-        for u in uyeler:
-            eslesme_satirlari.append(
-                (
-                    u["ham_ad"],
-                    u["norm_ad"],
-                    kurum_id,
-                    kanonik_ad,
-                    u["kurum_turu"],
-                    u["kaynak"],
-                    u["n_calisma"],
-                )
-            )
-
-        if len(uyeler) >= 3 and len(ornek_bilesenler) < 15:
-            ornek_bilesenler.append(
-                {
-                    "kurum_id": kurum_id,
-                    "kanonik_ad": kanonik_ad,
-                    "kurum_turu": kurum_turu,
-                    "ham_ad_sayisi": len(uyeler),
-                    "ornek_ham_adlar": [
-                        u["ham_ad"] for u in sorted(uyeler, key=lambda x: -x["n_calisma"])[:6]
-                    ],
-                }
-            )
-
-    # 3. silver_tr_kurum_eslesme Delta tablosunu yaz
-    silver_eslesme_df = spark.createDataFrame(
-        eslesme_satirlari,
-        ["ham_ad", "norm_ad", "kurum_id", "kanonik_ad", "kurum_turu", "kaynak", "n_calisma"],
-    )
-    (
-        silver_eslesme_df.coalesce(4)
-        .write.format("delta")
-        .mode("overwrite")
-        .option("overwriteSchema", "true")
-        .save(delta_yolu("silver_tr_kurum_eslesme"))
-    )
-
-    # 4. gold_tr_kurum (YALNIZ iç kullanım — raporda kurum adıyla sıralama yapılmaz!)
-    gold = spark.read.format("delta").load(delta_yolu("gold_features"))
-    studies = spark.read.format("delta").load(delta_yolu("silver_studies"))
-    tr_gold = (
-        gold.filter((F.col("has_tr_site") == F.lit(True)) & F.col("etiket").isNotNull())
-        .select("nctId", "etiket")
-        .join(
-            studies.select("nctId", F.trim(F.col("lead_sponsor_name")).alias("ham_ad")),
-            on="nctId",
-            how="inner",
-        )
-        .join(
-            silver_eslesme_df.select("ham_ad", "kurum_id", "kanonik_ad", "kurum_turu").distinct(),
-            on="ham_ad",
-            how="left",
-        )
-        .filter(F.col("kurum_id").isNotNull())
-        .groupBy("kurum_id", "kanonik_ad", "kurum_turu")
-        .agg(
-            F.countDistinct("nctId").alias("n_calisma"),
-            F.round(100.0 * F.avg("etiket"), 2).alias("kayboldu_orani"),
-        )
-    )
-    (
-        tr_gold.coalesce(2)
-        .write.format("delta")
-        .mode("overwrite")
-        .option("overwriteSchema", "true")
-        .save(delta_yolu("gold_tr_kurum"))
-    )
-
-    ham_tekil = len(havuz_satirlari)
-    kanonik_tekil_ham = len(bilesenler_ham)
-    kanonik_tekil = len(bilesenler)
-    azalma_yuzde = round(100.0 * (ham_tekil - kanonik_tekil) / ham_tekil, 2)
-
-    gecen_sn = round(time.monotonic() - baslangic, 2)
-    ozet = {
-        "ham_tekil_ad": ham_tekil,
-        "norm_tekil_ad": n_norm,
-        "kanonik_kurum_sayisi_ham_lsh": kanonik_tekil_ham,
-        "kanonik_kurum_sayisi": kanonik_tekil,
-        "azalma_orani_yuzde": azalma_yuzde,
-        "uc_gram_sozluk_boyutu": vocab_size,
-        "altin_kume_boyutu": len(altin_kayitlar),
-        "altin_kume_pozitif": sum(1 for r in altin_kayitlar if r["ayni_kurum"] == 1),
-        "esik_degerlendirme": esik_sonuclari,
-        "secilen_esik": en_iyi_esik,
-        "secilen_esik_f1": round(en_iyi_f1, 4),
-        "secilen_esik_kenar_sayisi": len(kenarlar),
-        "korumali_kenar_sayisi": kabul_edilen_kenar,
-        "buyuk_bilesen_sayisi_30_ustu_ham": len(zincirleme_rapor_ham),
-        "zincirleme_riski_detay_ham": zincirleme_rapor_ham[:7],
-        "buyuk_bilesen_sayisi_30_ustu_korumali": len(zincirleme_rapor_korumali),
-        "zincirleme_riski_detay_korumali": zincirleme_rapor_korumali[:7],
-        "kurum_turu_bilesen_sayilari": dict(tur_sayilari),
-        "ornek_bilesenler": ornek_bilesenler[:10],
-        "sure_sn": gecen_sn,
-    }
-    with OZET_JSON.open("w", encoding="utf-8") as f:
-        json.dump(ozet, f, ensure_ascii=False, indent=2)
-
-    print("\n" + "=" * 60)
-    print("ADIM 5a — KURUM EŞLEŞTİRME TAMAMLANDI")
-    print("=" * 60)
-    print(f"  Ham tekil ad           : {ham_tekil:,}")
-    print(f"  Normalize tekil ad     : {n_norm:,}")
-    print(f"  Kanonik kurum sayısı   : {kanonik_tekil:,} (azalma: %{azalma_yuzde:.2f})")
-    print(f"  Seçilen eşik / F1      : {en_iyi_esik} / {en_iyi_f1:.4f}")
-    print(f"  Süre                   : {gecen_sn:.2f} sn")
-    print("=" * 60)
-    return 0
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="MinHash-LSH Türkiye kurum eşleştirme.")
-    parser.add_argument(
-        "--orneklem",
-        action="store_true",
-        help="Altın küme etiketlemesi için 200 tabakalı aday çifti üretir.",
-    )
-    args = parser.parse_args()
-
-    baslangic = time.monotonic()
     spark = spark_oturumu_olustur(
-        uygulama_adi="Adim05a_KurumEslestirme",
+        uygulama_adi="Adim05a_Rev1_KurumEslestirme",
         driver_memory="8g",
         shuffle_partitions=64,
     )
 
     try:
         havuz = ad_havuzu_olustur(spark).cache()
-        print(f"Türkiye ad havuzu oluşturuldu: {havuz.count():,} tekil ham ad")
+        havuz_satirlari = havuz.collect()
+        ham_tekil = len(havuz_satirlari)
+        maskeli_satirlar = [r for r in havuz_satirlari if bool(r["maskeli_mi"])]
+        aktif_satirlar = [r for r in havuz_satirlari if not bool(r["maskeli_mi"])]
+        print(
+            f"Ham tekil ad: {ham_tekil:,} | MASKELI (dışlanan): {len(maskeli_satirlar):,} | "
+            f"Aktif eşleştirme havuzu: {len(aktif_satirlar):,}"
+        )
 
-        if args.orneklem:
-            _, ciftler, n_norm, vocab_size = lsh_aday_ciftleri_uret(havuz, maks_esik=0.6)
-            print(f"Normalize tekil ad: {n_norm:,} | 3-gram sözlük: {vocab_size:,}")
-            return orneklem_cikar(ciftler.cache())
+        # Yalnız MASKELI OLMAYAN adlar üzerinde temiz_ad ile MinHashLSH çalıştır
+        temiz_df = (
+            havuz.filter(~F.col("maskeli_mi"))
+            .select("temiz_ad")
+            .distinct()
+            .withColumn("tid", F.monotonically_increasing_id())
+            .withColumn(
+                "uc_gramlar",
+                F.expr(
+                    "array_distinct(transform(sequence(1, greatest(length(temiz_ad) - 2, 1)), "
+                    "i -> substring(temiz_ad, i, 3)))"
+                ),
+            )
+            .repartition(64)
+            .cache()
+        )
+        n_temiz_tekil = temiz_df.count()
 
-        # Önce altın kümeden en iyi eşiği belirle, LSH'yi doğrudan o eşikle çalıştır
-        if not ALTIN_KUME_CSV.exists():
-            print(f"[HATA] Altın küme bulunamadı: {ALTIN_KUME_CSV}")
-            return 1
-        altin = []
-        with ALTIN_KUME_CSV.open("r", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                altin.append((float(row["jaccard_mesafe"]), int(row["ayni_kurum"])))
-        en_iyi_esik, en_iyi_f1 = 0.4, -1.0
-        for e in ESIKLER:
-            tp = sum(1 for d, y in altin if d <= e and y == 1)
-            fp = sum(1 for d, y in altin if d <= e and y == 0)
-            fn = sum(1 for d, y in altin if d > e and y == 1)
-            p = tp / (tp + fp) if (tp + fp) else 0.0
-            r = tp / (tp + fn) if (tp + fn) else 0.0
-            f1 = 2 * p * r / (p + r) if (p + r) else 0.0
-            if f1 > en_iyi_f1:
-                en_iyi_f1, en_iyi_esik = f1, e
+        cv = CountVectorizer(inputCol="uc_gramlar", outputCol="ozellikler", binary=True, minDF=1)
+        cv_model = cv.fit(temiz_df)
+        vec_df = cv_model.transform(temiz_df).cache()
+        vec_df.count()
 
-        _, ciftler, n_norm, vocab_size = lsh_aday_ciftleri_uret(havuz, maks_esik=en_iyi_esik)
-        print(f"Normalize tekil ad: {n_norm:,} | 3-gram sözlük: {vocab_size:,} | LSH eşiği: {en_iyi_esik}")
-        return tam_eslestirme(spark, havuz, ciftler, n_norm, vocab_size, baslangic)
+        mh = MinHashLSH(inputCol="ozellikler", outputCol="hashler", numHashTables=10, seed=42)
+        mh_model = mh.fit(vec_df)
+
+        t_lsh0 = time.monotonic()
+        kenarlar = (
+            mh_model.approxSimilarityJoin(vec_df, vec_df, en_iyi_esik, distCol="jaccard_mesafe")
+            .filter(F.col("datasetA.tid") < F.col("datasetB.tid"))
+            .select(
+                F.col("datasetA.temiz_ad").alias("ta"),
+                F.col("datasetB.temiz_ad").alias("tb"),
+                F.col("jaccard_mesafe"),
+            )
+            .collect()
+        )
+        lsh_sure_sn = round(time.monotonic() - t_lsh0, 2)
+        print(
+            f"Temiz tekil ad: {n_temiz_tekil:,} | 3-gram sözlük: {len(cv_model.vocabulary):,} | "
+            f"LSH kenar (<= {en_iyi_esik}): {len(kenarlar):,} ({lsh_sure_sn:.2f} sn)"
+        )
+
+        # Her temiz_ad için baskın kurum_turu ve meta (şehir/uni kökü) hesapla
+        temiz_endustri: dict[str, bool] = defaultdict(bool)
+        temiz_turler: dict[str, Counter[str]] = defaultdict(Counter)
+        temiz_sehir: dict[str, set[str]] = defaultdict(set)
+        temiz_uni: dict[str, set[str]] = defaultdict(set)
+
+        for r in aktif_satirlar:
+            ta = r["temiz_ad"]
+            na = r["norm_ad"]
+            end = int(r["endustri_sponsor_mi"]) == 1
+            if end:
+                temiz_endustri[ta] = True
+            kt = kurum_turu_tekil(na, end, False)
+            temiz_turler[ta][kt] += int(r["n_calisma"])
+            s, u = ad_meta_cikar(na)
+            temiz_sehir[ta].update(s)
+            temiz_uni[ta].update(u)
+
+        temiz_baskin_tur = {
+            ta: ("ENDUSTRI" if temiz_endustri[ta] else c.most_common(1)[0][0])
+            for ta, c in temiz_turler.items()
+        }
+
+        # Korumalı Union-Find (temiz_ad düğümleri üzerinde)
+        uf = UnionFind()
+        for r in aktif_satirlar:
+            uf.bul(r["temiz_ad"])
+
+        kabul_kenar = 0
+        for k in kenarlar:
+            ta, tb = k["ta"], k["tb"]
+            if temiz_baskin_tur.get(ta) != temiz_baskin_tur.get(tb):
+                continue
+            sa, sb = temiz_sehir[ta], temiz_sehir[tb]
+            if sa and sb and not (sa & sb):
+                continue
+            ua, ub = temiz_uni[ta], temiz_uni[tb]
+            if ua and ub and not (ua & ub):
+                continue
+            uf.birlestir(ta, tb)
+            kabul_kenar += 1
+
+        print(f"Korumalı kabul edilen kenar: {kabul_kenar:,} / {len(kenarlar):,}")
+
+        # Bileşenleri oluştur (aktif adlar + her maskeli ad kendi tekil bileşeninde MASKELI olarak)
+        bilesenler: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for r in aktif_satirlar:
+            kok = uf.bul(r["temiz_ad"])
+            end = int(r["endustri_sponsor_mi"]) == 1
+            kt = kurum_turu_tekil(r["norm_ad"], end, False)
+            bilesenler[kok].append(
+                {
+                    "ham_ad": r["ham_ad"],
+                    "norm_ad": r["norm_ad"],
+                    "temiz_ad": r["temiz_ad"],
+                    "kaynak": r["kaynak"],
+                    "n_calisma": int(r["n_calisma"]),
+                    "kurum_turu": kt,
+                    "maskeli_mi": False,
+                }
+            )
+
+        zincirleme_rapor = zincirleme_denetle(bilesenler)
+        print(f"Temizlenmiş korumalı LSH -> >30 ham ad içeren bileşen sayısı: {len(zincirleme_rapor)}")
+
+        sirali_bilesenler = sorted(
+            bilesenler.items(),
+            key=lambda kv: (-sum(u["n_calisma"] for u in kv[1]), -len(kv[1]), kv[0]),
+        )
+
+        eslesme_satirlari = []
+        ham_to_kurum: dict[str, str] = {}
+        ornek_bilesenler = []
+        tur_sayilari: Counter[str] = Counter()
+
+        for idx, (kok, uyeler) in enumerate(sirali_bilesenler, 1):
+            kurum_id = f"K{idx:05d}"
+            en_sik = max(uyeler, key=lambda u: (u["n_calisma"], -len(u["ham_ad"])))
+            kanonik_ad = en_sik["ham_ad"]
+            baskin_tur = Counter(u["kurum_turu"] for u in uyeler).most_common(1)[0][0]
+            tur_sayilari[baskin_tur] += 1
+
+            for u in uyeler:
+                ham_to_kurum[u["ham_ad"]] = kurum_id
+                eslesme_satirlari.append(
+                    (
+                        u["ham_ad"],
+                        u["norm_ad"],
+                        kurum_id,
+                        kanonik_ad,
+                        u["kurum_turu"],
+                        u["kaynak"],
+                        u["n_calisma"],
+                    )
+                )
+
+            if len(uyeler) >= 4 and len(ornek_bilesenler) < 12:
+                ornek_bilesenler.append(
+                    {
+                        "kurum_id": kurum_id,
+                        "kanonik_ad": kanonik_ad,
+                        "kurum_turu": baskin_tur,
+                        "ham_ad_sayisi": len(uyeler),
+                        "ornek_ham_adlar": [
+                            u["ham_ad"] for u in sorted(uyeler, key=lambda x: -x["n_calisma"])[:6]
+                        ],
+                    }
+                )
+
+        # Maskeli adları eşleştirmeden kendi tekil MASKELI satırları olarak ekle
+        for m_idx, r in enumerate(maskeli_satirlar, 1):
+            kid = f"MASKELI_{m_idx:05d}"
+            ham_to_kurum[r["ham_ad"]] = kid
+            end = int(r["endustri_sponsor_mi"]) == 1
+            kt = kurum_turu_tekil(r["norm_ad"], end, True)
+            eslesme_satirlari.append(
+                (
+                    r["ham_ad"],
+                    r["norm_ad"],
+                    kid,
+                    "MASKELI",
+                    kt,
+                    r["kaynak"],
+                    int(r["n_calisma"]),
+                )
+            )
+
+        # A4: Nihai korumalı pipeline'ı altın kümede değerlendir (aynı kurum_id -> 1)
+        tp = fp = fn = tn = 0
+        for r in altin_kayitlar:
+            y = int(r["ayni_kurum"])
+            ka = ham_to_kurum.get(r["ham_a"])
+            kb = ham_to_kurum.get(r["ham_b"])
+            tahmin = (
+                1
+                if (
+                    ka is not None
+                    and kb is not None
+                    and ka == kb
+                    and not ka.startswith("MASKELI_")
+                )
+                else 0
+            )
+            if tahmin == 1 and y == 1:
+                tp += 1
+            elif tahmin == 1 and y == 0:
+                fp += 1
+            elif tahmin == 0 and y == 1:
+                fn += 1
+            else:
+                tn += 1
+        p_nihai = tp / (tp + fp) if (tp + fp) else 0.0
+        r_nihai = tp / (tp + fn) if (tp + fn) else 0.0
+        f1_nihai = 2 * p_nihai * r_nihai / (p_nihai + r_nihai) if (p_nihai + r_nihai) else 0.0
+        nihai_eval = {
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+            "tn": tn,
+            "kesinlik": round(p_nihai, 4),
+            "duyarlilik": round(r_nihai, 4),
+            "f1": round(f1_nihai, 4),
+        }
+        print(
+            f"\n=== A4: Nihai Korumalı Pipeline Altın Küme Skoru ===\n"
+            f"  TP={tp} FP={fp} FN={fn} TN={tn} | P={p_nihai:.4f} R={r_nihai:.4f} F1={f1_nihai:.4f}"
+        )
+
+        # Delta tablolarını yaz
+        silver_eslesme_df = spark.createDataFrame(
+            eslesme_satirlari,
+            ["ham_ad", "norm_ad", "kurum_id", "kanonik_ad", "kurum_turu", "kaynak", "n_calisma"],
+        )
+        (
+            silver_eslesme_df.coalesce(4)
+            .write.format("delta")
+            .mode("overwrite")
+            .option("overwriteSchema", "true")
+            .save(delta_yolu("silver_tr_kurum_eslesme"))
+        )
+
+        gold = spark.read.format("delta").load(delta_yolu("gold_features"))
+        studies = spark.read.format("delta").load(delta_yolu("silver_studies"))
+        tr_gold = (
+            gold.filter((F.col("has_tr_site") == F.lit(True)) & F.col("etiket").isNotNull())
+            .select("nctId", "etiket")
+            .join(
+                studies.select("nctId", F.trim(F.col("lead_sponsor_name")).alias("ham_ad")),
+                on="nctId",
+                how="inner",
+            )
+            .join(
+                silver_eslesme_df.select("ham_ad", "kurum_id", "kanonik_ad", "kurum_turu").distinct(),
+                on="ham_ad",
+                how="left",
+            )
+            .filter(F.col("kurum_id").isNotNull())
+            .groupBy("kurum_id", "kanonik_ad", "kurum_turu")
+            .agg(
+                F.countDistinct("nctId").alias("n_calisma"),
+                F.round(100.0 * F.avg("etiket"), 2).alias("kayboldu_orani"),
+            )
+        )
+        (
+            tr_gold.coalesce(2)
+            .write.format("delta")
+            .mode("overwrite")
+            .option("overwriteSchema", "true")
+            .save(delta_yolu("gold_tr_kurum"))
+        )
+
+        kanonik_aktif = len(bilesenler)
+        aktif_ham_sayisi = len(aktif_satirlar)
+        azalma_aktif = round(100.0 * (aktif_ham_sayisi - kanonik_aktif) / aktif_ham_sayisi, 2)
+        gecen_sn = round(time.monotonic() - baslangic, 2)
+
+        ozet = {
+            "ham_tekil_ad": ham_tekil,
+            "maskeli_ad_sayisi": len(maskeli_satirlar),
+            "aktif_ham_ad_sayisi": aktif_ham_sayisi,
+            "temiz_tekil_ad": n_temiz_tekil,
+            "kanonik_kurum_sayisi": kanonik_aktif,
+            "azalma_orani_aktif_yuzde": azalma_aktif,
+            "uc_gram_sozluk_boyutu": len(cv_model.vocabulary),
+            "temizlenen_jenerik_df2": JENERIK_KELIMELER_DF2,
+            "temizlenen_bolum_uzmanlik": BOLUM_UZMANLIK_KELIMELERI,
+            "esik_karsilastirma": karsilastirma,
+            "secilen_esik": en_iyi_esik,
+            "secilen_esik_f1": en_iyi_satir["f1"],
+            "nihai_pipeline_altin_kume": nihai_eval,
+            "lsh_kenar_sayisi": len(kenarlar),
+            "korumali_kenar_sayisi": kabul_kenar,
+            "lsh_sure_sn": lsh_sure_sn,
+            "buyuk_bilesen_sayisi_30_ustu": len(zincirleme_rapor),
+            "zincirleme_riski_detay": zincirleme_rapor[:10],
+            "kurum_turu_bilesen_sayilari": dict(tur_sayilari),
+            "ornek_bilesenler": ornek_bilesenler[:10],
+            "sure_sn": gecen_sn,
+        }
+        with OZET_JSON.open("w", encoding="utf-8") as f:
+            json.dump(ozet, f, ensure_ascii=False, indent=2)
+
+        print(f"\nAdım 5a (Revizyon 1) tamamlandı ({gecen_sn:.2f} sn) -> {OZET_JSON}")
+        return 0
     finally:
         spark.stop()
 

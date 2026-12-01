@@ -78,10 +78,17 @@ def eski_spark_tmp_temizle() -> None:
     Önceki oturumlardan kalan data/_spark_tmp/spark-* geçici klasörlerini
     silmeyi dener; dosya kilidi vb. hatalarda sessizce geçer.
     """
+    # DÜZELTME (Claude): Önceden TÜM spark-* klasörleri siliniyordu; aynı anda çalışan
+    # başka bir Spark işinin canlı geçici klasörü de silinip o iş FileNotFoundError ile
+    # çöküyordu. Artık yalnız 6 saatten uzun süredir dokunulmamış klasörler silinir.
     if not SPARK_TMP_DIZINI.exists():
         return
-    for oge in SPARK_TMP_DIZINI.glob("spark-*"):
+    import time as _time
+    esik = _time.time() - 6 * 3600
+    for oge in list(SPARK_TMP_DIZINI.glob("spark-*")) + list(SPARK_TMP_DIZINI.glob("blockmgr-*")):
         try:
+            if oge.stat().st_mtime > esik:
+                continue
             if oge.is_dir():
                 shutil.rmtree(oge, ignore_errors=True)
             else:

@@ -41,6 +41,21 @@ Her adımın sonunda Gemini `durum/adim-XX.md` dosyasına özet yazar; Claude ko
 - HLL bu ölçekte kesin sayımdan hızlı değil (1,24 sn vs 1,49+ sn); avantajı sabit bellek + tek geçişli GROUPING SETS. Raporda dürüstçe böyle yazılacak.
 - Etik kararı: kurum düzeyinde "kaybetme oranı" sıralaması yayımlanmaz; yalnız kurum türü düzeyinde raporlanır.
 
+### Adım 5 sonrası bulgular
+- Altın küme (200 çift) etiketleri Claude örneklemesinde (40 çift) doğru.
+- Ham LSH F1 ≈ 0,39: nedeni jenerik kelimeler ("training and research hospital", "university faculty of medicine") ve maskeli yer tutucular ("Local Institution - 0403", "Investigational Site Number ...") → Adım 6A'da jenerik kelime çıkarma + maskeleme ile yeniden değerlendirilecek.
+- **Ana Türkiye bulgusu:** TR kayboldu 2008–15 %46,1 → 2020–23 %97,5. Kurum türü ağırlıkları sabitlenince 2020–23 = %65,3 → artışın %62,6'sı kompozisyon (endüstri payı %66 → %3; akademik tek merkezli pay %21 → %79), %37,4'ü kurum içi kötüleşme.
+
+### Adım 6 sonrası bulgular (Claude sklearn ile bağımsız doğruladı)
+- Çöküş nedeni: `eski_spark_tmp_temizle()` canlı Spark işlerinin geçici klasörünü siliyordu → yalnız 6 saatten eski klasörleri silecek şekilde düzeltildi. KURAL: Spark işi çalışırken ikinci bir Spark betiği başlatılmaz.
+- S3/S4 ablasyonu S2'nin hiperparametreleriyle (ızgara yok) — hem hız hem adil karşılaştırma.
+- Test (2019+, N=56.306) ROC-AUC: S1 0,868 · S2 0,881 (GBT, en iyi) · S3 (+sızıntı) 0,917 · S4 (yalnız sızıntı) 0,740. PR-AUC(bildirildi): 0,552 / 0,582 / 0,693 / 0,391.
+- Sınıf ağırlığı kazanç sağlamadı (Brier kötüleşti). Rastgele bölme ROC 0,876 ~ zamansal; PR farkı taban oran farkından.
+- Üç sınıf: erken sonlanma F1 yalnız 0,16 → erken sonlanma kayıt anından zor tahmin edilir.
+- UNKNOWN dahil: ROC 0,902.
+- Adalet: OTHER_GOV yanlış pozitif oranı 0,94; ABD dışı 0,47 vs ABD 0,10 → model "ABD dışı / kamu" çalışmalarını aşırı damgalıyor; raporda etik bölümünde.
+- En önemli özellikler: has_us_site, kayit_yili, sponsor_onceki_calisma, n_primary_outcomes, sponsor_onceki_bildirme_orani.
+
 ## Sızıntı kuralı (zorlu görev)
 Yasak alanlar: overallStatus, whyStopped, lastUpdatePostDate, resultsFirstPostDate, gerçekleşen (ACTUAL) tarih ve katılımcı sayıları, referencesModule.
 Dikkat: API **güncel** kaydı verir, kayıt anını değil. `enrollmentInfo.count` WITHDRAWN için ACTUAL=0 → ağır sızıntı; yalnız ESTIMATED tipinde kullanılabilir ya da hiç kullanılmaz. Eğitim/test ayrımı zamansal (kayıt yılına göre).
