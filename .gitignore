@@ -11,3 +11,5 @@ spark-warehouse/
 metastore_db/
 derby.log
 durum/*.log
+data/titck/*.pdf
+.env

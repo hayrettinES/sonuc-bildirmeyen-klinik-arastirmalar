@@ -56,6 +56,13 @@ Her adımın sonunda Gemini `durum/adim-XX.md` dosyasına özet yazar; Claude ko
 - Adalet: OTHER_GOV yanlış pozitif oranı 0,94; ABD dışı 0,47 vs ABD 0,10 → model "ABD dışı / kamu" çalışmalarını aşırı damgalıyor; raporda etik bölümünde.
 - En önemli özellikler: has_us_site, kayit_yili, sponsor_onceki_calisma, n_primary_outcomes, sponsor_onceki_bildirme_orani.
 
+### Adım 7 sonrası bulgular (Claude bağımsız Logit ile birebir doğruladı)
+- INDUSTRY vs OTHER (N=203.949): ham OR 0,334 → M4 (faz, alan, dönem, ABD, FDA kontrollü) OR 0,407 [0,395; 0,418]. Kontroller avantajı biraz küçültüyor ama kaybettirmiyor → **iddia registry'de sonuç bildirme için çürütüldü**. Sürekli yıl ile de 0,412.
+- ABD dışı OR 0,167, ABD içi OR 0,758 → yasal yükümlülük farkı büyük ölçüde kapatıyor.
+- MH OR 0,360; 116 tabakanın 8'inde (çoğu erken faz) endüstri daha kötü.
+- Türkiye: INDUSTRY %27,4 vs OTHER %98,1 kayboldu.
+- Adım 8 için: referencesModule (DERIVED = PubMed'in NCT ile otomatik bağladığı yayın, RESULT = sonuç yayını) ham veride mevcut → "dergide yayımlanmış mı?" sorusu tüm 600 bin çalışma için API'siz cevaplanabilir.
+
 ## Sızıntı kuralı (zorlu görev)
 Yasak alanlar: overallStatus, whyStopped, lastUpdatePostDate, resultsFirstPostDate, gerçekleşen (ACTUAL) tarih ve katılımcı sayıları, referencesModule.
 Dikkat: API **güncel** kaydı verir, kayıt anını değil. `enrollmentInfo.count` WITHDRAWN için ACTUAL=0 → ağır sızıntı; yalnız ESTIMATED tipinde kullanılabilir ya da hiç kullanılmaz. Eğitim/test ayrımı zamansal (kayıt yılına göre).
