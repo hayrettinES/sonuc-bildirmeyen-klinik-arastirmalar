@@ -2,6 +2,7 @@
 data/raw/
 data/delta/
 data/_spark_tmp/
+data/metin/
 models/
 tools/hadoop/
 __pycache__/

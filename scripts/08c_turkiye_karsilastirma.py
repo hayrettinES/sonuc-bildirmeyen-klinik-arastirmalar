@@ -530,11 +530,27 @@ def main() -> int:
     ax.set_yscale("log")
     ax.set_ylim(0.32, 5.2)
     ax.set_xticks(x)
-    ax.set_xticklabels(donemler_4, fontsize=10)
-    ax.set_ylabel("Kontrollü Türkiye Odds Oranı (Log Ölçek)\n(OR > 1: Türkiye Aynı Özellikli Dünya Çalışmasından Daha Çok Kaybeder)")
-    ax.set_title("Dönem Bazında Kontrollü Türkiye Odds Oranı (Faz, Alan, Sponsor, ABD ve FDA)", fontsize=11)
+    ax.set_xticklabels(
+        [
+            "2008–2011\n(2008–15 O/E=0,811)",
+            "2012–2015\n(2008–15 O/E=0,811)",
+            "2016–2019\n(O/E=0,996)",
+            "2020–2023\n(O/E=1,015; %97,5 vs %96,1)",
+        ],
+        fontsize=8.8,
+    )
+    ax.set_ylabel("Kontrollü Türkiye Odds Oranı (Log Ölçek)\n(Not: OR odds oranıdır, olasılık oranı değildir)")
+    ax.set_title("Dönem Bazında Kontrollü Türkiye Odds Oranı ve Standardize O/E Değerleri", fontsize=11)
     ax.legend(loc="upper left", frameon=True)
-    fig.tight_layout()
+    fig.text(
+        0.5,
+        0.01,
+        "Tavan etkisi notu: 2020–2023'te beklenen dünya kaybolma oranı %96,1 olduğundan OR=2,89 yalnızca +1,43 yp olasılık farkına (O/E=1,015) karşılık gelir.",
+        ha="center",
+        fontsize=8.2,
+        color="#444444",
+    )
+    fig.tight_layout(rect=[0, 0.04, 1, 1])
     fig.savefig(GRAFIK_DIZINI / "19_tr_or_donem.png")
     plt.close(fig)
 

@@ -63,6 +63,13 @@ Her adımın sonunda Gemini `durum/adim-XX.md` dosyasına özet yazar; Claude ko
 - Türkiye: INDUSTRY %27,4 vs OTHER %98,1 kayboldu.
 - Adım 8 için: referencesModule (DERIVED = PubMed'in NCT ile otomatik bağladığı yayın, RESULT = sonuç yayını) ham veride mevcut → "dergide yayımlanmış mı?" sorusu tüm 600 bin çalışma için API'siz cevaplanabilir.
 
+### Adım 8 sonrası bulgular (Claude O/E'yi bağımsız birebir doğruladı)
+- Türkiye genel: ham %83,7 vs dünya %76,7; tabaka bileşimiyle beklenen %84,9 → O/E 0,986; kontrollü OR 1,06 (anlamsız). **Ham fark tamamen bileşimden.**
+- Dönem: 2008–15 O/E 0,81 (TR daha iyi) · 2016–19 O/E 1,00 · 2020–23 O/E 1,015 ama OR 2,89. Bu çelişki değil, tavan etkisi: %96–97'lik tabanda odds oranı büyük, olasılık farkı ~1,5 puan. "2,89 kat olasılık" ifadesi YANLIŞ → düzeltilecek.
+- TAM_KAYIP (registry + PubMed): TR %57,4 vs dünya %45,3; kontrollü OR 1,13. Europe PMC düzeltmesiyle gerçek tam kayıp TR %52,4 vs dünya %38,5.
+- Hiç güncellenmemiş kayıt (<30 gün): TR %38,5 vs dünya %19,2 → erken sonlanmanın kayda geçmemesinin olası açıklaması.
+- TİTCK: çok uluslu CT.gov kayıtları (~170–210/yıl) ≈ TİTCK Faz III başvuruları; yalnız TR kayıtları 586 → 3.106 (TİTCK kapsamı dışındaki akademik/tez çalışmaları).
+
 ## Sızıntı kuralı (zorlu görev)
 Yasak alanlar: overallStatus, whyStopped, lastUpdatePostDate, resultsFirstPostDate, gerçekleşen (ACTUAL) tarih ve katılımcı sayıları, referencesModule.
 Dikkat: API **güncel** kaydı verir, kayıt anını değil. `enrollmentInfo.count` WITHDRAWN için ACTUAL=0 → ağır sızıntı; yalnız ESTIMATED tipinde kullanılabilir ya da hiç kullanılmaz. Eğitim/test ayrımı zamansal (kayıt yılına göre).
