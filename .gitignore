@@ -4,6 +4,7 @@ data/delta/
 data/_spark_tmp/
 data/metin/
 models/
+app/veri/
 tools/hadoop/
 __pycache__/
 *.pyc
