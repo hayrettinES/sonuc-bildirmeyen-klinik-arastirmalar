@@ -697,23 +697,81 @@ def main() -> int:
         f"artışın %{tr_sayi(std5['kompozisyon_payi_yuzde'], 1)}'sının bileşim değişiminden (endüstri payı %66→%3; akademik tek merkezli pay %21→%79), "
         f"%{tr_sayi(std5['kurum_ici_payi_yuzde'], 1)}'ünün kurum içi kötüleşmeden geldiğini göstermektedir."
     )
-    r.kutu(
-        "Odds Oranı ve Tavan Etkisi",
-        f"2020–2023 döneminde Türkiye için kontrollü odds oranı OR={tr_sayi(a08c['logit_kayboldu']['donem_bazli_or']['2020-2023']['or'], 2)} iken "
-        f"dolaylı standardizasyon O/E={tr_sayi(oe['2020-2023']['oe'], 3)} (gözlenen %{tr_sayi(oe['2020-2023']['gozlenen_oran_pct'], 1)} vs beklenen "
-        f"%{tr_sayi(oe['2020-2023']['beklenen_oran_pct'], 1)}) düzeyindedir. OR bir olasılık oranı değil odds oranıdır; %96'lık tabanda tavan etkisi "
-        f"nedeniyle yalnızca +1,43 yüzde puanlık olasılık farkı odds ölçeğinde yüksek bir orana karşılık gelir.",
-    )
     r.tablo(
-        "Türkiye Dolaylı Standardizasyon (O/E) ve Kontrollü Lojistik Regresyon Özeti",
+        "Türkiye vs Dünya Genel Karşılaştırma ve Dolaylı Standardizasyon Özeti",
         ["Dönem", "Türkiye N", "Gözlenen (%)", "Beklenen (%)", "O/E [%95 Bootstrap GA]", "Kontrollü OR (kayboldu)"],
         [
             ["Genel (2008–2023)", tr_sayi(oe["genel"]["n"]), tr_sayi(oe["genel"]["gozlenen_oran_pct"], 2), tr_sayi(oe["genel"]["beklenen_oran_pct"], 2), f"{tr_sayi(oe['genel']['oe'], 3)} [{tr_sayi(oe['genel']['oe_ga_alt'], 3)}; {tr_sayi(oe['genel']['oe_ga_ust'], 3)}]", tr_sayi(or_tr_gen, 2)],
-            ["2008–2015", tr_sayi(oe["2008-2015"]["n"]), tr_sayi(oe["2008-2015"]["gozlenen_oran_pct"], 2), tr_sayi(oe["2008-2015"]["beklenen_oran_pct"], 2), f"{tr_sayi(oe['2008-2015']['oe'], 3)} [{tr_sayi(oe['2008-2015']['oe_ga_alt'], 3)}; {tr_sayi(oe['2008-2015']['oe_ga_ust'], 3)}]", "0,53 / 0,62"],
+            ["2008–2015", tr_sayi(oe["2008-2015"]["n"]), tr_sayi(oe["2008-2015"]["gozlenen_oran_pct"], 2), tr_sayi(oe["2008-2015"]["beklenen_oran_pct"], 2), f"{tr_sayi(oe['2008-2015']['oe'], 3)} [{tr_sayi(oe['2008-2015']['oe_ga_alt'], 3)}; {tr_sayi(oe['2008-2015']['oe_ga_ust'], 3)}]", f"{tr_sayi(a08c['logit_kayboldu']['donem_bazli_or']['2008-2011']['or'], 2)} / {tr_sayi(a08c['logit_kayboldu']['donem_bazli_or']['2012-2015']['or'], 2)}"],
             ["2016–2019", tr_sayi(oe["2016-2019"]["n"]), tr_sayi(oe["2016-2019"]["gozlenen_oran_pct"], 2), tr_sayi(oe["2016-2019"]["beklenen_oran_pct"], 2), f"{tr_sayi(oe['2016-2019']['oe'], 3)} [{tr_sayi(oe['2016-2019']['oe_ga_alt'], 3)}; {tr_sayi(oe['2016-2019']['oe_ga_ust'], 3)}]", tr_sayi(a08c["logit_kayboldu"]["donem_bazli_or"]["2016-2019"]["or"], 2)],
             ["2020–2023", tr_sayi(oe["2020-2023"]["n"]), tr_sayi(oe["2020-2023"]["gozlenen_oran_pct"], 2), tr_sayi(oe["2020-2023"]["beklenen_oran_pct"], 2), f"{tr_sayi(oe['2020-2023']['oe'], 3)} [{tr_sayi(oe['2020-2023']['oe_ga_alt'], 3)}; {tr_sayi(oe['2020-2023']['oe_ga_ust'], 3)}]", tr_sayi(a08c["logit_kayboldu"]["donem_bazli_or"]["2020-2023"]["or"], 2)],
         ],
     )
+
+    r.baslik("9.1. Dönemlere Göre Türkiye ve Tavan Etkisi", 2)
+    donem_or = a08c["logit_kayboldu"]["donem_bazli_or"]
+    or_08_11 = donem_or["2008-2011"]
+    or_12_15 = donem_or["2012-2015"]
+    or_16_19 = donem_or["2016-2019"]
+    or_20_23 = donem_or["2020-2023"]
+
+    def _p_fmt(p_val: float) -> str:
+        return "<0,001" if p_val < 0.001 else tr_sayi(p_val, 3)
+
+    r.tablo(
+        "Dönemlere Göre Türkiye Gözlenen–Beklenen Oranları (O/E) ve Kontrollü Odds Oranları (OR)",
+        ["Dönem", "Türkiye Gözlenen (%)", "Beklenen (%)", "O/E [%95 GA]", "Kontrollü OR [%95 GA]", "p-değeri"],
+        [
+            [
+                "2008–2015",
+                tr_sayi(oe["2008-2015"]["gozlenen_oran_pct"], 2),
+                tr_sayi(oe["2008-2015"]["beklenen_oran_pct"], 2),
+                f"{tr_sayi(oe['2008-2015']['oe'], 3)} [{tr_sayi(oe['2008-2015']['oe_ga_alt'], 3)}; {tr_sayi(oe['2008-2015']['oe_ga_ust'], 3)}]",
+                f"08–11: {tr_sayi(or_08_11['or'], 2)} [{tr_sayi(or_08_11['ci_alt'], 2)}; {tr_sayi(or_08_11['ci_ust'], 2)}] | 12–15: {tr_sayi(or_12_15['or'], 2)} [{tr_sayi(or_12_15['ci_alt'], 2)}; {tr_sayi(or_12_15['ci_ust'], 2)}]",
+                f"{_p_fmt(or_08_11['p_degeri'])} / {_p_fmt(or_12_15['p_degeri'])}",
+            ],
+            [
+                "2016–2019",
+                tr_sayi(oe["2016-2019"]["gozlenen_oran_pct"], 2),
+                tr_sayi(oe["2016-2019"]["beklenen_oran_pct"], 2),
+                f"{tr_sayi(oe['2016-2019']['oe'], 3)} [{tr_sayi(oe['2016-2019']['oe_ga_alt'], 3)}; {tr_sayi(oe['2016-2019']['oe_ga_ust'], 3)}]",
+                f"{tr_sayi(or_16_19['or'], 2)} [{tr_sayi(or_16_19['ci_alt'], 2)}; {tr_sayi(or_16_19['ci_ust'], 2)}]",
+                _p_fmt(or_16_19["p_degeri"]),
+            ],
+            [
+                "2020–2023",
+                tr_sayi(oe["2020-2023"]["gozlenen_oran_pct"], 2),
+                tr_sayi(oe["2020-2023"]["beklenen_oran_pct"], 2),
+                f"{tr_sayi(oe['2020-2023']['oe'], 3)} [{tr_sayi(oe['2020-2023']['oe_ga_alt'], 3)}; {tr_sayi(oe['2020-2023']['oe_ga_ust'], 3)}]",
+                f"{tr_sayi(or_20_23['or'], 2)} [{tr_sayi(or_20_23['ci_alt'], 2)}; {tr_sayi(or_20_23['ci_ust'], 2)}]",
+                _p_fmt(or_20_23["p_degeri"]),
+            ],
+        ],
+    )
+    r.paragraf(
+        f"Dönem kırılımı Türkiye'nin görece konumunun zamana göre belirgin biçimde değiştiğini ortaya koymaktadır. "
+        f"2008–2015 döneminde Türkiye beklenenden anlamlı biçimde daha iyi performans göstermektedir "
+        f"(gözlenen %{tr_sayi(oe['2008-2015']['gozlenen_oran_pct'], 1)} vs beklenen %{tr_sayi(oe['2008-2015']['beklenen_oran_pct'], 1)}, "
+        f"O/E={tr_sayi(oe['2008-2015']['oe'], 3)}, kontrollü OR={tr_sayi(or_08_11['or'], 2)} ve {tr_sayi(or_12_15['or'], 2)}, p<0,001). "
+        f"2016–2019 döneminde Türkiye dünyayla istatistiksel olarak aynı düzeydedir "
+        f"(O/E={tr_sayi(oe['2016-2019']['oe'], 3)}, kontrollü OR={tr_sayi(or_16_19['or'], 2)}, p={_p_fmt(or_16_19['p_degeri'])}). "
+        f"2020–2023 döneminde ise kontrollü odds oranı OR={tr_sayi(or_20_23['or'], 2)} (p<0,001) olarak yükselmesine karşın "
+        f"gözlenen (%{tr_sayi(oe['2020-2023']['gozlenen_oran_pct'], 1)}) ile beklenen (%{tr_sayi(oe['2020-2023']['beklenen_oran_pct'], 1)}) "
+        f"arasındaki mutlak olasılık farkı yalnızca +{tr_sayi(oe['2020-2023']['fark_yp'], 2)} yüzde puan (~1,4 yüzde puan; "
+        f"O/E={tr_sayi(oe['2020-2023']['oe'], 3)}) düzeyinde kalmaktadır, çünkü bu dönemde karşılaştırılabilir dünya çalışmalarında da beklenen kayıp %96 dolayındadır."
+    )
+    r.paragraf(
+        f"Bu ayrışmayı doğru yorumlamak için odds oranı ile olasılık oranı arasındaki matematiksel farkı vurgulamak gerekir. "
+        f"Odds oranı (OR), iki grubun gerçekleşme olasılıklarının değil, odds değerlerinin (p / (1 − p)) oranıdır. "
+        f"Taban kaybolma oranı %96 gibi çok yüksek bir düzeye yaklaştığında paydadaki (1 − p) terimi küçülür ve tavan etkisi nedeniyle "
+        f"olasılık ölçeğindeki küçük farklar odds ölçeğinde hızla büyür: beklenen kayıp %{tr_sayi(oe['2020-2023']['beklenen_oran_pct'], 1)} iken "
+        f"gözlenen kaybın %{tr_sayi(oe['2020-2023']['gozlenen_oran_pct'], 1)}'e çıkması olasılık ölçeğinde yalnız ~1,4 yüzde puanlık bir artış "
+        f"(O/E={tr_sayi(oe['2020-2023']['oe'], 3)}) üretirken, odds ölçeğinde OR={tr_sayi(or_20_23['or'], 2)} gibi yüksek bir değer doğurur. "
+        f"Dolayısıyla yüksek tabanlı dönemlerde OR tek başına olasılık farkı gibi okunmamalı, mutlaka O/E oranı ve mutlak yüzde puan farkıyla birlikte değerlendirilmelidir."
+    )
+    r.sekil("19_tr_or_donem.png", "Dönem bazında kontrollü Türkiye odds oranları ve standardize O/E değerleri.")
+
+    r.baslik("9.2. Yayın Bağlantıları, Europe PMC Düzeltmesi ve TİTCK Karşılaştırması", 2)
     r.paragraf(
         f"Tamamlanmış (`COMPLETED`) çalışmalarda PubMed `DERIVED`/`RESULT` bağlantısı dahil edildiğinde `TAM_KAYIP` oranı Türkiye'de "
         f"%{tr_sayi(ep['tr_ham_tam_kayip_pct'], 1)}, dünyada %{tr_sayi(ep['dunya_ham_tam_kayip_pct'], 1)} (kontrollü OR={tr_sayi(a08c['logit_tam_kayip_completed']['ana_model']['or'], 2)}) "
@@ -746,7 +804,6 @@ def main() -> int:
     )
     r.sekil("17_tr_dunya_yayin_siniflari.png", "Türkiye vs Dünya 4'lü bildirim ve yayın sınıflandırması (tüm etiketli ve COMPLETED).")
     r.sekil("18_tr_oe_donem.png", "Dolaylı standardizasyon: Türkiye gözlenen / beklenen oranı (O/E ve %95 bootstrap GA).")
-    r.sekil("19_tr_or_donem.png", "Dönem bazında kontrollü Türkiye odds oranları ve standardize O/E değerleri.")
 
     # ==================================================================
     # 10. ETİK VE ADALET DENETİMİ

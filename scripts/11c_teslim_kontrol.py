@@ -165,6 +165,10 @@ def main() -> int:
     print(f"README.md  : {README_PATH.stat().st_size / 1024:.1f} KB | satır={len(readme_txt.splitlines())}")
 
     all_errors.extend(check_text("teslim/Rapor.docx", rapor_txt))
+    tavan_count = len(re.findall(r"tavan", rapor_txt, flags=re.IGNORECASE))
+    print(f"  'tavan' geçme   : {tavan_count}")
+    if tavan_count == 0:
+        all_errors.append("teslim/Rapor.docx: 'tavan' kelimesi bulunamadı")
     all_errors.extend(check_text("teslim/Sunum.pptx", sunum_txt))
     all_errors.extend(check_text("README.md", readme_txt))
 
