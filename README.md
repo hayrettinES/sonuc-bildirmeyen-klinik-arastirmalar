@@ -1,159 +1,168 @@
 # Sonuç Bildirmeyen Klinik Araştırmalar
 
-**ClinicalTrials.gov API v2** üzerinden indirilen **613.799** klinik araştırmanın tamamını **PySpark 3.5.3 + Delta Lake 3.2.1** Medallion mimarisinde işleyen, sonuç bildirmeme (yayın/kayıt yanlılığı) riskini **Spark MLlib** ve **PubMedBERT (PyTorch CUDA)** modelleriyle öngören, Türkiye'yi uluslararası bağlamda dolaylı standartlaştırma ve **Europe PMC** yayın taramasıyla karşılaştıran uçtan uca Büyük Veri bitirme projesi.
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![PySpark](https://img.shields.io/badge/PySpark-3.5.3-E25A1C?logo=apachespark&logoColor=white)
+![Delta Lake](https://img.shields.io/badge/Delta_Lake-3.2.1-00ADD4)
+![PyTorch](https://img.shields.io/badge/PyTorch-PubMedBERT-EE4C2C?logo=pytorch&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-demo-FF4B4B?logo=streamlit&logoColor=white)
 
----
+Olgunlaşmış her dört klinik araştırmadan yaklaşık üçü, ClinicalTrials.gov'a sonucunu hiç girmiyor: ya erken bitiyor ya da sonuçsuz tamamlanıyor. Bu proje **613.799** araştırma kaydını işleyip üç şeyi soruyor: Hangileri kayboluyor? Bu, kayıt anında öngörülebilir mi? Türkiye'de durum farklı mı?
 
-## Araştırma Soruları ve Tek Cümlelik Yanıtlar
+![Kayıt yılına göre sonuç bildirmeme oranı](reports/figures/01_kayit_yili_kayboldu.png)
 
-1. **Kayıt anındaki özelliklerle sonuç bildirmeme öngörülebilir mi ve zamansal veri sızıntısı skoru ne kadar şişirir?**
-   Evet; yalnız kayıt anında bilinen özelliklerle kurulan **S2 GBT** modeli test kümesinde (`N = 56.306`) **0,881** ROC-AUC'ye ulaşırken, gelecekten sızan alanların eklenmesi (**S3**) skoru yapay biçimde **0,917**'ye şişirir ve yalnız sızıntı özellikleriyle kurulan **S4** modeli bile **0,740** ROC-AUC üretir.
+**[Rapor (Word)](teslim/Rapor.docx)** · **[Sunum (PowerPoint)](teslim/Sunum.pptx)** · **[Demo](#demo)** · **[Kurulum](#kurulum)**
 
-2. **Endüstri destekli çalışmaların sonuçlarını daha çok sakladığı yönündeki yaygın kanı kayıt verisiyle destekleniyor mu?**
-   Hayır; ClinicalTrials.gov'a sonuç girişi açısından endüstri destekli çalışmalar tüm karıştırıcılar (faz, yıl, örneklem, ABD/FDA yetki alanı, durum) kontrol edildiğinde daha az değil daha fazla sonuç bildirmektedir (**M4 OR = 0,407**; ABD dışı **OR = 0,167**, ABD içi **OR = 0,758**).
+## Ne bulduk?
 
-3. **Türkiye'deki klinik araştırmaların sonuç bildirmeme oranı dünyadan gerçekten farklı mı?**
-   Ham fark (**%83,7** vs **%76,7**) büyük ölçüde çalışma bileşiminden (ABD dışı ve akademik ağırlık) kaynaklanır; dolaylı standartlaştırma sonrası genel **O/E = 0,986** ve çok değişkenli kontrollü **OR = 1,06** istatistiksel olarak anlamsızdır, ancak 2020–2023 döneminde tavan etkisi altında olasılık farkı küçük kalsa da (**O/E = 1,015**) odds ölçeğinde ayrışma (**OR = 2,89**) ve hiç güncellenmeyen kayıtların payında (**%38,5** vs **%19,2**) belirgin yüksek seyir gözlenir.
+| Soru | Cevap |
+| :--- | :--- |
+| Kaybolma riski kayıt anında öngörülebilir mi? | **Evet.** Yalnız kayıt anında bilinen bilgilerle test ROC-AUC **0,881**. |
+| Araştırmanın metni modele katkı sağlıyor mu? | **Evet, ama az.** PubMedBERT eklemek ROC-AUC'yi **+0,0078** artırıyor. |
+| Endüstri sonuçları daha mı çok saklıyor? | **Bu veride hayır.** Endüstri çalışmaları akademik olanlardan daha az kayboluyor (OR **0,407**). |
+| Türkiye'nin oranı dünyadan farklı mı? | **Ham oran yüksek (%83,7 – %76,7)**, ama benzer çalışmalarla karşılaştırınca genel fark kapanıyor (O/E **0,986**). |
 
-4. **Klinik araştırma metinlerinden (başlık ve özet) ince ayarlı PubMedBERT ile elde edilen temsil, yapısal tablo modeline ek bilgi katar mı?**
-   Evet; maskelenmiş metin üzerinde tek başına **0,8253** ROC-AUC elde eden PubMedBERT, yapısal GBT ile geç birleştirildiğinde **+0,0078** ROC-AUC ve **+0,0143** PR-AUC (bildirildi) düzeyinde istatistiksel olarak anlamlı (`p < 0,001`) ancak küçük bir artış sağlar.
+### 1. Zaman sızıntısı tuzağı
 
----
+ClinicalTrials.gov bir kaydın ilk halini değil, bugünkü halini verir. Örneğin geri çekilen çalışmaların %98,7'sinde katılımcı sayısı sonradan sıfıra çekilmiştir. Bu alanlar modele girerse skor **0,881'den 0,917'ye** çıkar, ama bu gerçek bir öngörü değildir. Sızıntılı alanlar tek başına bile **0,740** verir. Ana model bu alanları kullanmaz.
 
-## Temel Bulgular Özeti
+![Sızıntı ablasyonu](reports/figures/12_sizinti_ablasyonu.png)
 
-| Boyut / Deney | Kapsam / Model | Temel Ölçüt | Sonuç |
-| :--- | :--- | :--- | :--- |
-| Veri Hacmi | Ham çekim → Olgun → Etiketli → Test | Çalışma sayısı | **613.799** → 259.009 → **213.739** → **56.306** |
-| Temiz Yapısal Model (S2) | Spark MLlib GBT (`kayit >= 2019`) | Test ROC-AUC / PR-AUC (bild.) | **0,881** / 0,582 |
-| Sızıntı Ablasyonu (S3 / S4) | S3 (+sızıntı) / S4 (yalnız sızıntı) | Test ROC-AUC | **0,917** / **0,740** |
-| Metin & Geç Birleşim | PubMedBERT (maskeli) → GBT + BERT | Test ROC-AUC / ΔROC-AUC | **0,8253** / **+0,0078** (`p < 0,001`) |
-| Endüstri İddiası Çürütmesi | M4 (tam kontrol) / M5 (ABD dışı / ABD) | Odds Oranı (OR) | **0,407** / **0,167** / **0,758** |
-| Türkiye Karşılaştırması | Ham oran / O/E / Kontrollü OR | % Kayıp / O/E / OR | **%83,7** vs **%76,7** / **0,986** / **1,06** |
-| Yayın Taraması (Europe PMC) | 1.200 çalışmalık katmanlı örneklem | Düzeltilmiş gerçek kayıp (TR / Dünya) | %52,4 vs %38,5 |
-| Kurum Eşleştirme (MinHash-LSH) | 17.446 → 6.561 kanonik kurum | Altın küme F1 (önce → sonra) | 0,387 → 0,917 |
+### 2. "Endüstri daha çok saklıyor" iddiası
 
----
+Faz, hastalık alanı, kayıt dönemi, ABD merkezi ve FDA kapsamı kontrol edildiğinde de iddia desteklenmiyor. Fark ABD dışında çok büyük (OR **0,167**), sonuç bildirmenin yasal zorunluluk olduğu ABD'de ise daha küçük (OR **0,758**).
 
-## Sistem Mimarisi
+![Endüstri odds oranları](reports/figures/15_curutme_forest.png)
+
+> [!NOTE]
+> Ölçülen şey ClinicalTrials.gov'a sonuç girilip girilmediğidir. Dergilerdeki yayın yanlılığı bu veriyle ölçülemez.
+
+### 3. Türkiye
+
+Türkiye'nin yüksek ham oranı çalışma bileşiminden geliyor. Kontrollü modelde genel fark anlamlı değil (OR **1,06**), ama dönemler farklı:
+
+| Dönem | Gözlenen / beklenen (O/E) | Yorum |
+| :--- | :---: | :--- |
+| 2008–2015 | 0,811 | Benzer çalışmalardan daha iyi |
+| 2016–2019 | 0,996 | Dünyayla aynı |
+| 2020–2023 | 1,015 | Beklenenden 1,4 yüzde puan yüksek |
+
+Son dönemde odds oranı 2,89'dur, ama bu Türkiye'de riskin o ölçüde büyük olduğu anlamına gelmez. Beklenen oran zaten %96 olduğu için küçük bir fark odds ölçeğinde büyük görünür (tavan etkisi).
+
+Yayınlar da hesaba katıldığında fark sürüyor: ne kayıtta sonucu ne de yayını bulunan tamamlanmış çalışmaların tahmini oranı Türkiye'de %52,4, dünyada %38,5.
+
+<details>
+<summary><b>Model sonuçlarının tamamı</b> (test: 2019–2023 kayıtları, N = 56.306)</summary>
+
+<br>
+
+| Model | ROC-AUC | PR-AUC (bildirildi) |
+| :--- | :---: | :---: |
+| TF-IDF (yalnız metin) | 0,757 | 0,384 |
+| PubMedBERT (yalnız metin) | 0,8253 | 0,449 |
+| GBT (yalnız eğitim dönemi) | 0,860 | 0,536 |
+| GBT + PubMedBERT | 0,868 | 0,550 |
+| **GBT (eğitim + doğrulama dönemi), ana model** | **0,881** | **0,582** |
+
+Metnin katkısı, aynı dönemle eğitilen iki modelin (0,860 ve 0,868) farkıdır. Fark 1.000 tekrarlı eşleştirilmiş bootstrap ile anlamlıdır (p < 0,001).
+
+![Metin ablasyonu](reports/figures/20_metin_ablasyonu.png)
+
+</details>
+
+## Nasıl çalışıyor?
 
 ```mermaid
-flowchart LR
-    API["ClinicalTrials.gov API v2<br/>613.799 çalışma"] --> RAW["Ham JSONL.gz<br/>data/raw/"]
-    RAW --> BRONZE["Delta Bronze<br/>bronze_studies"]
-    BRONZE --> SILVER["Delta Silver<br/>studies · sites · conditions<br/>interventions · references"]
-    SILVER --> GOLD["Delta Gold<br/>gold_features<br/>213.739 etiketli"]
-    SILVER --> LSH["Spark MLlib<br/>MinHash-LSH<br/>Kurum Eşleştirme"]
-    GOLD --> HLL["HyperLogLog<br/>& Betimsel Analiz"]
-    GOLD --> MLLIB["Spark MLlib<br/>LR · RF · GBT<br/>S1–S4 Ablasyon"]
-    GOLD --> CUR["İstatistiksel Çürütme<br/>M1–M5 · Mantel–Haenszel"]
-    GOLD --> TR["Türkiye Köprüsü<br/>O/E · Europe PMC · TİTCK"]
-    GOLD --> BERT["PyTorch CUDA<br/>PubMedBERT + Geç Birleşim"]
-    MLLIB --> DEMO["Streamlit Demo<br/>app/app.py"]
-    TR --> DEMO
-    BERT --> DEMO
-    MLLIB --> TESLIM["Rapor.docx & Sunum.pptx<br/>teslim/"]
-    TR --> TESLIM
-    BERT --> TESLIM
+flowchart TD
+    A["ClinicalTrials.gov API v2<br/>613.799 kayıt"] --> B["Delta Bronze<br/>ham kayıtlar"]
+    B --> C["Delta Silver<br/>ilişkisel tablolar"]
+    C --> D["Delta Gold<br/>213.739 etiketli çalışma"]
+    C --> E["MinHash-LSH<br/>kurum adı eşleştirme"]
+    D --> F["Spark MLlib<br/>LR, RF, GBT"]
+    D --> G["PubMedBERT<br/>metin modeli"]
+    D --> H["Endüstri ve Türkiye<br/>analizleri"]
+    X["Europe PMC ve TİTCK"] --> H
+    F --> I["Streamlit demosu"]
+    G --> J["Rapor ve sunum"]
+    F --> J
+    H --> J
+    E --> J
 ```
 
----
+- **Etiket:** Erken sonlanan ya da tamamlanıp sonuç girilmeyen çalışma "kayboldu" sayılır. Durumu bilinmeyenler ana modelin dışındadır.
+- **Evren:** 2008 sonrası kaydedilen ve sonuç bildirmek için en az 3 yılı olmuş girişimsel çalışmalar.
+- **Zamansal bölme:** Eğitim 2008–2016, doğrulama 2017–2018, test 2019–2023.
+- **MinHash-LSH:** Türkiye'deki 17.446 farklı kurum yazımı 6.561 kuruma indirildi (F1 0,917).
+- **HyperLogLog:** Yaklaşık sayım kesin sayımla karşılaştırıldı. Bu veri boyutunda kesin sayım daha hızlı çıktı.
 
-## Klasör Yapısı
+## Demo
 
-```text
-.
-├── app/
-│   ├── app.py                   # 6 sayfalı etkileşimli Streamlit uygulaması
-│   └── tahmin_motoru.py         # Spark MLlib S2 GBT tembel yükleme ve tahmin motoru
-├── data/
-│   ├── etiket/                  # Altın etiket kümeleri ve Europe PMC örneklem CSV'leri
-│   └── titck/                   # TİTCK yıllık başvuru CSV özeti (PDF'ler repo dışı)
-├── durum/
-│   └── adim-00.md .. adim-10.md # Her adımın ayrıntılı doğrulama ve bulgu raporları
-├── reports/
-│   └── figures/                 # 21 adet yayın kalitesinde PNG grafik (01..21)
-├── scripts/
-│   ├── spark_oturum.py          # Ortak PySpark + Delta Lake oturum yapılandırması
-│   ├── 00_ortam_testi.py ..     # Uçtan uca yeniden üretim betikleri
-│   └── 11c_teslim_kontrol.py    # Rapor, sunum ve README tutarlılık denetimi
-├── teslim/
-│   ├── Rapor.docx               # Tam akademik bitirme raporu (21 şekil, 12 tablo)
-│   └── Sunum.pptx               # 17 slaytlık konuşmacı notlu savunma sunumu
-├── PLAN.md                      # Proje yol haritası ve adım sonrası bulgu kayıtları
-├── README.md                    # Bu belge
-└── requirements.txt             # Python bağımlılıkları
+Altı sayfalık Streamlit uygulamasında bir çalışma seçip riskini görebilir, faz ya da sponsor türü gibi bilgileri değiştirip tahminin nasıl değiştiğini deneyebilirsiniz.
+
+```powershell
+.\.venv\Scripts\streamlit.exe run app\app.py
 ```
 
----
+Demo, önce aşağıdaki adımların çalıştırılmasını gerektirir. İlk hesaplama Spark açıldığı için yaklaşık 30 saniye sürer.
 
 ## Kurulum
 
-### Sistem Gereksinimleri
-
-- **İşletim Sistemi:** Windows 11 (veya Linux/macOS uyarlanabilir)
-- **Python:** 3.11.9
-- **Java:** JDK 17 (`JAVA_HOME` tanımlı olmalı)
-- **Hadoop / Winutils (Windows):** Hadoop 3.3.x `winutils.exe` (`HADOOP_HOME` tanımlı olmalı)
-- **GPU (Adım 9 PubMedBERT için):** CUDA 12.4 destekli NVIDIA GPU (en az 6 GB VRAM; RTX 4050 üzerinde fp16 ile tepe kullanım 4.330 MB)
-
-### Sanal Ortam ve Paket Kurulumu
+Gerekenler: Windows 11, Python 3.11, JDK 17 ve PubMedBERT için en az 6 GB bellekli bir NVIDIA GPU. Hadoop 3.3.6'nın `winutils.exe` ve `hadoop.dll` dosyalarını `tools/hadoop/bin/` içine koyun.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-# Adım 9 (PubMedBERT) için CUDA destekli PyTorch:
 pip install torch --index-url https://download.pytorch.org/whl/cu124
 ```
 
----
+<details>
+<summary><b>Sonuçları baştan üretmek</b> (yaklaşık 3 saat)</summary>
 
-## Adım Adım Yeniden Üretim
+<br>
 
-> **Not:** `data/raw/`, `data/delta/`, `data/metin/`, `models/` ve `app/veri/` klasörleri büyük boyutları nedeniyle Git deposuna dahil edilmemiştir. Aşağıdaki sırayla tüm veri katmanları, modeller, grafikler ve teslim dosyaları sıfırdan yeniden üretilebilir. Aynı anda birden fazla Spark betiği çalıştırmayın.
+Veri ve modeller boyutları nedeniyle depoda yok. `scripts/` içindeki betikleri numara sırasıyla çalıştırın. Aynı anda birden fazla Spark betiği çalıştırmayın.
 
-| Adım | Betik | İşlev | Yaklaşık Süre |
-| :--- | :--- | :--- | :--- |
-| 0 | `scripts/00_ortam_testi.py` | Java, PySpark, Delta Lake, CUDA doğrulama | ~15 sn |
-| 1 | `scripts/01_veri_cek.py` | ClinicalTrials.gov API v2 tam çekim (613.799 kayıt) | ~40 dk |
-| 1b | `scripts/01b_ham_veri_kontrol.py` | Ham JSONL.gz bütünlük ve satır sayısı denetimi | ~30 sn |
-| 2a–2c | `scripts/02a_bronze.py`, `02b_silver.py`, `02c_silver_kalite.py` | Delta Bronze ve 4 Silver tablo + kalite denetimi | ~6 dk |
-| 3a–3d | `scripts/03a_gold.py`, `03b_sizinti_denetimi.py`, `03c_gold_kalite.py`, `03d_sponsor_dogrulama.py` | `gold_features`, katı sponsor geçmişi, sızıntı testi | ~5 dk |
-| 4a–4b | `scripts/04a_betimsel.py`, `04b_hll.py` | Betimsel analizler, Grafikler 01–07, HLL karşılaştırması | ~3 dk |
-| 5a–5b | `scripts/05a_kurum_eslestirme.py`, `05b_kurum_analizi.py` | MinHash-LSH Türkiye kurum eşleştirme, Grafikler 08–09 | ~4 dk |
-| 6 | `scripts/06a_mllib_model.py` | Spark MLlib S1–S4 × {LR, RF, GBT} + adalet, Grafikler 10–14 | ~25 dk |
-| 7 | `scripts/07a_curutme.py` | M1–M5 lojistik regresyon & Mantel–Haenszel, Grafikler 15–16 | ~2 dk |
-| 8a–8c | `scripts/08a_yayin_baglantisi.py`, `08b_europepmc_orneklem.py`, `08c_turkiye_karsilastirma.py` | Yayın bağlantısı, Europe PMC taraması, TR O/E, Grafikler 17–19 | ~12 dk |
-| 9a–9d | `scripts/09a_metin_hazirla.py`, `09b_tfidf_taban.py`, `09c_pubmedbert.py`, `09d_birlesim.py` | TF-IDF, PubMedBERT (CUDA fp16), geç birleşim, Grafikler 20–21 | ~45 dk |
-| 10a–10b | `scripts/10a_demo_veri.py`, `10b_demo_dogrula.py` | Demo önbellek (`app/veri/`) üretimi ve doğrulama | ~2 dk |
-| 11a–11c | `scripts/11a_rapor_word.py`, `11b_sunum.py`, `11c_teslim_kontrol.py` | Word raporu, PowerPoint sunumu ve tutarlılık denetimi | ~15 sn |
+| Adım | Betikler | Ne yapar? | Süre |
+| :---: | :--- | :--- | :--- |
+| 0 | `00` | Ortamı test eder | 15 sn |
+| 1 | `01`, `01b` | Veriyi indirir ve denetler | 22 dk |
+| 2 | `02a`–`02c` | Bronze ve Silver tabloları | 5 dk |
+| 3 | `03a`–`03d` | Gold tablo ve sızıntı denetimi | 3 dk |
+| 4 | `04a`, `04b` | Betimsel analiz ve HyperLogLog | 2 dk |
+| 5 | `05a`, `05b` | Kurum eşleştirme | 6 dk |
+| 6 | `06a` | MLlib modelleri | 24 dk |
+| 7 | `07a` | Endüstri iddiası | 1 dk |
+| 8 | `08a`–`08c` | Türkiye, Europe PMC ve TİTCK | 29 dk |
+| 9 | `09a`–`09d` | TF-IDF, PubMedBERT ve füzyon | 88 dk |
+| 10 | `10a`, `10b` | Demo verisi ve testi | 2 dk |
+| 11 | `11a`–`11c` | Rapor, sunum ve tutarlılık denetimi | 15 sn |
 
----
+Adım 10'dan önce, Adım 6'nın `models/` altına kaydettiği GBT modelini `models/s2_gbt_pipeline` adıyla kopyalayın.
 
-## Etkileşimli Streamlit Demosu
+</details>
 
-`10a_demo_veri.py` çalıştırılıp `models/s2_gbt_pipeline` hazırlandıktan sonra demo uygulaması şu komutla başlatılır:
+## Klasörler
 
-```powershell
-.\.venv\Scripts\streamlit.exe run app/app.py
-```
+| Klasör | İçerik |
+| :--- | :--- |
+| [`scripts/`](scripts) | Veri hattı, modeller ve analizler |
+| [`app/`](app) | Streamlit demosu |
+| [`teslim/`](teslim) | Word raporu ve PowerPoint sunumu |
+| [`reports/figures/`](reports/figures) | 21 grafik |
+| [`durum/`](durum) | Her adımın ayrıntılı sonuçları |
+| [`data/`](data) | Elle etiketlenen küçük örneklemler ve TİTCK özeti |
 
-Uygulama 6 sayfadan oluşur: **Genel Bakış**, **Risk Hesaplayıcı (Canlı S2 GBT)**, **Model ve Sızıntı Ablasyonu**, **Endüstri İddiası Çürütmesi**, **Türkiye Köprüsü** ve **Metin ve PubMedBERT**.
+## Etik ve sınırlılıklar
 
----
+> [!IMPORTANT]
+> Model bir çalışma ya da kurum hakkında yargı vermez. Sonuç girilmemiş olması tek başına suistimal demek değildir, çünkü bildirim zorunluluğu ağırlıkla ABD'deki çalışmaları kapsar.
 
-## Etik ve Yorum İlkeleri
+- Araştırmacı adları işlenmedi, kurumlar kaybolma oranına göre sıralanmadı.
+- Model her grupta eşit derecede adil değil: sonucunu bildiren çalışmaları yanlışlıkla riskli sayma oranı ABD'de %10, ABD dışında %47. Bu yüzden yaptırım için kullanılmamalı.
+- Europe PMC, Türkçe ulusal dergileri sınırlı kapsar. Türkiye'deki yayın kaybı olduğundan yüksek görünebilir.
 
-- **Kurum ve kişi gizliliği:** Rapor, sunum, demo ve README çıktılarında kurum/sponsor sıralaması veya araştırmacı adı yer almaz; Türkiye kurum analizleri yalnız toplulaştırılmış kurum türü düzeyinde sunulur.
-- **Odds oranı yorumu:** Yüksek taban oranlı dönemlerde (ör. 2020–2023) tavan etkisi nedeniyle odds oranı (OR) olasılık oranıyla karıştırılmamalı, her zaman gözlenen/beklenen oranı (O/E) ile birlikte okunmalıdır.
-- **Kapsam sınırı:** Endüstri bulgusu ClinicalTrials.gov'a sonuç girişi ve bağlantılı yayın ölçütleri içindir; seçici sonuç bildirimi veya tüm yayın kanalları için genelleme yapılmaz.
+## Kaynaklar
 
----
+[ClinicalTrials.gov API v2](https://clinicaltrials.gov/data-api/api) · [Europe PMC](https://europepmc.org/RestfulWebService) · [TİTCK faaliyet raporları](https://www.titck.gov.tr/kurumsal/faaliyetraporu) · [PubMedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext)
 
-## Teslim Çıktıları
-
-- **Akademik Rapor:** `teslim/Rapor.docx`
-- **Savunma Sunumu:** `teslim/Sunum.pptx`
-- **Etkileşimli Demo:** `app/app.py`
-- **Adım Günlükleri:** `durum/adim-00.md` – `durum/adim-10.md`
+Büyük Veri Analizi dönem projesi (Kart 049), Aralık 2026. Sürdürülebilir Kalkınma Amaçları 3.b ve 9.5 ile ilişkilidir.
