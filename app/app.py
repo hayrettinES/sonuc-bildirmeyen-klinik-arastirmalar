@@ -26,10 +26,12 @@ import pandas as pd
 import streamlit as st
 
 PROJE_KOKU = Path(__file__).resolve().parent.parent
-if str(PROJE_KOKU) not in sys.path:
-    sys.path.insert(0, str(PROJE_KOKU))
+# "app.tahmin_motoru" yazılmaz: Streamlit app/ klasörünü yola eklediği için "app" adı app.py ile çakışır.
+UYGULAMA_DIZINI = str(Path(__file__).resolve().parent)
+if UYGULAMA_DIZINI not in sys.path:
+    sys.path.insert(0, UYGULAMA_DIZINI)
 
-from app.tahmin_motoru import (
+from tahmin_motoru import (
     DEMO_VERI,
     duyarlilik_hesapla,
     olasilik_hesapla,

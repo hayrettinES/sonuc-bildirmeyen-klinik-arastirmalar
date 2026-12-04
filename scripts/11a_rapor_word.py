@@ -103,6 +103,50 @@ def toc_alani_ekle(doc: Document) -> None:
     r5._r.append(fld_end)
 
 
+def toc_doldur(doc: Document) -> None:
+    """İçindekiler alanını başlıklarla doldurur; Word açılışta sayfa numaralarını ekler."""
+    toc_p = next(
+        p for p in doc.paragraphs if any("TOC " in (i.text or "") for i in p._p.iter(qn("w:instrText")))
+    )
+    runlar = list(toc_p.runs)
+    bitis_run = runlar[-1]._r
+    toc_p._p.remove(runlar[-2]._r)  # yer tutucu metin
+    toc_p._p.remove(bitis_run)
+
+    basliklar = [
+        p for p in doc.paragraphs if p.style.name.startswith("Heading") and p.text != "İçindekiler"
+    ]
+    hedef = toc_p
+    for i, b in enumerate(basliklar, 1):
+        ad = f"_Toc049{i:04d}"
+        bas = parse_xml(f'<w:bookmarkStart {nsdecls("w")} w:id="{9000 + i}" w:name="{ad}"/>')
+        son = parse_xml(f'<w:bookmarkEnd {nsdecls("w")} w:id="{9000 + i}"/>')
+        b._p.insert(1 if b._p.pPr is not None else 0, bas)
+        b._p.append(son)
+
+        if i > 1:
+            yeni_p = OxmlElement("w:p")
+            hedef._p.addnext(yeni_p)
+            hedef = type(toc_p)(yeni_p, toc_p._parent)
+        seviye = int(b.style.name.split()[-1])
+        hedef.paragraph_format.left_indent = Inches(0.25 * (seviye - 1))
+        hedef.paragraph_format.space_after = Pt(3)
+        kopru = OxmlElement("w:hyperlink")
+        kopru.set(qn("w:anchor"), ad)
+        r = hedef.add_run(b.text)
+        kopru.append(r._r)
+        hedef._p.append(kopru)
+    hedef._p.append(bitis_run)
+
+    ayar = doc.settings.element
+    if ayar.find(qn("w:updateFields")) is None:
+        uf = OxmlElement("w:updateFields")
+        uf.set(qn("w:val"), "true")
+        # Şema sırası: updateFields, w:compat öğesinden önce gelmelidir
+        compat = ayar.find(qn("w:compat"))
+        compat.addprevious(uf) if compat is not None else ayar.append(uf)
+
+
 def sayfa_numarasi_ekle(doc: Document) -> None:
     """Alt bilgiye (footer) sayfa numarası alanı ekler."""
     for sec in doc.sections:
@@ -311,7 +355,7 @@ def main() -> int:
 
     p_meta = doc.add_paragraph()
     p_meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_meta.add_run("Hazırlayan: [Ad Soyad]\n").bold = True
+    p_meta.add_run("Hazırlayan: Hayrettin Efe Akpolat\n").bold = True
     p_meta.add_run("Ders: Büyük Veri Analizi\n")
     p_meta.add_run("Proje Kartı: 049\n")
     p_meta.add_run("Tarih: Aralık 2026\n")
@@ -909,6 +953,11 @@ def main() -> int:
         f"6 sayfa `AppTest` 0 istisna ve headless sunucu açılış süresi `1,31 sn` (ilk `Hesapla` {tr_sayi(a10['apptest']['ilk_hesapla_sn'], 2)} sn) ölçülmüştür."
     )
 
+    toc_doldur(doc)
+    ozellik = doc.core_properties
+    ozellik.author = ozellik.last_modified_by = "Hayrettin Efe Akpolat"
+    ozellik.title = "Sonuç Bildirmeyen Klinik Araştırmalar"
+    ozellik.comments = ""
     doc.save(str(CIKTI_DOCX))
     print(f"Word raporu üretildi: {CIKTI_DOCX} (Şekiller={r.sekil_no}, Tablolar={r.tablo_no})")
     return 0

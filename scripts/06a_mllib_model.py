@@ -475,7 +475,7 @@ def main() -> int:
                 en_iyi_p: dict[str, Any] = {}
                 en_iyi_tau = 0.5
 
-                # Hızlandırma (Claude): S3/S4 yalnız sızıntı ablasyonu içindir; ızgara aramasını
+                # Hızlandırma: S3/S4 yalnız sızıntı ablasyonu içindir; ızgara aramasını
                 # tekrarlamak yerine aynı ailenin S2'de seçilen hiperparametreleri kullanılır.
                 izgara = IZGARALAR[aile]
                 s2_ckpt = CKPT_KOK / f"S2_{aile}.json"

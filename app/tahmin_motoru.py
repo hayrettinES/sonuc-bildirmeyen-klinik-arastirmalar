@@ -40,6 +40,7 @@ def spark_ve_model_yukle() -> tuple[SparkSession, PipelineModel]:
         uygulama_adi="Demo_S2_GBT",
         driver_memory="2g",
         shuffle_partitions=8,
+        master="local[2]",  # Tek satırlık tahminde her çekirdek için ayrı Python işlemi açılmasın
     )
     model = PipelineModel.load(kisa_yol(MODEL_YOLU))
     return spark, model

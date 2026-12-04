@@ -102,7 +102,7 @@ Altı sayfalık Streamlit uygulamasında bir çalışma seçip riskini görebili
 .\.venv\Scripts\streamlit.exe run app\app.py
 ```
 
-Demo, önce aşağıdaki adımların çalıştırılmasını gerektirir. İlk hesaplama Spark açıldığı için yaklaşık 30 saniye sürer.
+Demo, önce aşağıdaki adımların çalıştırılmasını gerektirir. İlk hesaplama Spark açıldığı için bir dakikayı bulabilir, sonrakiler birkaç saniye sürer.
 
 ## Kurulum
 

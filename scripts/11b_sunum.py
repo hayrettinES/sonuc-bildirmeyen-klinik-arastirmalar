@@ -265,7 +265,7 @@ def main() -> int:
     sun.kapak(
         "Sonuç Bildirmeyen Klinik Araştırmalar",
         "ClinicalTrials.gov API v2 · PySpark · Delta Lake · MLlib · PubMedBERT",
-        "Büyük Veri Analizi Dönem Projesi (Kart No: 049)  |  Hazırlayan: [Ad Soyad]  |  Aralık 2026",
+        "Büyük Veri Analizi Dönem Projesi (Kart No: 049)  |  Hazırlayan: Hayrettin Efe Akpolat  |  Aralık 2026",
         "Hoş geldiniz. Bu sunumda 613.799 klinik araştırma kaydı üzerinde zaman sızıntısız risk tahmini, "
         "endüstri iddiasının çürütülmesi ve Türkiye köprüsü bulgularını paylaşacağım.",
     )
@@ -535,10 +535,14 @@ def main() -> int:
     sun.kapak(
         "Teşekkürler & Sorular",
         "Dönem Projesi 049 — Sonuç Bildirmeyen Klinik Araştırmalar",
-        "Tüm kodlar, yeniden üretim betikleri, rapor ve etkileşimli demo GitHub deposunda sunulmuştur.\nHazırlayan: [Ad Soyad]  |  Aralık 2026",
+        "Tüm kodlar, yeniden üretim betikleri, rapor ve etkileşimli demo GitHub deposunda sunulmuştur.\nHazırlayan: Hayrettin Efe Akpolat  |  Aralık 2026",
         "Dinlediğiniz için teşekkür ederim; sorularınızı yanıtlamaktan memnuniyet duyarım.",
     )
 
+    ozellik = sun.prs.core_properties
+    ozellik.author = ozellik.last_modified_by = "Hayrettin Efe Akpolat"
+    ozellik.title = "Sonuç Bildirmeyen Klinik Araştırmalar"
+    ozellik.comments = ""
     sun.prs.save(str(CIKTI_PPTX))
     print(f"PowerPoint sunumu üretildi: {CIKTI_PPTX} ({len(sun.prs.slides)} slayt)")
     return 0

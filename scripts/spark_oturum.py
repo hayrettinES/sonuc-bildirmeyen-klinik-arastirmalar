@@ -78,7 +78,7 @@ def eski_spark_tmp_temizle() -> None:
     Önceki oturumlardan kalan data/_spark_tmp/spark-* geçici klasörlerini
     silmeyi dener; dosya kilidi vb. hatalarda sessizce geçer.
     """
-    # DÜZELTME (Claude): Önceden TÜM spark-* klasörleri siliniyordu; aynı anda çalışan
+    # DÜZELTME: Önceden TÜM spark-* klasörleri siliniyordu; aynı anda çalışan
     # başka bir Spark işinin canlı geçici klasörü de silinip o iş FileNotFoundError ile
     # çöküyordu. Artık yalnız 6 saatten uzun süredir dokunulmamış klasörler silinir.
     if not SPARK_TMP_DIZINI.exists():

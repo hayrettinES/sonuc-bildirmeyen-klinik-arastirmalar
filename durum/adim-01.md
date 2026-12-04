@@ -159,7 +159,7 @@
 | `ACTUAL` | `count > 0` | 4 | 0,02% |
 | `ESTIMATED` | `count == 0` | 1 | 0,01% |
 
-> **Sızıntı Bulgu Özeti:** `WITHDRAWN` çalışmaların **%98,70'i** (`16.835 / 17.057`) `ACTUAL` ve `count == 0` değerine sahiptir. Bu bulgu, `PLAN.md`'deki sızıntı kuralını doğrulamakta olup `enrollmentInfo.count` (`ACTUAL`) değerinin sızıntısız modelde kesinlikle kullanılmaması gerektiğini göstermektedir.
+> **Sızıntı Bulgu Özeti:** `WITHDRAWN` çalışmaların **%98,70'i** (`16.835 / 17.057`) `ACTUAL` ve `count == 0` değerine sahiptir. Bu bulgu, sızıntı kuralını doğrulamakta olup `enrollmentInfo.count` (`ACTUAL`) değerinin sızıntısız modelde kesinlikle kullanılmaması gerektiğini göstermektedir.
 
 ---
 

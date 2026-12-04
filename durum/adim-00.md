@@ -4,7 +4,6 @@
 - **Çalışma Dizini:** `C:\Users\efeak\Desktop\Yeni klasör\01_Dersler\Büyük Veri\Büyük Veri Bitirme`
 - **Genel Durum:** **TAMAMLANDI (7/7 Duman Testi GEÇTİ)**
 
-> **Not (`PLAN.md`):** Çalışma klasörü başlangıçta tamamen boş olduğu için `PLAN.md` dosyası klasörde bulunamadı. Adım 0, verilen görev yönergesindeki tüm maddelere birebir uyularak gerçekleştirildi.
 
 ---
 
