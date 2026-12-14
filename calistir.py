@@ -4,6 +4,7 @@ Tek komutla uçtan uca çalıştırma.
     python calistir.py              # tüm adımlar (yaklaşık 3,5 saat; GPU gerekir)
     python calistir.py 6 7 12a      # yalnız belirtilen adımlar
     python calistir.py --listele    # adımları listeler
+    python calistir.py test         # birim testleri (pytest, internet gerektirmez)
 
 Betikler sırayla ve tek tek çalışır; aynı anda iki Spark işi açılmaz. Bir adım hata verirse durur.
 """
@@ -33,6 +34,7 @@ ADIMLAR: list[tuple[str, list[str]]] = [
     ("12b", ["12b_olcek_merdiveni.py"]),
     ("12c", ["12c_bert_pandas_udf.py"]),
     ("12d", ["12d_erisim_acik_veri.py"]),
+    ("12e", ["12e_mimari_sema.py", "12f_makine_kunyesi.py"]),
 ]
 
 
@@ -41,6 +43,8 @@ def main() -> int:
         for kod, betikler in ADIMLAR:
             print(f"{kod:>4}: {', '.join(betikler)}")
         return 0
+    if "test" in sys.argv[1:]:
+        return subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"], cwd=KOK).returncode
     secilen = [a for a in sys.argv[1:] if not a.startswith("-")]
     bilinen = {k for k, _ in ADIMLAR}
     if bilinmeyen := [a for a in secilen if a not in bilinen]:

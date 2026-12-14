@@ -112,6 +112,7 @@ Gerekenler: Windows 11, Python 3.11, JDK 17 ve PubMedBERT için en az 6 GB belle
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+# ya da sürümleri birebir kilitli ortam: pip install -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cu124
 pip install torch --index-url https://download.pytorch.org/whl/cu124
 ```
 
@@ -154,7 +155,8 @@ Adım 10'dan önce, Adım 6'nın `models/` altına kaydettiği GBT modelini `mod
 | [`data/`](data) | Elle etiketlenen küçük örneklemler ve TİTCK özeti |
 | [`reports/olcumler/`](reports/olcumler) | Adım 12 ölçümleri: kalite kuralları, ölçek merdiveni, `explain()` planları, SHA-256 listesi |
 | [`acik_veri/`](acik_veri) | Toplulaştırılmış açık veri seti (CC BY 4.0) ve DCAT / schema.org metaverisi |
-| [`MODEL_KARTI.md`](MODEL_KARTI.md) · [`GUNLUK.md`](GUNLUK.md) | Model kartı ve çalışma günlüğü |
+| [`tests/`](tests) | Birim testler (pytest) |
+| [`MODEL_KARTI.md`](MODEL_KARTI.md) · [`GUNLUK.md`](GUNLUK.md) · [`DENEY_GUNLUGU.md`](DENEY_GUNLUGU.md) | Model kartı, çalışma günlüğü, deney günlüğü |
 
 ## Etik ve sınırlılıklar
 
@@ -164,6 +166,25 @@ Adım 10'dan önce, Adım 6'nın `models/` altına kaydettiği GBT modelini `mod
 - Araştırmacı adları işlenmedi, kurumlar kaybolma oranına göre sıralanmadı.
 - Model her grupta eşit derecede adil değil: sonucunu bildiren çalışmaları yanlışlıkla riskli sayma oranı ABD'de %10, ABD dışında %47. Bu yüzden yaptırım için kullanılmamalı.
 - Europe PMC, Türkçe ulusal dergileri sınırlı kapsar. Türkiye'deki yayın kaybı olduğundan yüksek görünebilir.
+
+## Lisans matrisi
+
+| Kaynak | Lisans / koşul | Kullanım | Pakette |
+| :--- | :--- | :--- | :--- |
+| ClinicalTrials.gov API v2 | ABD federal kamu verisi; NLM kullanım koşulları (atıf) | Analiz, model eğitimi | Ham veri yok; SHA-256 listesi ve toplulaştırılmış özet |
+| TİTCK faaliyet raporları | Kamu kurumu yayını; açık lisans belirtilmemiş | Tablolardaki sayılar | PDF yok; sayılar ve kaynak adresi |
+| Europe PMC REST API | EMBL-EBI kullanım koşulları | Yayın varlığı sayımı | Çalışma başına sayımlar |
+| PubMedBERT | MIT | İnce ayar ve çıkarım | Ağırlıklar yok |
+| Apache Spark, Delta Lake | Apache 2.0 | Veri hattı | Bağımlılık |
+| Türetilmiş açık veri (`acik_veri/`) | CC BY 4.0 | Toplulaştırılmış özet | Var, DCAT ve schema.org metaverisiyle |
+
+## Testler
+
+```powershell
+python calistir.py test
+```
+
+27 birim test kalite kurallarını, zaman güvenli sponsor geçmişini, O/E hesabını ve teslim edilen ölçüm dosyalarını sınar; internet gerektirmez.
 
 ## Kaynaklar
 

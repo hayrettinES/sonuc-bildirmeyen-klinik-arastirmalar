@@ -103,6 +103,7 @@ def spark_oturumu_olustur(
     shuffle_partitions: int = 64,
     master: str = "local[*]",
     ek_ayarlar: Optional[dict[str, str]] = None,
+    delta: bool = True,
 ) -> SparkSession:
     """
     Delta Lake destekli, UTC saat dilimli ve proje içi geçici dizinli
@@ -123,11 +124,6 @@ def spark_oturumu_olustur(
         .config("spark.sql.shuffle.partitions", str(shuffle_partitions))
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.local.dir", tmp_kisa)
-        .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
-        .config(
-            "spark.sql.catalog.spark_catalog",
-            "org.apache.spark.sql.delta.catalog.DeltaCatalog",
-        )
         # Windows'ta yerel Hadoop kütüphanesinin (hadoop.dll) kullanılması
         .config("spark.hadoop.io.native.lib.available", "true")
         .config("spark.driver.extraLibraryPath", hadoop_bin_kisa)
@@ -137,6 +133,13 @@ def spark_oturumu_olustur(
         for anahtar, deger in ek_ayarlar.items():
             builder = builder.config(anahtar, deger)
 
-    spark = configure_spark_with_delta_pip(builder).getOrCreate()
+    if delta:
+        builder = builder.config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config(
+            "spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+        )
+        spark = configure_spark_with_delta_pip(builder).getOrCreate()
+    else:
+        # Delta gerektirmeyen işler (demo, testler) Maven'e bağlanmadan, internetsiz açılır.
+        spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
     return spark

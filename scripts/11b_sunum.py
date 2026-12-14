@@ -241,6 +241,10 @@ def main() -> int:
     a09c = json_oku(DELTA_KOK / "_adim09c_bert.json")
     a09d = json_oku(DELTA_KOK / "_adim09d_birlesim.json")
     a10 = json_oku(DELTA_KOK / "_adim10_dogrulama.json")
+    olcum = PROJE_KOKU / "reports" / "olcumler"
+    k12a = json_oku(olcum / "12a_kalite_karantina.json")
+    k12b = json_oku(olcum / "12b_olcek_merdiveni.json")
+    k12c = json_oku(olcum / "12c_bert_pandas_udf.json")
 
     s = oz["ana_sayilar"]
     s2_roc = a06["set_en_iyileri"]["S2"]["roc_auc"]
@@ -290,22 +294,41 @@ def main() -> int:
     )
 
     # 3. Veri ve Mimari
+    sun.gorsel_slayt(
+        "Veri Kaynakları ve Mimari",
+        "Bronz → gümüş → altın Delta katmanları · tek komut: python calistir.py",
+        tr_sayi(s["toplam_ham_calisma"]),
+        "Çalışma · 614 sayfa · 1,83 GB · dosya başına SHA-256",
+        [
+            "Kaynaklar: ClinicalTrials.gov API v2 (dünya), TİTCK faaliyet raporları (Türkiye), Europe PMC (yayın).",
+            "Gümüş: 7 ilişkisel tablo, 3,57 milyon merkez satırı. Altın: 213.739 etiketli çalışma, 95 özellik.",
+            "MinHash-LSH: 17.446 Türkiye kurum yazımı → 6.561 kurum (F1 0,387 → 0,917).",
+            "Kesin sayım ile HyperLogLog kıyaslandı: bu ölçekte kesin sayım daha hızlı (1,24 sn).",
+        ],
+        "23_mimari.png",
+        "Veri API'den hız sınırına uyularak indirildi; her dosyanın SHA-256 özeti pakette. Tüm hat calistir.py ile "
+        "tek komutla, sırayla çalışıyor.",
+    )
+
+    # 3b. Veri kalitesi
+    kar = k12a["karantina"]
     sun.metin_slayt(
-        "Veri Kaynakları ve Büyük Veri Mimarisi",
-        "PySpark 3.5.3 + Delta Lake 3.2.1 Madalyon Mimarisi",
+        "Veri Kalitesi: Kurallar, Karantina, Hata Enjeksiyonu",
+        "12a_kalite_karantina.py · silver_studies (613.799 satır)",
         [
-            (tr_sayi(s["toplam_ham_calisma"]), "Ham CT.gov çalışması (~1,7 GB)", True),
-            ("F1 = 0,917", "MinHash-LSH TR kurum eşleme", False),
-            ("16.167", "HLL ülke×faz×yıl küp hücresi", False),
+            (str(len(k12a["kurallar"])), "Otomatik kalite kuralı (12 hata + 4 uyarı)", True),
+            (f"%{tr_sayi(kar['karantina_orani_yuzde'], 2)}", f"Karantina oranı ({tr_sayi(kar['karantinaya_alinan'])} satır)", False),
+            (f"{sum(h['yakalandi'] for h in k12a['hata_enjeksiyonu'])}/{len(k12a['hata_enjeksiyonu'])}", "Enjekte edilen hata türü yakalandı", False),
+            ("0 / 0", "Tekrar yüklemede ekleme / güncelleme", False),
         ],
         [
-            "Bronze (613.799) → 7 ilişkisel Silver tablosu (3,66M merkez, 1,16M yayın bağı) → Gold (gold_features, gold_yayin).",
-            "MinHash-LSH: 17.446 Türkiye kurum adı, yer tutucu maskeleme ve jenerik kelime temizliğiyle 6.561 kanonik kuruma indi (altın küme F1: 0,387 → 0,917).",
-            "HyperLogLog (approx_count_distinct): bu ölçekte kesin sayım daha hızlı (1,24 sn vs 1,49+ sn); HLL avantajı sabit bellek ve tek geçişli GROUPING SETS.",
-            "Ek kaynaklar: TİTCK 2019–2025 resmi İdare Faaliyet Raporları ve Europe PMC REST API (1.200 çalışmalık doğrulama).",
+            "Kural örnekleri: nctId biçimi ve tekilliği, geçerli durum değeri, gelecekte kayıt tarihi, negatif katılımcı, sonuç bayrağı–tarih tutarlılığı.",
+            "Hata kuralını bozan satır, bozduğu kural listesiyle silver_studies_karantina tablosuna ayrılıyor.",
+            "Hata enjeksiyonu: 20.000 satıra 6 tür bozuk kayıt eklendi; her biri doğru kuralla, eksiksiz yakalandı.",
+            "İdempotentlik: Delta MERGE (nctId anahtarı); aynı veri tekrar yüklenince satır sayısı ve içerik özeti değişmiyor.",
         ],
-        "Tüm ham veri API v2'den 614 sayfada çekilip Delta Lake'te madalyon katmanlarına dönüştürüldü. "
-        "MinHash-LSH ve HLL büyük veri çekirdeğinin temel bileşenleri olarak sınandı.",
+        "Kalite kurallarının gerçekten çalıştığını bilerek bozduğumuz kayıtlarla gösterdim. Kurallar ayrıca pytest ile "
+        "birim testlerle sınanıyor (python calistir.py test).",
     )
 
     # 4. Etiket ve Olgunluk Evreni
@@ -359,6 +382,24 @@ def main() -> int:
         "performansı verdi; UNKNOWN dahil duyarlılıkta da ROC-AUC 0,902 çıktı.",
     )
 
+    # 6b. Ölçek merdiveni ve iyileştirme
+    mer = k12b["olcek_merdiveni"]
+    sun.gorsel_slayt(
+        "Ölçek Merdiveni ve Spark İyileştirmesi",
+        "Aynı iş: merkez × etiketli çalışma birleştirme, ülke başına oran · 1 ısınma + 3 ölçüm",
+        f"{tr_sayi(k12b['hizlanma_kat'], 1)}×",
+        f"Hızlanma: {tr_sayi(k12b['temel']['ortanca_sn'], 2)} sn → {tr_sayi(k12b['iyilestirilmis']['ortanca_sn'], 2)} sn",
+        [
+            f"%1: pandas {tr_sayi(mer[0]['pandas']['ortanca_sn'], 3)} sn, Spark {tr_sayi(mer[0]['spark']['ortanca_sn'], 3)} sn → küçük veride pandas hızlı.",
+            f"%100 (3,57 M satır): Spark {tr_sayi(mer[2]['spark']['ortanca_sn'], 2)} sn, pandas {tr_sayi(mer[2]['pandas']['ortanca_sn'], 2)} sn → Spark öne geçiyor; iki aracın sonucu aynı.",
+            "İyileştirme: explain() ile SortMergeJoin → BroadcastHashJoin, AQE açık, 200 → 16 shuffle bölümü.",
+            "Makine: i5-14500HX, 16 GB RAM, RTX 4050; Spark UI ölçümleri REST API'den kaydedildi.",
+        ],
+        "22_olcek_merdiveni.png",
+        "Araç seçimini ölçümle yaptım: küçük veride pandas, tam veride ve uçtan uca hatta Spark. Birleştirmeyi yayın "
+        "birleştirmeye çevirmek işi 6,5 kat hızlandırdı.",
+    )
+
     # 7. Metin Katkısı
     sun.gorsel_slayt(
         "Metin Katkısı: TF-IDF ve PubMedBERT",
@@ -369,7 +410,8 @@ def main() -> int:
             "Metin sızıntısı maskelemesi (%2,18 kayıt): maskeli (0,8253) ≈ maskesiz (0,8239) → metin sızıntısı yok.",
             "Tek başına PubMedBERT (0,8253) TF-IDF'yi (0,7566) belirgin biçimde geçti.",
             "Geç füzyon (GBT + PubMedBERT): anlamlı ama mütevazı kazanç (+0,0078 ROC, +0,0143 PR, p < 0,001).",
-            "Ancak yapısal modele 2017–2018 verisi eklemek (0,881) metin füzyonundan (0,868) daha fazla kazandırdı.",
+            f"Aynı test ayrımında, %95 bootstrap GA ile: GBT 0,881 [0,878; 0,885] · PubMedBERT 0,825 [0,821; 0,830].",
+            f"Çıkarım Spark'ta pandas_udf ile: {tr_sayi(k12c['calismalar'][1]['satir_per_sn'], 0)} satır/sn, tek süreçli sonuçla aynı (maks. fark {tr_sayi(k12c['karsilastirma']['max_mutlak_fark'], 5)}).",
         ],
         "20_metin_ablasyonu.png",
         "PubMedBERT metinden güçlü sinyal çıkarıyor ancak yapısal özelliklerle birleştiğinde katkı istatistiksel "
@@ -471,7 +513,7 @@ def main() -> int:
             "Kişi adları Silver katmanında dışlandı; bireysel kurum/sponsor sıralaması yapılmadı.",
             "Kayıp ≠ suistimal: ABD dışı akademik çalışmalar için CT.gov sonuç girişi yasal zorunluluk değildir.",
             "Küresel eşikte (τ=0,80) model ABD dışı ve kamu çalışmalarını aşırı damgalıyor (FPR 4,6×–9,2×).",
-            "Demo ve raporda zorunlu uyarı: model yaptırım değil yalnız hatırlatma/destek önceliklendirmesi içindir.",
+            "Model kartı (MODEL_KARTI.md), KVKK önlemleri ve CC BY 4.0 açık veri seti (DCAT metaverili) pakette.",
         ],
         "14_alt_grup_performans.png",
         "Adalet denetimi modelin ABD dışı ve kamu çalışmalarında çok yüksek yanlış pozitif ürettiğini gösterdi; "
@@ -484,13 +526,13 @@ def main() -> int:
         "Canlı Spark S2 GBT risk tahmini · Doğrulanmış 6 sayfalık arayüz",
         [
             ("0,000000", "1.000 test satırında maks. |fark|", True),
-            ("1,31 sn", "Headless sunucu açılış süresi", False),
+            ("İnternetsiz", "Delta/Maven gerektirmez, yerelde çalışır", False),
             ("6 Sayfa", "AppTest 0 istisna", False),
         ],
         [
             "Sayfalar: (1) Genel Bakış, (2) Risk Tahmini, (3) Endüstri İddiası, (4) Türkiye, (5) Model ve Metin, (6) Etik ve Sınırlılıklar.",
             "Risk Tahmini: 56.306 test çalışmasından NCT seçimi veya 'Yeni Kayıt' + 'Ne olurdu?' senaryo düzenleme.",
-            "Tembel yükleme: SparkSession (2g) ve models/s2_gbt_pipeline yalnız ilk 'Hesapla' tıklamasında açılır (28,1 sn).",
+            "Tembel yükleme: Spark ve models/s2_gbt_pipeline yalnız ilk 'Hesapla'da açılır (yaklaşık 16 sn), sonrakiler birkaç saniye.",
             "9 değişkenli tek-seferde duyarlılık grafiği ve kalıcı adalet uyarı kutusu; kurum/araştırmacı adı gösterilmez.",
         ],
         "Demo yalnızca önceki adımların görsellerini sunmakla kalmıyor; Adım 6'da eğitilen Spark S2 GBT "

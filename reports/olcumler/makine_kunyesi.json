@@ -1,0 +1,21 @@
+{
+  "isletim_sistemi": "Microsoft Windows 11 Pro (derleme 10.0.26300)",
+  "bilgisayar_modeli": "Victus by HP Gaming Laptop 16-r1xxx",
+  "islemci": "Intel(R) Core(TM) i5-14500HX",
+  "cekirdek": "14",
+  "mantiksal_islemci": "20",
+  "bellek_gb": "15,7",
+  "disk": "SSD 954 GB",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB, 610.91",
+  "python": "3.11.9",
+  "java_varsayilan": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+  "pyspark": "3.5.3",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "spark_ayarlari": {
+    "master": "local[*]",
+    "driver_memory": "8g",
+    "shuffle_partitions": 64,
+    "timezone": "UTC"
+  }
+}
