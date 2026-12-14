@@ -1,0 +1,946 @@
+kayit_yili,bolge,sponsor_sinifi,faz_grubu,calisma_sayisi,sonuc_bildirilen,erken_sonlanan,sonucsuz_tamamlanan,kayboldu_orani,kucuk_hucre
+2008,ABD merkezli,FED,Faz 1,12,7,1,4,0.4167,False
+2008,ABD merkezli,FED,Faz 2,20,12,6,2,0.4,False
+2008,ABD merkezli,FED,Faz 3-4,27,12,5,10,0.5556,False
+2008,ABD merkezli,FED,Faz yok,102,65,10,27,0.3627,False
+2008,ABD merkezli,INDIV,Faz 1,3,0,2,1,1.0,True
+2008,ABD merkezli,INDIV,Faz 2,4,0,1,3,1.0,True
+2008,ABD merkezli,INDIV,Faz 3-4,2,1,0,1,0.5,True
+2008,ABD merkezli,INDIV,Faz yok,5,2,2,1,0.6,False
+2008,ABD merkezli,INDUSTRY,Faz 1,695,70,64,561,0.8993,False
+2008,ABD merkezli,INDUSTRY,Faz 2,842,397,150,295,0.5285,False
+2008,ABD merkezli,INDUSTRY,Faz 3-4,941,573,128,240,0.3911,False
+2008,ABD merkezli,INDUSTRY,Faz yok,318,143,38,137,0.5503,False
+2008,ABD merkezli,NETWORK,Faz 1,3,1,0,2,0.6667,True
+2008,ABD merkezli,NETWORK,Faz 2,21,15,5,1,0.2857,False
+2008,ABD merkezli,NETWORK,Faz 3-4,19,10,1,8,0.4737,False
+2008,ABD merkezli,NETWORK,Faz yok,6,5,0,1,0.1667,False
+2008,ABD merkezli,NIH,Faz 1,65,0,7,58,1.0,False
+2008,ABD merkezli,NIH,Faz 2,91,61,15,15,0.3297,False
+2008,ABD merkezli,NIH,Faz 3-4,29,17,4,8,0.4138,False
+2008,ABD merkezli,NIH,Faz yok,24,4,1,19,0.8333,False
+2008,ABD merkezli,OTHER,Faz 1,532,47,108,377,0.9117,False
+2008,ABD merkezli,OTHER,Faz 2,847,475,244,128,0.4392,False
+2008,ABD merkezli,OTHER,Faz 3-4,614,326,121,167,0.4691,False
+2008,ABD merkezli,OTHER,Faz yok,1305,392,246,667,0.6996,False
+2008,ABD merkezli,OTHER_GOV,Faz 2,1,0,0,1,1.0,True
+2008,ABD merkezli,OTHER_GOV,Faz 3-4,1,0,0,1,1.0,True
+2008,ABD merkezli,OTHER_GOV,Faz yok,3,0,1,2,1.0,True
+2008,ABD merkezli,UNKNOWN,Faz 1,2,1,0,1,0.5,True
+2008,ABD merkezli,UNKNOWN,Faz 2,1,1,0,0,0.0,True
+2008,ABD merkezli,UNKNOWN,Faz 3-4,2,2,0,0,0.0,True
+2008,Diğer,FED,Faz 1,1,0,0,1,1.0,True
+2008,Diğer,FED,Faz 2,5,3,1,1,0.4,False
+2008,Diğer,FED,Faz 3-4,2,1,1,0,0.5,True
+2008,Diğer,FED,Faz yok,5,1,2,2,0.8,False
+2008,Diğer,INDIV,Faz 2,1,0,0,1,1.0,True
+2008,Diğer,INDIV,Faz yok,1,0,0,1,1.0,True
+2008,Diğer,INDUSTRY,Faz 1,579,88,30,461,0.848,False
+2008,Diğer,INDUSTRY,Faz 2,735,244,125,366,0.668,False
+2008,Diğer,INDUSTRY,Faz 3-4,1210,451,152,607,0.6273,False
+2008,Diğer,INDUSTRY,Faz yok,211,58,30,123,0.7251,False
+2008,Diğer,NETWORK,Faz 1,5,1,1,3,0.8,False
+2008,Diğer,NETWORK,Faz 2,12,1,5,6,0.9167,False
+2008,Diğer,NETWORK,Faz 3-4,25,3,5,17,0.88,False
+2008,Diğer,NETWORK,Faz yok,6,2,3,1,0.6667,False
+2008,Diğer,NIH,Faz 1,6,0,0,6,1.0,False
+2008,Diğer,NIH,Faz 2,7,3,2,2,0.5714,False
+2008,Diğer,NIH,Faz 3-4,4,0,0,4,1.0,True
+2008,Diğer,NIH,Faz yok,4,0,0,4,1.0,True
+2008,Diğer,OTHER,Faz 1,173,9,23,141,0.948,False
+2008,Diğer,OTHER,Faz 2,600,43,127,430,0.9283,False
+2008,Diğer,OTHER,Faz 3-4,1163,81,171,911,0.9304,False
+2008,Diğer,OTHER,Faz yok,1211,69,150,992,0.943,False
+2008,Diğer,OTHER_GOV,Faz 1,6,0,2,4,1.0,False
+2008,Diğer,OTHER_GOV,Faz 2,28,0,4,24,1.0,False
+2008,Diğer,OTHER_GOV,Faz 3-4,51,5,6,40,0.902,False
+2008,Diğer,OTHER_GOV,Faz yok,41,2,6,33,0.9512,False
+2008,Türkiye merkezli,INDUSTRY,Faz 2,13,7,1,5,0.4615,False
+2008,Türkiye merkezli,INDUSTRY,Faz 3-4,90,63,10,17,0.3,False
+2008,Türkiye merkezli,INDUSTRY,Faz yok,1,1,0,0,0.0,True
+2008,Türkiye merkezli,OTHER,Faz 2,1,0,0,1,1.0,True
+2008,Türkiye merkezli,OTHER,Faz 3-4,7,1,0,6,0.8571,False
+2008,Türkiye merkezli,OTHER,Faz yok,7,0,0,7,1.0,False
+2009,ABD merkezli,FED,Faz 1,10,6,0,4,0.4,False
+2009,ABD merkezli,FED,Faz 2,24,13,4,7,0.4583,False
+2009,ABD merkezli,FED,Faz 3-4,30,20,3,7,0.3333,False
+2009,ABD merkezli,FED,Faz yok,99,61,12,26,0.3838,False
+2009,ABD merkezli,INDIV,Faz 1,2,0,0,2,1.0,True
+2009,ABD merkezli,INDIV,Faz 2,3,1,0,2,0.6667,True
+2009,ABD merkezli,INDIV,Faz 3-4,6,3,1,2,0.5,False
+2009,ABD merkezli,INDIV,Faz yok,3,1,0,2,0.6667,True
+2009,ABD merkezli,INDUSTRY,Faz 1,683,151,54,478,0.7789,False
+2009,ABD merkezli,INDUSTRY,Faz 2,679,343,128,208,0.4948,False
+2009,ABD merkezli,INDUSTRY,Faz 3-4,590,428,84,78,0.2746,False
+2009,ABD merkezli,INDUSTRY,Faz yok,247,133,55,59,0.4615,False
+2009,ABD merkezli,NETWORK,Faz 1,4,1,0,3,0.75,True
+2009,ABD merkezli,NETWORK,Faz 2,29,26,2,1,0.1034,False
+2009,ABD merkezli,NETWORK,Faz 3-4,15,9,2,4,0.4,False
+2009,ABD merkezli,NETWORK,Faz yok,6,3,0,3,0.5,False
+2009,ABD merkezli,NIH,Faz 1,70,1,10,59,0.9857,False
+2009,ABD merkezli,NIH,Faz 2,122,92,21,9,0.2459,False
+2009,ABD merkezli,NIH,Faz 3-4,22,13,3,6,0.4091,False
+2009,ABD merkezli,NIH,Faz yok,16,2,2,12,0.875,False
+2009,ABD merkezli,OTHER,Faz 1,476,51,114,311,0.8929,False
+2009,ABD merkezli,OTHER,Faz 2,827,453,242,132,0.4522,False
+2009,ABD merkezli,OTHER,Faz 3-4,562,301,141,120,0.4644,False
+2009,ABD merkezli,OTHER,Faz yok,1276,379,214,683,0.703,False
+2009,ABD merkezli,OTHER_GOV,Faz 2,1,0,0,1,1.0,True
+2009,ABD merkezli,OTHER_GOV,Faz 3-4,2,0,1,1,1.0,True
+2009,ABD merkezli,OTHER_GOV,Faz yok,2,0,0,2,1.0,True
+2009,ABD merkezli,UNKNOWN,Faz 1,3,0,0,3,1.0,True
+2009,ABD merkezli,UNKNOWN,Faz 2,1,1,0,0,0.0,True
+2009,Diğer,FED,Faz 2,4,2,2,0,0.5,True
+2009,Diğer,FED,Faz 3-4,1,0,1,0,1.0,True
+2009,Diğer,FED,Faz yok,11,0,1,10,1.0,False
+2009,Diğer,INDIV,Faz 1,2,0,0,2,1.0,True
+2009,Diğer,INDIV,Faz 3-4,1,1,0,0,0.0,True
+2009,Diğer,INDIV,Faz yok,1,0,0,1,1.0,True
+2009,Diğer,INDUSTRY,Faz 1,860,159,65,636,0.8151,False
+2009,Diğer,INDUSTRY,Faz 2,667,236,110,321,0.6462,False
+2009,Diğer,INDUSTRY,Faz 3-4,837,385,96,356,0.54,False
+2009,Diğer,INDUSTRY,Faz yok,240,70,33,137,0.7083,False
+2009,Diğer,NETWORK,Faz 1,4,0,2,2,1.0,True
+2009,Diğer,NETWORK,Faz 2,18,0,4,14,1.0,False
+2009,Diğer,NETWORK,Faz 3-4,17,1,5,11,0.9412,False
+2009,Diğer,NETWORK,Faz yok,8,2,0,6,0.75,False
+2009,Diğer,NIH,Faz 1,7,0,2,5,1.0,False
+2009,Diğer,NIH,Faz 2,5,3,2,0,0.4,False
+2009,Diğer,NIH,Faz yok,4,0,0,4,1.0,True
+2009,Diğer,OTHER,Faz 1,208,13,43,152,0.9375,False
+2009,Diğer,OTHER,Faz 2,650,55,135,460,0.9154,False
+2009,Diğer,OTHER,Faz 3-4,1127,92,157,878,0.9184,False
+2009,Diğer,OTHER,Faz yok,1459,113,167,1179,0.9225,False
+2009,Diğer,OTHER_GOV,Faz 1,7,2,1,4,0.7143,False
+2009,Diğer,OTHER_GOV,Faz 2,36,2,3,31,0.9444,False
+2009,Diğer,OTHER_GOV,Faz 3-4,68,7,11,50,0.8971,False
+2009,Diğer,OTHER_GOV,Faz yok,84,6,8,70,0.9286,False
+2009,Türkiye merkezli,INDUSTRY,Faz 1,3,1,0,2,0.6667,True
+2009,Türkiye merkezli,INDUSTRY,Faz 2,17,12,0,5,0.2941,False
+2009,Türkiye merkezli,INDUSTRY,Faz 3-4,67,53,10,4,0.209,False
+2009,Türkiye merkezli,INDUSTRY,Faz yok,1,0,0,1,1.0,True
+2009,Türkiye merkezli,OTHER,Faz 3-4,13,2,2,9,0.8462,False
+2009,Türkiye merkezli,OTHER,Faz yok,9,1,0,8,0.8889,False
+2010,ABD merkezli,FED,Faz 1,5,4,0,1,0.2,False
+2010,ABD merkezli,FED,Faz 2,19,12,4,3,0.3684,False
+2010,ABD merkezli,FED,Faz 3-4,20,11,6,3,0.45,False
+2010,ABD merkezli,FED,Faz yok,94,60,13,21,0.3617,False
+2010,ABD merkezli,INDIV,Faz 1,3,1,1,1,0.6667,True
+2010,ABD merkezli,INDIV,Faz 2,2,0,1,1,1.0,True
+2010,ABD merkezli,INDIV,Faz 3-4,14,8,2,4,0.4286,False
+2010,ABD merkezli,INDIV,Faz yok,5,1,0,4,0.8,False
+2010,ABD merkezli,INDUSTRY,Faz 1,575,114,57,404,0.8017,False
+2010,ABD merkezli,INDUSTRY,Faz 2,633,311,109,213,0.5087,False
+2010,ABD merkezli,INDUSTRY,Faz 3-4,592,426,93,73,0.2804,False
+2010,ABD merkezli,INDUSTRY,Faz yok,246,134,42,70,0.4553,False
+2010,ABD merkezli,NETWORK,Faz 1,9,1,2,6,0.8889,False
+2010,ABD merkezli,NETWORK,Faz 2,25,20,1,4,0.2,False
+2010,ABD merkezli,NETWORK,Faz 3-4,19,9,2,8,0.5263,False
+2010,ABD merkezli,NETWORK,Faz yok,9,3,2,4,0.6667,False
+2010,ABD merkezli,NIH,Faz 1,101,2,22,77,0.9802,False
+2010,ABD merkezli,NIH,Faz 2,133,87,42,4,0.3459,False
+2010,ABD merkezli,NIH,Faz 3-4,15,9,3,3,0.4,False
+2010,ABD merkezli,NIH,Faz yok,8,2,0,6,0.75,False
+2010,ABD merkezli,OTHER,Faz 1,435,56,83,296,0.8713,False
+2010,ABD merkezli,OTHER,Faz 2,735,409,190,136,0.4435,False
+2010,ABD merkezli,OTHER,Faz 3-4,520,271,116,133,0.4788,False
+2010,ABD merkezli,OTHER,Faz yok,1381,457,217,707,0.6691,False
+2010,ABD merkezli,OTHER_GOV,Faz 3-4,3,0,0,3,1.0,True
+2010,ABD merkezli,OTHER_GOV,Faz yok,2,0,0,2,1.0,True
+2010,Diğer,FED,Faz 1,1,1,0,0,0.0,True
+2010,Diğer,FED,Faz 2,3,2,0,1,0.3333,True
+2010,Diğer,FED,Faz 3-4,6,0,3,3,1.0,False
+2010,Diğer,FED,Faz yok,8,1,1,6,0.875,False
+2010,Diğer,INDIV,Faz 2,2,1,0,1,0.5,True
+2010,Diğer,INDIV,Faz 3-4,1,1,0,0,0.0,True
+2010,Diğer,INDIV,Faz yok,4,0,1,3,1.0,True
+2010,Diğer,INDUSTRY,Faz 1,780,128,65,587,0.8359,False
+2010,Diğer,INDUSTRY,Faz 2,511,190,77,244,0.6282,False
+2010,Diğer,INDUSTRY,Faz 3-4,847,391,107,349,0.5384,False
+2010,Diğer,INDUSTRY,Faz yok,263,78,31,154,0.7034,False
+2010,Diğer,NETWORK,Faz 1,7,0,2,5,1.0,False
+2010,Diğer,NETWORK,Faz 2,20,1,3,16,0.95,False
+2010,Diğer,NETWORK,Faz 3-4,30,5,5,20,0.8333,False
+2010,Diğer,NETWORK,Faz yok,4,1,0,3,0.75,True
+2010,Diğer,NIH,Faz 1,9,0,4,5,1.0,False
+2010,Diğer,NIH,Faz 2,4,1,2,1,0.75,True
+2010,Diğer,NIH,Faz 3-4,1,1,0,0,0.0,True
+2010,Diğer,NIH,Faz yok,1,0,0,1,1.0,True
+2010,Diğer,OTHER,Faz 1,231,8,26,197,0.9654,False
+2010,Diğer,OTHER,Faz 2,711,41,153,517,0.9423,False
+2010,Diğer,OTHER,Faz 3-4,1135,76,156,903,0.933,False
+2010,Diğer,OTHER,Faz yok,1687,130,189,1368,0.9229,False
+2010,Diğer,OTHER_GOV,Faz 1,13,0,2,11,1.0,False
+2010,Diğer,OTHER_GOV,Faz 2,31,2,5,24,0.9355,False
+2010,Diğer,OTHER_GOV,Faz 3-4,73,3,11,59,0.9589,False
+2010,Diğer,OTHER_GOV,Faz yok,91,0,14,77,1.0,False
+2010,Diğer,UNKNOWN,Faz 3-4,1,1,0,0,0.0,True
+2010,Türkiye merkezli,INDUSTRY,Faz 1,2,0,0,2,1.0,True
+2010,Türkiye merkezli,INDUSTRY,Faz 2,18,11,0,7,0.3889,False
+2010,Türkiye merkezli,INDUSTRY,Faz 3-4,70,57,3,10,0.1857,False
+2010,Türkiye merkezli,INDUSTRY,Faz yok,1,0,0,1,1.0,True
+2010,Türkiye merkezli,OTHER,Faz 2,1,0,0,1,1.0,True
+2010,Türkiye merkezli,OTHER,Faz 3-4,12,2,0,10,0.8333,False
+2010,Türkiye merkezli,OTHER,Faz yok,5,0,0,5,1.0,False
+2010,Türkiye merkezli,OTHER_GOV,Faz 3-4,1,0,0,1,1.0,True
+2010,Türkiye merkezli,OTHER_GOV,Faz yok,1,0,0,1,1.0,True
+2011,ABD merkezli,FED,Faz 1,11,4,0,7,0.6364,False
+2011,ABD merkezli,FED,Faz 2,13,6,2,5,0.5385,False
+2011,ABD merkezli,FED,Faz 3-4,16,8,2,6,0.5,False
+2011,ABD merkezli,FED,Faz yok,85,35,9,41,0.5882,False
+2011,ABD merkezli,INDIV,Faz 1,9,0,3,6,1.0,False
+2011,ABD merkezli,INDIV,Faz 2,7,2,3,2,0.7143,False
+2011,ABD merkezli,INDIV,Faz 3-4,9,6,0,3,0.3333,False
+2011,ABD merkezli,INDIV,Faz yok,7,2,3,2,0.7143,False
+2011,ABD merkezli,INDUSTRY,Faz 1,666,124,67,475,0.8138,False
+2011,ABD merkezli,INDUSTRY,Faz 2,659,327,108,224,0.5038,False
+2011,ABD merkezli,INDUSTRY,Faz 3-4,610,427,96,87,0.3,False
+2011,ABD merkezli,INDUSTRY,Faz yok,240,137,46,57,0.4292,False
+2011,ABD merkezli,NETWORK,Faz 1,6,0,0,6,1.0,False
+2011,ABD merkezli,NETWORK,Faz 2,16,12,3,1,0.25,False
+2011,ABD merkezli,NETWORK,Faz 3-4,11,8,2,1,0.2727,False
+2011,ABD merkezli,NETWORK,Faz yok,8,1,3,4,0.875,False
+2011,ABD merkezli,NIH,Faz 1,93,6,25,62,0.9355,False
+2011,ABD merkezli,NIH,Faz 2,98,69,24,5,0.2959,False
+2011,ABD merkezli,NIH,Faz 3-4,16,9,4,3,0.4375,False
+2011,ABD merkezli,NIH,Faz yok,4,2,2,0,0.5,True
+2011,ABD merkezli,OTHER,Faz 1,430,45,91,294,0.8953,False
+2011,ABD merkezli,OTHER,Faz 2,648,344,200,104,0.4691,False
+2011,ABD merkezli,OTHER,Faz 3-4,441,252,95,94,0.4286,False
+2011,ABD merkezli,OTHER,Faz yok,1422,448,225,749,0.685,False
+2011,ABD merkezli,OTHER_GOV,Faz 2,2,1,0,1,0.5,True
+2011,ABD merkezli,OTHER_GOV,Faz 3-4,1,0,0,1,1.0,True
+2011,ABD merkezli,OTHER_GOV,Faz yok,2,0,0,2,1.0,True
+2011,Diğer,FED,Faz 2,3,0,2,1,1.0,True
+2011,Diğer,FED,Faz yok,6,0,3,3,1.0,False
+2011,Diğer,INDIV,Faz 1,3,0,0,3,1.0,True
+2011,Diğer,INDIV,Faz 2,2,0,0,2,1.0,True
+2011,Diğer,INDIV,Faz 3-4,2,1,0,1,0.5,True
+2011,Diğer,INDIV,Faz yok,4,0,0,4,1.0,True
+2011,Diğer,INDUSTRY,Faz 1,749,121,73,555,0.8385,False
+2011,Diğer,INDUSTRY,Faz 2,467,147,84,236,0.6852,False
+2011,Diğer,INDUSTRY,Faz 3-4,764,373,100,291,0.5118,False
+2011,Diğer,INDUSTRY,Faz yok,297,91,46,160,0.6936,False
+2011,Diğer,NETWORK,Faz 1,10,0,0,10,1.0,False
+2011,Diğer,NETWORK,Faz 2,21,2,1,18,0.9048,False
+2011,Diğer,NETWORK,Faz 3-4,24,5,5,14,0.7917,False
+2011,Diğer,NETWORK,Faz yok,10,2,1,7,0.8,False
+2011,Diğer,NIH,Faz 1,6,0,4,2,1.0,False
+2011,Diğer,NIH,Faz 2,10,2,7,1,0.8,False
+2011,Diğer,NIH,Faz 3-4,2,2,0,0,0.0,True
+2011,Diğer,NIH,Faz yok,3,0,2,1,1.0,True
+2011,Diğer,OTHER,Faz 1,252,13,45,194,0.9484,False
+2011,Diğer,OTHER,Faz 2,733,49,113,571,0.9332,False
+2011,Diğer,OTHER,Faz 3-4,1210,103,173,934,0.9149,False
+2011,Diğer,OTHER,Faz yok,1980,137,213,1630,0.9308,False
+2011,Diğer,OTHER_GOV,Faz 1,13,2,1,10,0.8462,False
+2011,Diğer,OTHER_GOV,Faz 2,39,2,10,27,0.9487,False
+2011,Diğer,OTHER_GOV,Faz 3-4,58,3,4,51,0.9483,False
+2011,Diğer,OTHER_GOV,Faz yok,108,4,4,100,0.963,False
+2011,Türkiye merkezli,INDIV,Faz yok,1,0,0,1,1.0,True
+2011,Türkiye merkezli,INDUSTRY,Faz 1,2,2,0,0,0.0,True
+2011,Türkiye merkezli,INDUSTRY,Faz 2,15,9,3,3,0.4,False
+2011,Türkiye merkezli,INDUSTRY,Faz 3-4,67,55,6,6,0.1791,False
+2011,Türkiye merkezli,INDUSTRY,Faz yok,1,1,0,0,0.0,True
+2011,Türkiye merkezli,OTHER,Faz 3-4,13,2,0,11,0.8462,False
+2011,Türkiye merkezli,OTHER,Faz yok,13,1,1,11,0.9231,False
+2011,Türkiye merkezli,OTHER_GOV,Faz 3-4,2,0,0,2,1.0,True
+2011,Türkiye merkezli,OTHER_GOV,Faz yok,10,2,0,8,0.8,False
+2012,ABD merkezli,FED,Faz 1,15,8,3,4,0.4667,False
+2012,ABD merkezli,FED,Faz 2,20,12,4,4,0.4,False
+2012,ABD merkezli,FED,Faz 3-4,17,9,4,4,0.4706,False
+2012,ABD merkezli,FED,Faz yok,101,53,8,40,0.4752,False
+2012,ABD merkezli,INDIV,Faz 1,1,1,0,0,0.0,True
+2012,ABD merkezli,INDIV,Faz 2,9,5,2,2,0.4444,False
+2012,ABD merkezli,INDIV,Faz 3-4,1,1,0,0,0.0,True
+2012,ABD merkezli,INDIV,Faz yok,7,0,1,6,1.0,False
+2012,ABD merkezli,INDUSTRY,Faz 1,579,97,42,440,0.8325,False
+2012,ABD merkezli,INDUSTRY,Faz 2,585,294,127,164,0.4974,False
+2012,ABD merkezli,INDUSTRY,Faz 3-4,540,393,74,73,0.2722,False
+2012,ABD merkezli,INDUSTRY,Faz yok,289,156,46,87,0.4602,False
+2012,ABD merkezli,NETWORK,Faz 1,3,1,1,1,0.6667,True
+2012,ABD merkezli,NETWORK,Faz 2,10,8,1,1,0.2,False
+2012,ABD merkezli,NETWORK,Faz 3-4,13,8,3,2,0.3846,False
+2012,ABD merkezli,NETWORK,Faz yok,7,3,1,3,0.5714,False
+2012,ABD merkezli,NIH,Faz 1,58,6,7,45,0.8966,False
+2012,ABD merkezli,NIH,Faz 2,81,59,18,4,0.2716,False
+2012,ABD merkezli,NIH,Faz 3-4,6,5,0,1,0.1667,False
+2012,ABD merkezli,NIH,Faz yok,8,4,1,3,0.5,False
+2012,ABD merkezli,OTHER,Faz 1,453,50,94,309,0.8896,False
+2012,ABD merkezli,OTHER,Faz 2,691,409,191,91,0.4081,False
+2012,ABD merkezli,OTHER,Faz 3-4,460,262,111,87,0.4304,False
+2012,ABD merkezli,OTHER,Faz yok,1770,522,270,978,0.7051,False
+2012,ABD merkezli,OTHER_GOV,Faz 3-4,1,0,0,1,1.0,True
+2012,ABD merkezli,OTHER_GOV,Faz yok,2,0,0,2,1.0,True
+2012,Diğer,FED,Faz 1,1,0,0,1,1.0,True
+2012,Diğer,FED,Faz 2,2,1,1,0,0.5,True
+2012,Diğer,FED,Faz 3-4,3,0,1,2,1.0,True
+2012,Diğer,FED,Faz yok,9,2,1,6,0.7778,False
+2012,Diğer,INDIV,Faz 2,1,0,1,0,1.0,True
+2012,Diğer,INDIV,Faz 3-4,5,0,0,5,1.0,False
+2012,Diğer,INDIV,Faz yok,4,0,0,4,1.0,True
+2012,Diğer,INDUSTRY,Faz 1,801,136,51,614,0.8302,False
+2012,Diğer,INDUSTRY,Faz 2,492,151,91,250,0.6931,False
+2012,Diğer,INDUSTRY,Faz 3-4,761,359,114,288,0.5283,False
+2012,Diğer,INDUSTRY,Faz yok,344,93,37,214,0.7297,False
+2012,Diğer,NETWORK,Faz 1,4,0,1,3,1.0,True
+2012,Diğer,NETWORK,Faz 2,34,7,7,20,0.7941,False
+2012,Diğer,NETWORK,Faz 3-4,22,4,4,14,0.8182,False
+2012,Diğer,NETWORK,Faz yok,9,1,0,8,0.8889,False
+2012,Diğer,NIH,Faz 1,6,0,3,3,1.0,False
+2012,Diğer,NIH,Faz 2,9,1,7,1,0.8889,False
+2012,Diğer,NIH,Faz 3-4,1,1,0,0,0.0,True
+2012,Diğer,NIH,Faz yok,2,0,0,2,1.0,True
+2012,Diğer,OTHER,Faz 1,255,21,40,194,0.9176,False
+2012,Diğer,OTHER,Faz 2,799,62,152,585,0.9224,False
+2012,Diğer,OTHER,Faz 3-4,1258,111,197,950,0.9118,False
+2012,Diğer,OTHER,Faz yok,2523,164,271,2088,0.935,False
+2012,Diğer,OTHER_GOV,Faz 1,11,0,2,9,1.0,False
+2012,Diğer,OTHER_GOV,Faz 2,22,3,0,19,0.8636,False
+2012,Diğer,OTHER_GOV,Faz 3-4,77,6,10,61,0.9221,False
+2012,Diğer,OTHER_GOV,Faz yok,130,7,11,112,0.9462,False
+2012,Diğer,UNKNOWN,Faz 1,1,0,0,1,1.0,True
+2012,Diğer,UNKNOWN,Faz yok,1,0,0,1,1.0,True
+2012,Türkiye merkezli,INDUSTRY,Faz 1,1,0,0,1,1.0,True
+2012,Türkiye merkezli,INDUSTRY,Faz 2,13,9,2,2,0.3077,False
+2012,Türkiye merkezli,INDUSTRY,Faz 3-4,81,65,9,7,0.1975,False
+2012,Türkiye merkezli,OTHER,Faz 1,1,1,0,0,0.0,True
+2012,Türkiye merkezli,OTHER,Faz 3-4,22,2,1,19,0.9091,False
+2012,Türkiye merkezli,OTHER,Faz yok,14,2,1,11,0.8571,False
+2012,Türkiye merkezli,OTHER_GOV,Faz 3-4,1,0,0,1,1.0,True
+2012,Türkiye merkezli,OTHER_GOV,Faz yok,1,0,1,0,1.0,True
+2013,ABD merkezli,FED,Faz 1,8,3,2,3,0.625,False
+2013,ABD merkezli,FED,Faz 2,18,11,2,5,0.3889,False
+2013,ABD merkezli,FED,Faz 3-4,13,7,4,2,0.4615,False
+2013,ABD merkezli,FED,Faz yok,127,74,16,37,0.4173,False
+2013,ABD merkezli,INDIV,Faz 1,1,0,1,0,1.0,True
+2013,ABD merkezli,INDIV,Faz 2,1,0,1,0,1.0,True
+2013,ABD merkezli,INDIV,Faz 3-4,4,2,0,2,0.5,True
+2013,ABD merkezli,INDIV,Faz yok,1,0,0,1,1.0,True
+2013,ABD merkezli,INDUSTRY,Faz 1,558,117,50,391,0.7903,False
+2013,ABD merkezli,INDUSTRY,Faz 2,527,270,117,140,0.4877,False
+2013,ABD merkezli,INDUSTRY,Faz 3-4,500,366,93,41,0.268,False
+2013,ABD merkezli,INDUSTRY,Faz yok,343,181,61,101,0.4723,False
+2013,ABD merkezli,NETWORK,Faz 1,3,2,0,1,0.3333,True
+2013,ABD merkezli,NETWORK,Faz 2,18,10,6,2,0.4444,False
+2013,ABD merkezli,NETWORK,Faz 3-4,10,8,1,1,0.2,False
+2013,ABD merkezli,NETWORK,Faz yok,5,3,1,1,0.4,False
+2013,ABD merkezli,NIH,Faz 1,57,4,13,40,0.9298,False
+2013,ABD merkezli,NIH,Faz 2,91,65,19,7,0.2857,False
+2013,ABD merkezli,NIH,Faz 3-4,5,4,0,1,0.2,False
+2013,ABD merkezli,NIH,Faz yok,6,4,0,2,0.3333,False
+2013,ABD merkezli,OTHER,Faz 1,493,55,110,328,0.8884,False
+2013,ABD merkezli,OTHER,Faz 2,715,412,222,81,0.4238,False
+2013,ABD merkezli,OTHER,Faz 3-4,494,283,137,74,0.4271,False
+2013,ABD merkezli,OTHER,Faz yok,2072,590,326,1156,0.7153,False
+2013,ABD merkezli,OTHER_GOV,Faz 2,1,0,0,1,1.0,True
+2013,ABD merkezli,OTHER_GOV,Faz yok,3,0,0,3,1.0,True
+2013,ABD merkezli,UNKNOWN,Faz 3-4,1,1,0,0,0.0,True
+2013,Diğer,AMBIG,Faz yok,1,0,0,1,1.0,True
+2013,Diğer,FED,Faz 1,1,1,0,0,0.0,True
+2013,Diğer,FED,Faz 2,1,1,0,0,0.0,True
+2013,Diğer,FED,Faz 3-4,5,1,1,3,0.8,False
+2013,Diğer,FED,Faz yok,4,0,1,3,1.0,True
+2013,Diğer,INDIV,Faz 1,1,0,0,1,1.0,True
+2013,Diğer,INDIV,Faz 2,1,0,0,1,1.0,True
+2013,Diğer,INDIV,Faz yok,4,0,0,4,1.0,True
+2013,Diğer,INDUSTRY,Faz 1,680,119,47,514,0.825,False
+2013,Diğer,INDUSTRY,Faz 2,417,139,75,203,0.6667,False
+2013,Diğer,INDUSTRY,Faz 3-4,649,329,101,219,0.4931,False
+2013,Diğer,INDUSTRY,Faz yok,376,115,53,208,0.6941,False
+2013,Diğer,NETWORK,Faz 1,9,1,1,7,0.8889,False
+2013,Diğer,NETWORK,Faz 2,18,3,3,12,0.8333,False
+2013,Diğer,NETWORK,Faz 3-4,10,2,1,7,0.8,False
+2013,Diğer,NETWORK,Faz yok,13,2,3,8,0.8462,False
+2013,Diğer,NIH,Faz 1,9,0,6,3,1.0,False
+2013,Diğer,NIH,Faz 2,7,2,5,0,0.7143,False
+2013,Diğer,NIH,Faz yok,2,0,1,1,1.0,True
+2013,Diğer,OTHER,Faz 1,239,23,29,187,0.9038,False
+2013,Diğer,OTHER,Faz 2,702,46,143,513,0.9345,False
+2013,Diğer,OTHER,Faz 3-4,1226,95,156,975,0.9225,False
+2013,Diğer,OTHER,Faz yok,3012,200,307,2505,0.9336,False
+2013,Diğer,OTHER_GOV,Faz 1,14,0,1,13,1.0,False
+2013,Diğer,OTHER_GOV,Faz 2,23,2,5,16,0.913,False
+2013,Diğer,OTHER_GOV,Faz 3-4,47,4,3,40,0.9149,False
+2013,Diğer,OTHER_GOV,Faz yok,129,3,17,109,0.9767,False
+2013,Diğer,UNKNOWN,Faz 3-4,1,1,0,0,0.0,True
+2013,Türkiye merkezli,INDUSTRY,Faz 1,1,0,0,1,1.0,True
+2013,Türkiye merkezli,INDUSTRY,Faz 2,22,13,4,5,0.4091,False
+2013,Türkiye merkezli,INDUSTRY,Faz 3-4,90,74,10,6,0.1778,False
+2013,Türkiye merkezli,INDUSTRY,Faz yok,4,2,0,2,0.5,True
+2013,Türkiye merkezli,OTHER,Faz 1,1,0,0,1,1.0,True
+2013,Türkiye merkezli,OTHER,Faz 2,2,1,0,1,0.5,True
+2013,Türkiye merkezli,OTHER,Faz 3-4,36,3,0,33,0.9167,False
+2013,Türkiye merkezli,OTHER,Faz yok,34,3,4,27,0.9118,False
+2013,Türkiye merkezli,OTHER_GOV,Faz 3-4,5,0,1,4,1.0,False
+2013,Türkiye merkezli,OTHER_GOV,Faz yok,9,0,0,9,1.0,False
+2013,Türkiye merkezli,UNKNOWN,Faz yok,1,0,0,1,1.0,True
+2014,ABD merkezli,FED,Faz 1,14,7,0,7,0.5,False
+2014,ABD merkezli,FED,Faz 2,14,10,4,0,0.2857,False
+2014,ABD merkezli,FED,Faz 3-4,17,9,1,7,0.4706,False
+2014,ABD merkezli,FED,Faz yok,110,62,13,35,0.4364,False
+2014,ABD merkezli,INDIV,Faz 2,6,5,1,0,0.1667,False
+2014,ABD merkezli,INDIV,Faz 3-4,4,4,0,0,0.0,True
+2014,ABD merkezli,INDIV,Faz yok,6,3,1,2,0.5,False
+2014,ABD merkezli,INDUSTRY,Faz 1,661,124,85,452,0.8124,False
+2014,ABD merkezli,INDUSTRY,Faz 2,674,396,152,126,0.4125,False
+2014,ABD merkezli,INDUSTRY,Faz 3-4,520,402,83,35,0.2269,False
+2014,ABD merkezli,INDUSTRY,Faz yok,364,191,60,113,0.4753,False
+2014,ABD merkezli,NETWORK,Faz 1,7,3,3,1,0.5714,False
+2014,ABD merkezli,NETWORK,Faz 2,8,6,2,0,0.25,False
+2014,ABD merkezli,NETWORK,Faz 3-4,3,2,1,0,0.3333,True
+2014,ABD merkezli,NETWORK,Faz yok,9,4,1,4,0.5556,False
+2014,ABD merkezli,NIH,Faz 1,62,7,11,44,0.8871,False
+2014,ABD merkezli,NIH,Faz 2,66,43,15,8,0.3485,False
+2014,ABD merkezli,NIH,Faz 3-4,7,7,0,0,0.0,False
+2014,ABD merkezli,NIH,Faz yok,3,2,0,1,0.3333,True
+2014,ABD merkezli,OTHER,Faz 1,520,66,112,342,0.8731,False
+2014,ABD merkezli,OTHER,Faz 2,636,383,192,61,0.3978,False
+2014,ABD merkezli,OTHER,Faz 3-4,462,271,129,62,0.4134,False
+2014,ABD merkezli,OTHER,Faz yok,2201,655,338,1208,0.7024,False
+2014,ABD merkezli,OTHER_GOV,Faz yok,1,0,0,1,1.0,True
+2014,Diğer,FED,Faz 1,2,1,0,1,0.5,True
+2014,Diğer,FED,Faz 3-4,2,0,0,2,1.0,True
+2014,Diğer,FED,Faz yok,7,1,3,3,0.8571,False
+2014,Diğer,INDIV,Faz yok,2,0,0,2,1.0,True
+2014,Diğer,INDUSTRY,Faz 1,1190,175,73,942,0.8529,False
+2014,Diğer,INDUSTRY,Faz 2,484,130,80,274,0.7314,False
+2014,Diğer,INDUSTRY,Faz 3-4,674,286,88,300,0.5757,False
+2014,Diğer,INDUSTRY,Faz yok,463,113,71,279,0.7559,False
+2014,Diğer,NETWORK,Faz 1,4,0,0,4,1.0,True
+2014,Diğer,NETWORK,Faz 2,19,5,2,12,0.7368,False
+2014,Diğer,NETWORK,Faz 3-4,14,1,2,11,0.9286,False
+2014,Diğer,NETWORK,Faz yok,13,1,5,7,0.9231,False
+2014,Diğer,NIH,Faz 1,2,0,1,1,1.0,True
+2014,Diğer,NIH,Faz 2,8,2,5,1,0.75,False
+2014,Diğer,OTHER,Faz 1,316,18,58,240,0.943,False
+2014,Diğer,OTHER,Faz 2,756,69,142,545,0.9087,False
+2014,Diğer,OTHER,Faz 3-4,1293,107,173,1013,0.9172,False
+2014,Diğer,OTHER,Faz yok,3566,252,367,2947,0.9293,False
+2014,Diğer,OTHER_GOV,Faz 1,10,1,0,9,0.9,False
+2014,Diğer,OTHER_GOV,Faz 2,37,4,4,29,0.8919,False
+2014,Diğer,OTHER_GOV,Faz 3-4,70,5,9,56,0.9286,False
+2014,Diğer,OTHER_GOV,Faz yok,148,6,17,125,0.9595,False
+2014,Türkiye merkezli,INDUSTRY,Faz 1,4,1,2,1,0.75,True
+2014,Türkiye merkezli,INDUSTRY,Faz 2,15,11,3,1,0.2667,False
+2014,Türkiye merkezli,INDUSTRY,Faz 3-4,89,72,13,4,0.191,False
+2014,Türkiye merkezli,INDUSTRY,Faz yok,2,1,0,1,0.5,True
+2014,Türkiye merkezli,OTHER,Faz 1,4,0,0,4,1.0,True
+2014,Türkiye merkezli,OTHER,Faz 2,1,0,1,0,1.0,True
+2014,Türkiye merkezli,OTHER,Faz 3-4,46,3,1,42,0.9348,False
+2014,Türkiye merkezli,OTHER,Faz yok,41,7,1,33,0.8293,False
+2014,Türkiye merkezli,OTHER_GOV,Faz 3-4,1,0,0,1,1.0,True
+2014,Türkiye merkezli,OTHER_GOV,Faz yok,2,1,0,1,0.5,True
+2015,ABD merkezli,FED,Faz 1,14,3,4,7,0.7857,False
+2015,ABD merkezli,FED,Faz 2,12,7,3,2,0.4167,False
+2015,ABD merkezli,FED,Faz 3-4,20,11,4,5,0.45,False
+2015,ABD merkezli,FED,Faz yok,114,65,9,40,0.4298,False
+2015,ABD merkezli,INDIV,Faz 2,6,3,3,0,0.5,False
+2015,ABD merkezli,INDIV,Faz 3-4,1,0,1,0,1.0,True
+2015,ABD merkezli,INDIV,Faz yok,4,2,1,1,0.5,True
+2015,ABD merkezli,INDUSTRY,Faz 1,546,103,81,362,0.8114,False
+2015,ABD merkezli,INDUSTRY,Faz 2,621,351,161,109,0.4348,False
+2015,ABD merkezli,INDUSTRY,Faz 3-4,558,418,84,56,0.2509,False
+2015,ABD merkezli,INDUSTRY,Faz yok,342,196,53,93,0.4269,False
+2015,ABD merkezli,NETWORK,Faz 1,1,0,0,1,1.0,True
+2015,ABD merkezli,NETWORK,Faz 2,12,8,4,0,0.3333,False
+2015,ABD merkezli,NETWORK,Faz 3-4,2,1,1,0,0.5,True
+2015,ABD merkezli,NETWORK,Faz yok,2,1,0,1,0.5,True
+2015,ABD merkezli,NIH,Faz 1,53,6,9,38,0.8868,False
+2015,ABD merkezli,NIH,Faz 2,59,43,14,2,0.2712,False
+2015,ABD merkezli,NIH,Faz 3-4,8,6,2,0,0.25,False
+2015,ABD merkezli,NIH,Faz yok,7,3,1,3,0.5714,False
+2015,ABD merkezli,OTHER,Faz 1,443,48,120,275,0.8916,False
+2015,ABD merkezli,OTHER,Faz 2,614,352,212,50,0.4267,False
+2015,ABD merkezli,OTHER,Faz 3-4,490,312,122,56,0.3633,False
+2015,ABD merkezli,OTHER,Faz yok,2129,623,365,1141,0.7074,False
+2015,ABD merkezli,OTHER_GOV,Faz 2,1,1,0,0,0.0,True
+2015,ABD merkezli,OTHER_GOV,Faz 3-4,3,1,0,2,0.6667,True
+2015,ABD merkezli,OTHER_GOV,Faz yok,3,0,0,3,1.0,True
+2015,Diğer,FED,Faz 1,1,1,0,0,0.0,True
+2015,Diğer,FED,Faz 2,3,1,0,2,0.6667,True
+2015,Diğer,FED,Faz 3-4,14,4,3,7,0.7143,False
+2015,Diğer,FED,Faz yok,20,6,1,13,0.7,False
+2015,Diğer,INDIV,Faz 1,2,1,0,1,0.5,True
+2015,Diğer,INDIV,Faz 2,2,0,0,2,1.0,True
+2015,Diğer,INDIV,Faz 3-4,3,0,0,3,1.0,True
+2015,Diğer,INDIV,Faz yok,6,0,0,6,1.0,False
+2015,Diğer,INDUSTRY,Faz 1,695,128,62,505,0.8158,False
+2015,Diğer,INDUSTRY,Faz 2,422,144,84,194,0.6588,False
+2015,Diğer,INDUSTRY,Faz 3-4,564,253,69,242,0.5514,False
+2015,Diğer,INDUSTRY,Faz yok,492,133,70,289,0.7297,False
+2015,Diğer,NETWORK,Faz 1,7,0,0,7,1.0,False
+2015,Diğer,NETWORK,Faz 2,18,9,4,5,0.5,False
+2015,Diğer,NETWORK,Faz 3-4,14,2,0,12,0.8571,False
+2015,Diğer,NETWORK,Faz yok,17,3,4,10,0.8235,False
+2015,Diğer,NIH,Faz 1,8,1,4,3,0.875,False
+2015,Diğer,NIH,Faz 2,9,5,2,2,0.4444,False
+2015,Diğer,NIH,Faz yok,3,0,0,3,1.0,True
+2015,Diğer,OTHER,Faz 1,344,34,72,238,0.9012,False
+2015,Diğer,OTHER,Faz 2,830,72,172,586,0.9133,False
+2015,Diğer,OTHER,Faz 3-4,1332,131,198,1003,0.9017,False
+2015,Diğer,OTHER,Faz yok,4335,316,443,3576,0.9271,False
+2015,Diğer,OTHER_GOV,Faz 1,10,1,0,9,0.9,False
+2015,Diğer,OTHER_GOV,Faz 2,38,2,4,32,0.9474,False
+2015,Diğer,OTHER_GOV,Faz 3-4,69,2,9,58,0.971,False
+2015,Diğer,OTHER_GOV,Faz yok,163,7,12,144,0.9571,False
+2015,Diğer,UNKNOWN,Faz 3-4,1,0,0,1,1.0,True
+2015,Türkiye merkezli,INDUSTRY,Faz 1,1,0,0,1,1.0,True
+2015,Türkiye merkezli,INDUSTRY,Faz 2,22,18,2,2,0.1818,False
+2015,Türkiye merkezli,INDUSTRY,Faz 3-4,78,69,8,1,0.1154,False
+2015,Türkiye merkezli,INDUSTRY,Faz yok,1,0,0,1,1.0,True
+2015,Türkiye merkezli,OTHER,Faz 1,2,0,0,2,1.0,True
+2015,Türkiye merkezli,OTHER,Faz 2,1,0,0,1,1.0,True
+2015,Türkiye merkezli,OTHER,Faz 3-4,28,2,2,24,0.9286,False
+2015,Türkiye merkezli,OTHER,Faz yok,48,1,3,44,0.9792,False
+2015,Türkiye merkezli,OTHER_GOV,Faz 1,1,0,0,1,1.0,True
+2015,Türkiye merkezli,OTHER_GOV,Faz 3-4,2,0,0,2,1.0,True
+2015,Türkiye merkezli,OTHER_GOV,Faz yok,4,1,0,3,0.75,True
+2016,ABD merkezli,FED,Faz 1,10,5,3,2,0.5,False
+2016,ABD merkezli,FED,Faz 2,9,6,2,1,0.3333,False
+2016,ABD merkezli,FED,Faz 3-4,14,6,5,3,0.5714,False
+2016,ABD merkezli,FED,Faz yok,129,93,8,28,0.2791,False
+2016,ABD merkezli,INDIV,Faz 1,1,0,0,1,1.0,True
+2016,ABD merkezli,INDIV,Faz 2,5,2,3,0,0.6,False
+2016,ABD merkezli,INDIV,Faz 3-4,1,1,0,0,0.0,True
+2016,ABD merkezli,INDIV,Faz yok,3,0,2,1,1.0,True
+2016,ABD merkezli,INDUSTRY,Faz 1,535,83,80,372,0.8449,False
+2016,ABD merkezli,INDUSTRY,Faz 2,572,375,136,61,0.3444,False
+2016,ABD merkezli,INDUSTRY,Faz 3-4,509,399,89,21,0.2161,False
+2016,ABD merkezli,INDUSTRY,Faz yok,446,180,55,211,0.5964,False
+2016,ABD merkezli,NETWORK,Faz 1,4,3,0,1,0.25,True
+2016,ABD merkezli,NETWORK,Faz 2,8,8,0,0,0.0,False
+2016,ABD merkezli,NETWORK,Faz 3-4,4,3,1,0,0.25,True
+2016,ABD merkezli,NETWORK,Faz yok,6,3,1,2,0.5,False
+2016,ABD merkezli,NIH,Faz 1,47,16,6,25,0.6596,False
+2016,ABD merkezli,NIH,Faz 2,44,35,9,0,0.2045,False
+2016,ABD merkezli,NIH,Faz 3-4,5,3,2,0,0.4,False
+2016,ABD merkezli,NIH,Faz yok,10,5,2,3,0.5,False
+2016,ABD merkezli,OTHER,Faz 1,459,61,124,274,0.8671,False
+2016,ABD merkezli,OTHER,Faz 2,665,391,235,39,0.412,False
+2016,ABD merkezli,OTHER,Faz 3-4,450,268,137,45,0.4044,False
+2016,ABD merkezli,OTHER,Faz yok,2344,696,369,1279,0.7031,False
+2016,ABD merkezli,OTHER_GOV,Faz yok,3,0,0,3,1.0,True
+2016,Diğer,AMBIG,Faz yok,1,0,0,1,1.0,True
+2016,Diğer,FED,Faz 2,1,1,0,0,0.0,True
+2016,Diğer,FED,Faz 3-4,1,0,0,1,1.0,True
+2016,Diğer,FED,Faz yok,9,5,0,4,0.4444,False
+2016,Diğer,INDIV,Faz 2,1,0,0,1,1.0,True
+2016,Diğer,INDIV,Faz 3-4,1,1,0,0,0.0,True
+2016,Diğer,INDIV,Faz yok,7,0,0,7,1.0,False
+2016,Diğer,INDUSTRY,Faz 1,699,117,72,510,0.8326,False
+2016,Diğer,INDUSTRY,Faz 2,416,149,93,174,0.6418,False
+2016,Diğer,INDUSTRY,Faz 3-4,498,215,78,205,0.5683,False
+2016,Diğer,INDUSTRY,Faz yok,553,141,88,324,0.745,False
+2016,Diğer,NETWORK,Faz 1,5,0,0,5,1.0,False
+2016,Diğer,NETWORK,Faz 2,20,7,9,4,0.65,False
+2016,Diğer,NETWORK,Faz 3-4,15,4,4,7,0.7333,False
+2016,Diğer,NETWORK,Faz yok,31,0,10,21,1.0,False
+2016,Diğer,NIH,Faz 1,8,2,3,3,0.75,False
+2016,Diğer,NIH,Faz 2,8,7,1,0,0.125,False
+2016,Diğer,NIH,Faz 3-4,2,1,1,0,0.5,True
+2016,Diğer,NIH,Faz yok,2,0,0,2,1.0,True
+2016,Diğer,OTHER,Faz 1,323,19,60,244,0.9412,False
+2016,Diğer,OTHER,Faz 2,810,64,158,588,0.921,False
+2016,Diğer,OTHER,Faz 3-4,1318,112,189,1017,0.915,False
+2016,Diğer,OTHER,Faz yok,5225,319,562,4344,0.9389,False
+2016,Diğer,OTHER_GOV,Faz 1,9,0,1,8,1.0,False
+2016,Diğer,OTHER_GOV,Faz 2,24,0,5,19,1.0,False
+2016,Diğer,OTHER_GOV,Faz 3-4,80,4,12,64,0.95,False
+2016,Diğer,OTHER_GOV,Faz yok,196,8,12,176,0.9592,False
+2016,Diğer,UNKNOWN,Faz 3-4,1,1,0,0,0.0,True
+2016,Türkiye merkezli,INDUSTRY,Faz 1,2,1,0,1,0.5,True
+2016,Türkiye merkezli,INDUSTRY,Faz 2,19,17,0,2,0.1053,False
+2016,Türkiye merkezli,INDUSTRY,Faz 3-4,84,65,11,8,0.2262,False
+2016,Türkiye merkezli,INDUSTRY,Faz yok,2,1,0,1,0.5,True
+2016,Türkiye merkezli,OTHER,Faz 1,3,0,0,3,1.0,True
+2016,Türkiye merkezli,OTHER,Faz 2,3,0,0,3,1.0,True
+2016,Türkiye merkezli,OTHER,Faz 3-4,19,0,0,19,1.0,False
+2016,Türkiye merkezli,OTHER,Faz yok,64,2,2,60,0.9688,False
+2016,Türkiye merkezli,OTHER_GOV,Faz 3-4,2,0,0,2,1.0,True
+2016,Türkiye merkezli,OTHER_GOV,Faz yok,3,0,0,3,1.0,True
+2016,Türkiye merkezli,UNKNOWN,Faz yok,1,0,0,1,1.0,True
+2017,ABD merkezli,FED,Faz 1,3,2,0,1,0.3333,True
+2017,ABD merkezli,FED,Faz 2,7,4,1,2,0.4286,False
+2017,ABD merkezli,FED,Faz 3-4,14,3,9,2,0.7857,False
+2017,ABD merkezli,FED,Faz yok,103,59,8,36,0.4272,False
+2017,ABD merkezli,INDIV,Faz 1,1,0,0,1,1.0,True
+2017,ABD merkezli,INDIV,Faz 2,6,4,1,1,0.3333,False
+2017,ABD merkezli,INDIV,Faz yok,1,0,1,0,1.0,True
+2017,ABD merkezli,INDUSTRY,Faz 1,515,96,97,322,0.8136,False
+2017,ABD merkezli,INDUSTRY,Faz 2,591,385,152,54,0.3486,False
+2017,ABD merkezli,INDUSTRY,Faz 3-4,433,335,75,23,0.2263,False
+2017,ABD merkezli,INDUSTRY,Faz yok,456,229,63,164,0.4978,False
+2017,ABD merkezli,NETWORK,Faz 1,4,3,0,1,0.25,True
+2017,ABD merkezli,NETWORK,Faz 2,5,4,0,1,0.2,False
+2017,ABD merkezli,NETWORK,Faz 3-4,4,3,1,0,0.25,True
+2017,ABD merkezli,NETWORK,Faz yok,1,1,0,0,0.0,True
+2017,ABD merkezli,NIH,Faz 1,45,30,9,6,0.3333,False
+2017,ABD merkezli,NIH,Faz 2,50,37,12,1,0.26,False
+2017,ABD merkezli,NIH,Faz 3-4,9,5,3,1,0.4444,False
+2017,ABD merkezli,NIH,Faz yok,11,7,3,1,0.3636,False
+2017,ABD merkezli,OTHER,Faz 1,466,85,123,258,0.8176,False
+2017,ABD merkezli,OTHER,Faz 2,636,372,224,40,0.4151,False
+2017,ABD merkezli,OTHER,Faz 3-4,528,324,159,45,0.3864,False
+2017,ABD merkezli,OTHER,Faz yok,2733,773,408,1552,0.7172,False
+2017,ABD merkezli,OTHER_GOV,Faz 3-4,2,1,1,0,0.5,True
+2017,ABD merkezli,OTHER_GOV,Faz yok,4,0,0,4,1.0,True
+2017,Diğer,FED,Faz 3-4,2,1,0,1,0.5,True
+2017,Diğer,FED,Faz yok,10,2,3,5,0.8,False
+2017,Diğer,INDIV,Faz yok,3,0,0,3,1.0,True
+2017,Diğer,INDUSTRY,Faz 1,670,121,63,486,0.8194,False
+2017,Diğer,INDUSTRY,Faz 2,369,112,92,165,0.6965,False
+2017,Diğer,INDUSTRY,Faz 3-4,401,169,55,177,0.5786,False
+2017,Diğer,INDUSTRY,Faz yok,489,106,75,308,0.7832,False
+2017,Diğer,NETWORK,Faz 1,4,1,1,2,0.75,True
+2017,Diğer,NETWORK,Faz 2,6,1,3,2,0.8333,False
+2017,Diğer,NETWORK,Faz 3-4,6,0,1,5,1.0,False
+2017,Diğer,NETWORK,Faz yok,17,0,2,15,1.0,False
+2017,Diğer,NIH,Faz 1,1,0,0,1,1.0,True
+2017,Diğer,NIH,Faz 2,6,3,3,0,0.5,False
+2017,Diğer,NIH,Faz yok,1,1,0,0,0.0,True
+2017,Diğer,OTHER,Faz 1,227,14,57,156,0.9383,False
+2017,Diğer,OTHER,Faz 2,674,49,156,469,0.9273,False
+2017,Diğer,OTHER,Faz 3-4,984,96,141,747,0.9024,False
+2017,Diğer,OTHER,Faz yok,5405,232,496,4677,0.9571,False
+2017,Diğer,OTHER_GOV,Faz 1,14,0,1,13,1.0,False
+2017,Diğer,OTHER_GOV,Faz 2,26,4,6,16,0.8462,False
+2017,Diğer,OTHER_GOV,Faz 3-4,39,2,4,33,0.9487,False
+2017,Diğer,OTHER_GOV,Faz yok,204,7,19,178,0.9657,False
+2017,Diğer,UNKNOWN,Faz 2,1,0,0,1,1.0,True
+2017,Türkiye merkezli,INDUSTRY,Faz 2,22,14,8,0,0.3636,False
+2017,Türkiye merkezli,INDUSTRY,Faz 3-4,73,52,16,5,0.2877,False
+2017,Türkiye merkezli,INDUSTRY,Faz yok,7,1,2,4,0.8571,False
+2017,Türkiye merkezli,NETWORK,Faz 3-4,1,1,0,0,0.0,True
+2017,Türkiye merkezli,OTHER,Faz 1,1,0,0,1,1.0,True
+2017,Türkiye merkezli,OTHER,Faz 2,1,0,0,1,1.0,True
+2017,Türkiye merkezli,OTHER,Faz 3-4,19,0,0,19,1.0,False
+2017,Türkiye merkezli,OTHER,Faz yok,116,6,0,110,0.9483,False
+2017,Türkiye merkezli,OTHER_GOV,Faz 1,1,0,0,1,1.0,True
+2017,Türkiye merkezli,OTHER_GOV,Faz 3-4,2,0,0,2,1.0,True
+2017,Türkiye merkezli,OTHER_GOV,Faz yok,6,0,0,6,1.0,False
+2018,ABD merkezli,FED,Faz 1,9,4,1,4,0.5556,False
+2018,ABD merkezli,FED,Faz 2,8,4,2,2,0.5,False
+2018,ABD merkezli,FED,Faz 3-4,6,2,3,1,0.6667,False
+2018,ABD merkezli,FED,Faz yok,103,56,14,33,0.4563,False
+2018,ABD merkezli,INDIV,Faz 2,3,1,2,0,0.6667,True
+2018,ABD merkezli,INDIV,Faz 3-4,1,0,0,1,1.0,True
+2018,ABD merkezli,INDIV,Faz yok,1,0,0,1,1.0,True
+2018,ABD merkezli,INDUSTRY,Faz 1,509,102,77,330,0.7996,False
+2018,ABD merkezli,INDUSTRY,Faz 2,585,359,163,63,0.3863,False
+2018,ABD merkezli,INDUSTRY,Faz 3-4,510,377,108,25,0.2608,False
+2018,ABD merkezli,INDUSTRY,Faz yok,458,218,94,146,0.524,False
+2018,ABD merkezli,NETWORK,Faz 1,3,1,0,2,0.6667,True
+2018,ABD merkezli,NETWORK,Faz 2,5,2,1,2,0.6,False
+2018,ABD merkezli,NETWORK,Faz 3-4,2,2,0,0,0.0,True
+2018,ABD merkezli,NETWORK,Faz yok,4,3,1,0,0.25,True
+2018,ABD merkezli,NIH,Faz 1,45,27,11,7,0.4,False
+2018,ABD merkezli,NIH,Faz 2,50,28,22,0,0.44,False
+2018,ABD merkezli,NIH,Faz 3-4,5,4,1,0,0.2,False
+2018,ABD merkezli,NIH,Faz yok,12,6,5,1,0.5,False
+2018,ABD merkezli,OTHER,Faz 1,409,72,117,220,0.824,False
+2018,ABD merkezli,OTHER,Faz 2,524,283,205,36,0.4599,False
+2018,ABD merkezli,OTHER,Faz 3-4,432,248,139,45,0.4259,False
+2018,ABD merkezli,OTHER,Faz yok,2738,850,457,1431,0.6896,False
+2018,ABD merkezli,OTHER_GOV,Faz 1,1,0,1,0,1.0,True
+2018,ABD merkezli,OTHER_GOV,Faz 2,1,0,0,1,1.0,True
+2018,ABD merkezli,OTHER_GOV,Faz yok,3,0,1,2,1.0,True
+2018,Diğer,FED,Faz 2,1,0,0,1,1.0,True
+2018,Diğer,FED,Faz 3-4,2,0,0,2,1.0,True
+2018,Diğer,FED,Faz yok,8,3,1,4,0.625,False
+2018,Diğer,INDIV,Faz 2,1,0,0,1,1.0,True
+2018,Diğer,INDIV,Faz 3-4,1,0,0,1,1.0,True
+2018,Diğer,INDIV,Faz yok,3,0,0,3,1.0,True
+2018,Diğer,INDUSTRY,Faz 1,666,121,66,479,0.8183,False
+2018,Diğer,INDUSTRY,Faz 2,355,105,91,159,0.7042,False
+2018,Diğer,INDUSTRY,Faz 3-4,333,108,54,171,0.6757,False
+2018,Diğer,INDUSTRY,Faz yok,521,101,68,352,0.8061,False
+2018,Diğer,NETWORK,Faz 1,2,0,1,1,1.0,True
+2018,Diğer,NETWORK,Faz 2,14,2,7,5,0.8571,False
+2018,Diğer,NETWORK,Faz 3-4,10,1,1,8,0.9,False
+2018,Diğer,NETWORK,Faz yok,10,1,4,5,0.9,False
+2018,Diğer,NIH,Faz 1,2,1,1,0,0.5,True
+2018,Diğer,NIH,Faz 2,4,2,2,0,0.5,True
+2018,Diğer,NIH,Faz 3-4,1,1,0,0,0.0,True
+2018,Diğer,NIH,Faz yok,1,0,1,0,1.0,True
+2018,Diğer,OTHER,Faz 1,228,14,48,166,0.9386,False
+2018,Diğer,OTHER,Faz 2,556,44,125,387,0.9209,False
+2018,Diğer,OTHER,Faz 3-4,843,49,112,682,0.9419,False
+2018,Diğer,OTHER,Faz yok,5260,207,485,4568,0.9606,False
+2018,Diğer,OTHER_GOV,Faz 1,8,0,1,7,1.0,False
+2018,Diğer,OTHER_GOV,Faz 2,15,1,1,13,0.9333,False
+2018,Diğer,OTHER_GOV,Faz 3-4,37,2,5,30,0.9459,False
+2018,Diğer,OTHER_GOV,Faz yok,246,7,14,225,0.9715,False
+2018,Diğer,UNKNOWN,Faz 1,2,0,0,2,1.0,True
+2018,Diğer,UNKNOWN,Faz 2,2,0,0,2,1.0,True
+2018,Diğer,UNKNOWN,Faz yok,1,0,0,1,1.0,True
+2018,Türkiye merkezli,INDUSTRY,Faz 2,20,18,2,0,0.1,False
+2018,Türkiye merkezli,INDUSTRY,Faz 3-4,77,54,20,3,0.2987,False
+2018,Türkiye merkezli,INDUSTRY,Faz yok,3,0,2,1,1.0,True
+2018,Türkiye merkezli,NETWORK,Faz yok,2,0,0,2,1.0,True
+2018,Türkiye merkezli,OTHER,Faz 1,1,0,0,1,1.0,True
+2018,Türkiye merkezli,OTHER,Faz 2,2,0,0,2,1.0,True
+2018,Türkiye merkezli,OTHER,Faz 3-4,23,1,1,21,0.9565,False
+2018,Türkiye merkezli,OTHER,Faz yok,266,8,5,253,0.9699,False
+2018,Türkiye merkezli,OTHER_GOV,Faz 3-4,1,0,0,1,1.0,True
+2018,Türkiye merkezli,OTHER_GOV,Faz yok,16,0,1,15,1.0,False
+2019,ABD merkezli,FED,Faz 1,5,4,0,1,0.2,False
+2019,ABD merkezli,FED,Faz 2,7,1,4,2,0.8571,False
+2019,ABD merkezli,FED,Faz 3-4,8,3,3,2,0.625,False
+2019,ABD merkezli,FED,Faz yok,90,43,16,31,0.5222,False
+2019,ABD merkezli,INDIV,Faz 2,1,1,0,0,0.0,True
+2019,ABD merkezli,INDIV,Faz yok,3,1,1,1,0.6667,True
+2019,ABD merkezli,INDUSTRY,Faz 1,530,101,108,321,0.8094,False
+2019,ABD merkezli,INDUSTRY,Faz 2,503,299,156,48,0.4056,False
+2019,ABD merkezli,INDUSTRY,Faz 3-4,368,262,78,28,0.288,False
+2019,ABD merkezli,INDUSTRY,Faz yok,418,175,71,172,0.5813,False
+2019,ABD merkezli,NETWORK,Faz 1,1,0,0,1,1.0,True
+2019,ABD merkezli,NETWORK,Faz 2,7,6,0,1,0.1429,False
+2019,ABD merkezli,NETWORK,Faz 3-4,1,0,1,0,1.0,True
+2019,ABD merkezli,NETWORK,Faz yok,5,2,1,2,0.6,False
+2019,ABD merkezli,NIH,Faz 1,35,29,6,0,0.1714,False
+2019,ABD merkezli,NIH,Faz 2,29,12,16,1,0.5862,False
+2019,ABD merkezli,NIH,Faz 3-4,2,2,0,0,0.0,True
+2019,ABD merkezli,NIH,Faz yok,6,6,0,0,0.0,False
+2019,ABD merkezli,OTHER,Faz 1,364,76,118,170,0.7912,False
+2019,ABD merkezli,OTHER,Faz 2,404,190,188,26,0.5297,False
+2019,ABD merkezli,OTHER,Faz 3-4,370,206,132,32,0.4432,False
+2019,ABD merkezli,OTHER,Faz yok,2381,703,443,1235,0.7047,False
+2019,Diğer,FED,Faz 2,1,0,1,0,1.0,True
+2019,Diğer,FED,Faz 3-4,1,0,1,0,1.0,True
+2019,Diğer,FED,Faz yok,10,0,2,8,1.0,False
+2019,Diğer,INDIV,Faz yok,3,0,0,3,1.0,True
+2019,Diğer,INDUSTRY,Faz 1,685,112,73,500,0.8365,False
+2019,Diğer,INDUSTRY,Faz 2,346,80,96,170,0.7688,False
+2019,Diğer,INDUSTRY,Faz 3-4,349,115,52,182,0.6705,False
+2019,Diğer,INDUSTRY,Faz yok,459,74,75,310,0.8388,False
+2019,Diğer,NETWORK,Faz 1,3,0,1,2,1.0,True
+2019,Diğer,NETWORK,Faz 2,3,0,2,1,1.0,True
+2019,Diğer,NETWORK,Faz 3-4,8,1,3,4,0.875,False
+2019,Diğer,NETWORK,Faz yok,40,0,1,39,1.0,False
+2019,Diğer,NIH,Faz 1,4,1,2,1,0.75,True
+2019,Diğer,NIH,Faz 2,5,3,2,0,0.4,False
+2019,Diğer,NIH,Faz 3-4,1,1,0,0,0.0,True
+2019,Diğer,OTHER,Faz 1,238,13,44,181,0.9454,False
+2019,Diğer,OTHER,Faz 2,503,36,121,346,0.9284,False
+2019,Diğer,OTHER,Faz 3-4,681,39,119,523,0.9427,False
+2019,Diğer,OTHER,Faz yok,4912,174,560,4178,0.9646,False
+2019,Diğer,OTHER_GOV,Faz 1,8,0,2,6,1.0,False
+2019,Diğer,OTHER_GOV,Faz 2,18,2,2,14,0.8889,False
+2019,Diğer,OTHER_GOV,Faz 3-4,44,4,4,36,0.9091,False
+2019,Diğer,OTHER_GOV,Faz yok,196,4,16,176,0.9796,False
+2019,Diğer,UNKNOWN,Faz 1,1,0,0,1,1.0,True
+2019,Diğer,UNKNOWN,Faz 2,1,0,0,1,1.0,True
+2019,Diğer,UNKNOWN,Faz yok,1,0,0,1,1.0,True
+2019,Türkiye merkezli,INDUSTRY,Faz 1,2,1,0,1,0.5,True
+2019,Türkiye merkezli,INDUSTRY,Faz 2,28,13,10,5,0.5357,False
+2019,Türkiye merkezli,INDUSTRY,Faz 3-4,63,52,8,3,0.1746,False
+2019,Türkiye merkezli,INDUSTRY,Faz yok,4,0,0,4,1.0,True
+2019,Türkiye merkezli,OTHER,Faz 1,1,0,0,1,1.0,True
+2019,Türkiye merkezli,OTHER,Faz 2,6,0,0,6,1.0,False
+2019,Türkiye merkezli,OTHER,Faz 3-4,15,2,1,12,0.8667,False
+2019,Türkiye merkezli,OTHER,Faz yok,443,11,6,426,0.9752,False
+2019,Türkiye merkezli,OTHER_GOV,Faz 3-4,1,0,0,1,1.0,True
+2019,Türkiye merkezli,OTHER_GOV,Faz yok,26,0,0,26,1.0,False
+2020,ABD merkezli,FED,Faz 1,7,4,0,3,0.4286,False
+2020,ABD merkezli,FED,Faz 2,7,4,2,1,0.4286,False
+2020,ABD merkezli,FED,Faz 3-4,11,4,6,1,0.6364,False
+2020,ABD merkezli,FED,Faz yok,49,26,6,17,0.4694,False
+2020,ABD merkezli,INDIV,Faz 3-4,1,1,0,0,0.0,True
+2020,ABD merkezli,INDIV,Faz yok,1,0,0,1,1.0,True
+2020,ABD merkezli,INDUSTRY,Faz 1,502,110,84,308,0.7809,False
+2020,ABD merkezli,INDUSTRY,Faz 2,495,287,155,53,0.4202,False
+2020,ABD merkezli,INDUSTRY,Faz 3-4,332,228,78,26,0.3133,False
+2020,ABD merkezli,INDUSTRY,Faz yok,437,176,62,199,0.5973,False
+2020,ABD merkezli,NETWORK,Faz 3-4,4,1,1,2,0.75,True
+2020,ABD merkezli,NETWORK,Faz yok,2,0,0,2,1.0,True
+2020,ABD merkezli,NIH,Faz 1,17,10,7,0,0.4118,False
+2020,ABD merkezli,NIH,Faz 2,25,13,12,0,0.48,False
+2020,ABD merkezli,NIH,Faz 3-4,8,6,1,1,0.25,False
+2020,ABD merkezli,NIH,Faz yok,2,1,0,1,0.5,True
+2020,ABD merkezli,OTHER,Faz 1,265,70,76,119,0.7358,False
+2020,ABD merkezli,OTHER,Faz 2,410,186,203,21,0.5463,False
+2020,ABD merkezli,OTHER,Faz 3-4,352,175,132,45,0.5028,False
+2020,ABD merkezli,OTHER,Faz yok,2096,656,351,1089,0.687,False
+2020,ABD merkezli,OTHER_GOV,Faz yok,2,0,0,2,1.0,True
+2020,ABD merkezli,UNKNOWN,Faz 1,1,0,0,1,1.0,True
+2020,ABD merkezli,UNKNOWN,Faz 2,1,1,0,0,0.0,True
+2020,Diğer,FED,Faz 2,1,0,0,1,1.0,True
+2020,Diğer,FED,Faz 3-4,1,1,0,0,0.0,True
+2020,Diğer,FED,Faz yok,8,1,3,4,0.875,False
+2020,Diğer,INDIV,Faz 2,1,0,0,1,1.0,True
+2020,Diğer,INDIV,Faz 3-4,2,0,0,2,1.0,True
+2020,Diğer,INDUSTRY,Faz 1,715,87,85,543,0.8783,False
+2020,Diğer,INDUSTRY,Faz 2,361,67,106,188,0.8144,False
+2020,Diğer,INDUSTRY,Faz 3-4,341,106,67,168,0.6891,False
+2020,Diğer,INDUSTRY,Faz yok,494,65,70,359,0.8684,False
+2020,Diğer,NETWORK,Faz 1,3,0,0,3,1.0,True
+2020,Diğer,NETWORK,Faz 2,7,0,1,6,1.0,False
+2020,Diğer,NETWORK,Faz 3-4,12,0,1,11,1.0,False
+2020,Diğer,NETWORK,Faz yok,46,1,18,27,0.9783,False
+2020,Diğer,NIH,Faz 1,1,1,0,0,0.0,True
+2020,Diğer,NIH,Faz 2,2,1,0,1,0.5,True
+2020,Diğer,NIH,Faz 3-4,3,0,0,3,1.0,True
+2020,Diğer,OTHER,Faz 1,221,12,47,162,0.9457,False
+2020,Diğer,OTHER,Faz 2,600,40,151,409,0.9333,False
+2020,Diğer,OTHER,Faz 3-4,773,38,169,566,0.9508,False
+2020,Diğer,OTHER,Faz yok,4888,135,449,4304,0.9724,False
+2020,Diğer,OTHER_GOV,Faz 1,6,0,1,5,1.0,False
+2020,Diğer,OTHER_GOV,Faz 2,44,0,7,37,1.0,False
+2020,Diğer,OTHER_GOV,Faz 3-4,57,3,5,49,0.9474,False
+2020,Diğer,OTHER_GOV,Faz yok,194,6,9,179,0.9691,False
+2020,Türkiye merkezli,INDUSTRY,Faz 1,8,3,1,4,0.625,False
+2020,Türkiye merkezli,INDUSTRY,Faz 2,22,12,8,2,0.4545,False
+2020,Türkiye merkezli,INDUSTRY,Faz 3-4,40,24,15,1,0.4,False
+2020,Türkiye merkezli,INDUSTRY,Faz yok,1,0,1,0,1.0,True
+2020,Türkiye merkezli,OTHER,Faz 1,1,0,0,1,1.0,True
+2020,Türkiye merkezli,OTHER,Faz 2,2,1,0,1,0.5,True
+2020,Türkiye merkezli,OTHER,Faz 3-4,21,2,0,19,0.9048,False
+2020,Türkiye merkezli,OTHER,Faz yok,609,14,14,581,0.977,False
+2020,Türkiye merkezli,OTHER_GOV,Faz 1,1,0,0,1,1.0,True
+2020,Türkiye merkezli,OTHER_GOV,Faz 3-4,4,0,0,4,1.0,True
+2020,Türkiye merkezli,OTHER_GOV,Faz yok,44,0,3,41,1.0,False
+2021,ABD merkezli,FED,Faz 1,3,2,0,1,0.3333,True
+2021,ABD merkezli,FED,Faz 2,1,0,0,1,1.0,True
+2021,ABD merkezli,FED,Faz 3-4,3,2,0,1,0.3333,True
+2021,ABD merkezli,FED,Faz yok,30,10,8,12,0.6667,False
+2021,ABD merkezli,INDIV,Faz 2,1,1,0,0,0.0,True
+2021,ABD merkezli,INDIV,Faz 3-4,2,0,0,2,1.0,True
+2021,ABD merkezli,INDUSTRY,Faz 1,475,94,77,304,0.8021,False
+2021,ABD merkezli,INDUSTRY,Faz 2,405,186,147,72,0.5407,False
+2021,ABD merkezli,INDUSTRY,Faz 3-4,248,158,64,26,0.3629,False
+2021,ABD merkezli,INDUSTRY,Faz yok,411,177,52,182,0.5693,False
+2021,ABD merkezli,NETWORK,Faz 2,1,0,1,0,1.0,True
+2021,ABD merkezli,NETWORK,Faz 3-4,3,0,0,3,1.0,True
+2021,ABD merkezli,NETWORK,Faz yok,3,0,0,3,1.0,True
+2021,ABD merkezli,NIH,Faz 1,11,9,2,0,0.1818,False
+2021,ABD merkezli,NIH,Faz 2,14,10,4,0,0.2857,False
+2021,ABD merkezli,NIH,Faz 3-4,4,4,0,0,0.0,True
+2021,ABD merkezli,NIH,Faz yok,5,3,1,1,0.4,False
+2021,ABD merkezli,OTHER,Faz 1,174,36,52,86,0.7931,False
+2021,ABD merkezli,OTHER,Faz 2,170,75,79,16,0.5588,False
+2021,ABD merkezli,OTHER,Faz 3-4,202,94,77,31,0.5347,False
+2021,ABD merkezli,OTHER,Faz yok,1766,556,222,988,0.6852,False
+2021,Diğer,FED,Faz yok,3,0,0,3,1.0,True
+2021,Diğer,INDIV,Faz yok,1,0,0,1,1.0,True
+2021,Diğer,INDUSTRY,Faz 1,824,83,99,642,0.8993,False
+2021,Diğer,INDUSTRY,Faz 2,346,59,122,165,0.8295,False
+2021,Diğer,INDUSTRY,Faz 3-4,323,97,55,171,0.6997,False
+2021,Diğer,INDUSTRY,Faz yok,532,71,65,396,0.8665,False
+2021,Diğer,NETWORK,Faz 1,3,1,1,1,0.6667,True
+2021,Diğer,NETWORK,Faz 2,6,0,4,2,1.0,False
+2021,Diğer,NETWORK,Faz 3-4,7,0,2,5,1.0,False
+2021,Diğer,NETWORK,Faz yok,18,0,3,15,1.0,False
+2021,Diğer,NIH,Faz 1,1,1,0,0,0.0,True
+2021,Diğer,NIH,Faz 2,1,1,0,0,0.0,True
+2021,Diğer,OTHER,Faz 1,210,12,35,163,0.9429,False
+2021,Diğer,OTHER,Faz 2,333,17,83,233,0.9489,False
+2021,Diğer,OTHER,Faz 3-4,578,25,59,494,0.9567,False
+2021,Diğer,OTHER,Faz yok,4594,126,280,4188,0.9726,False
+2021,Diğer,OTHER_GOV,Faz 1,9,0,0,9,1.0,False
+2021,Diğer,OTHER_GOV,Faz 2,20,0,0,20,1.0,False
+2021,Diğer,OTHER_GOV,Faz 3-4,36,3,3,30,0.9167,False
+2021,Diğer,OTHER_GOV,Faz yok,163,6,10,147,0.9632,False
+2021,Türkiye merkezli,INDUSTRY,Faz 1,3,1,2,0,0.6667,True
+2021,Türkiye merkezli,INDUSTRY,Faz 2,11,5,5,1,0.5455,False
+2021,Türkiye merkezli,INDUSTRY,Faz 3-4,24,12,9,3,0.5,False
+2021,Türkiye merkezli,INDUSTRY,Faz yok,1,0,0,1,1.0,True
+2021,Türkiye merkezli,NETWORK,Faz 2,1,0,0,1,1.0,True
+2021,Türkiye merkezli,NETWORK,Faz yok,1,0,0,1,1.0,True
+2021,Türkiye merkezli,OTHER,Faz 1,3,0,1,2,1.0,True
+2021,Türkiye merkezli,OTHER,Faz 2,2,0,0,2,1.0,True
+2021,Türkiye merkezli,OTHER,Faz 3-4,15,0,1,14,1.0,False
+2021,Türkiye merkezli,OTHER,Faz yok,879,3,4,872,0.9966,False
+2021,Türkiye merkezli,OTHER_GOV,Faz 1,1,0,0,1,1.0,True
+2021,Türkiye merkezli,OTHER_GOV,Faz 2,3,0,1,2,1.0,True
+2021,Türkiye merkezli,OTHER_GOV,Faz 3-4,3,0,0,3,1.0,True
+2021,Türkiye merkezli,OTHER_GOV,Faz yok,47,0,0,47,1.0,False
+2022,ABD merkezli,FED,Faz 1,2,1,0,1,0.5,True
+2022,ABD merkezli,FED,Faz 2,2,1,1,0,0.5,True
+2022,ABD merkezli,FED,Faz 3-4,3,2,1,0,0.3333,True
+2022,ABD merkezli,FED,Faz yok,17,3,1,13,0.8235,False
+2022,ABD merkezli,INDIV,Faz 2,1,0,0,1,1.0,True
+2022,ABD merkezli,INDUSTRY,Faz 1,379,77,50,252,0.7968,False
+2022,ABD merkezli,INDUSTRY,Faz 2,186,98,59,29,0.4731,False
+2022,ABD merkezli,INDUSTRY,Faz 3-4,103,57,29,17,0.4466,False
+2022,ABD merkezli,INDUSTRY,Faz yok,334,111,36,187,0.6677,False
+2022,ABD merkezli,NETWORK,Faz 2,2,0,1,1,1.0,True
+2022,ABD merkezli,NETWORK,Faz yok,4,1,0,3,0.75,True
+2022,ABD merkezli,NIH,Faz 1,4,2,2,0,0.5,True
+2022,ABD merkezli,NIH,Faz 2,5,2,3,0,0.6,False
+2022,ABD merkezli,NIH,Faz yok,1,0,1,0,1.0,True
+2022,ABD merkezli,OTHER,Faz 1,75,15,17,43,0.8,False
+2022,ABD merkezli,OTHER,Faz 2,72,33,33,6,0.5417,False
+2022,ABD merkezli,OTHER,Faz 3-4,82,46,21,15,0.439,False
+2022,ABD merkezli,OTHER,Faz yok,975,300,91,584,0.6923,False
+2022,ABD merkezli,OTHER_GOV,Faz yok,2,0,1,1,1.0,True
+2022,Diğer,FED,Faz 3-4,1,0,0,1,1.0,True
+2022,Diğer,INDUSTRY,Faz 1,593,68,50,475,0.8853,False
+2022,Diğer,INDUSTRY,Faz 2,172,21,51,100,0.8779,False
+2022,Diğer,INDUSTRY,Faz 3-4,204,40,18,146,0.8039,False
+2022,Diğer,INDUSTRY,Faz yok,430,58,48,324,0.8651,False
+2022,Diğer,NETWORK,Faz 1,4,0,0,4,1.0,True
+2022,Diğer,NETWORK,Faz 2,3,0,1,2,1.0,True
+2022,Diğer,NETWORK,Faz 3-4,6,0,0,6,1.0,False
+2022,Diğer,NETWORK,Faz yok,20,0,1,19,1.0,False
+2022,Diğer,OTHER,Faz 1,142,3,22,117,0.9789,False
+2022,Diğer,OTHER,Faz 2,172,6,18,148,0.9651,False
+2022,Diğer,OTHER,Faz 3-4,357,8,31,318,0.9776,False
+2022,Diğer,OTHER,Faz yok,3402,81,124,3197,0.9762,False
+2022,Diğer,OTHER_GOV,Faz 1,6,0,0,6,1.0,False
+2022,Diğer,OTHER_GOV,Faz 2,7,0,0,7,1.0,False
+2022,Diğer,OTHER_GOV,Faz 3-4,28,0,5,23,1.0,False
+2022,Diğer,OTHER_GOV,Faz yok,126,5,3,118,0.9603,False
+2022,Türkiye merkezli,INDUSTRY,Faz 1,2,0,1,1,1.0,True
+2022,Türkiye merkezli,INDUSTRY,Faz 2,3,2,0,1,0.3333,True
+2022,Türkiye merkezli,INDUSTRY,Faz 3-4,7,4,2,1,0.4286,False
+2022,Türkiye merkezli,INDUSTRY,Faz yok,1,1,0,0,0.0,True
+2022,Türkiye merkezli,OTHER,Faz 1,3,0,1,2,1.0,True
+2022,Türkiye merkezli,OTHER,Faz 2,2,0,0,2,1.0,True
+2022,Türkiye merkezli,OTHER,Faz 3-4,18,0,0,18,1.0,False
+2022,Türkiye merkezli,OTHER,Faz yok,1127,7,2,1118,0.9938,False
+2022,Türkiye merkezli,OTHER_GOV,Faz 2,2,0,0,2,1.0,True
+2022,Türkiye merkezli,OTHER_GOV,Faz 3-4,2,0,0,2,1.0,True
+2022,Türkiye merkezli,OTHER_GOV,Faz yok,28,0,0,28,1.0,False
+2023,ABD merkezli,FED,Faz 1,1,0,0,1,1.0,True
+2023,ABD merkezli,FED,Faz 3-4,2,1,1,0,0.5,True
+2023,ABD merkezli,FED,Faz yok,6,2,0,4,0.6667,False
+2023,ABD merkezli,INDUSTRY,Faz 1,169,23,7,139,0.8639,False
+2023,ABD merkezli,INDUSTRY,Faz 2,27,14,3,10,0.4815,False
+2023,ABD merkezli,INDUSTRY,Faz 3-4,27,19,2,6,0.2963,False
+2023,ABD merkezli,INDUSTRY,Faz yok,148,43,7,98,0.7095,False
+2023,ABD merkezli,NETWORK,Faz 3-4,2,0,0,2,1.0,True
+2023,ABD merkezli,NETWORK,Faz yok,2,0,0,2,1.0,True
+2023,ABD merkezli,NIH,Faz 3-4,6,5,1,0,0.1667,False
+2023,ABD merkezli,OTHER,Faz 1,24,3,2,19,0.875,False
+2023,ABD merkezli,OTHER,Faz 2,9,3,4,2,0.6667,False
+2023,ABD merkezli,OTHER,Faz 3-4,27,24,1,2,0.1111,False
+2023,ABD merkezli,OTHER,Faz yok,346,89,28,229,0.7428,False
+2023,ABD merkezli,UNKNOWN,Faz yok,1,0,0,1,1.0,True
+2023,Diğer,FED,Faz 3-4,1,1,0,0,0.0,True
+2023,Diğer,INDIV,Faz 2,1,0,0,1,1.0,True
+2023,Diğer,INDIV,Faz 3-4,1,0,0,1,1.0,True
+2023,Diğer,INDIV,Faz yok,1,0,0,1,1.0,True
+2023,Diğer,INDUSTRY,Faz 1,315,35,8,272,0.8889,False
+2023,Diğer,INDUSTRY,Faz 2,55,8,6,41,0.8545,False
+2023,Diğer,INDUSTRY,Faz 3-4,52,4,4,44,0.9231,False
+2023,Diğer,INDUSTRY,Faz yok,249,32,9,208,0.8715,False
+2023,Diğer,NETWORK,Faz 1,1,0,0,1,1.0,True
+2023,Diğer,NETWORK,Faz 2,4,0,1,3,1.0,True
+2023,Diğer,NETWORK,Faz 3-4,1,0,0,1,1.0,True
+2023,Diğer,NETWORK,Faz yok,16,0,0,16,1.0,False
+2023,Diğer,OTHER,Faz 1,84,3,3,78,0.9643,False
+2023,Diğer,OTHER,Faz 2,81,1,6,74,0.9877,False
+2023,Diğer,OTHER,Faz 3-4,230,6,4,220,0.9739,False
+2023,Diğer,OTHER,Faz yok,2133,20,32,2081,0.9906,False
+2023,Diğer,OTHER_GOV,Faz 1,7,0,0,7,1.0,False
+2023,Diğer,OTHER_GOV,Faz 2,9,0,0,9,1.0,False
+2023,Diğer,OTHER_GOV,Faz 3-4,12,0,0,12,1.0,False
+2023,Diğer,OTHER_GOV,Faz yok,76,0,3,73,1.0,False
+2023,Türkiye merkezli,INDUSTRY,Faz yok,2,1,0,1,0.5,True
+2023,Türkiye merkezli,OTHER,Faz 1,1,0,0,1,1.0,True
+2023,Türkiye merkezli,OTHER,Faz 2,2,0,0,2,1.0,True
+2023,Türkiye merkezli,OTHER,Faz 3-4,12,0,0,12,1.0,False
+2023,Türkiye merkezli,OTHER,Faz yok,866,3,1,862,0.9965,False
+2023,Türkiye merkezli,OTHER_GOV,Faz 3-4,2,0,0,2,1.0,True
+2023,Türkiye merkezli,OTHER_GOV,Faz yok,35,1,0,34,0.9714,False

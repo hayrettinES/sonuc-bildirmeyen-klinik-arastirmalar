@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Sonuç bildirmeyen klinik araştırmalar: yıl, bölge, sponsor sınıfı ve faza göre özet (2008–2023)",
+  "description": "ClinicalTrials.gov'daki olgunlaşmış girişimsel çalışmaların (213.739) sonuç bildirme durumunun kayıt yılı, bölge (Türkiye/ABD/diğer), sponsor sınıfı ve faz grubuna göre sayımları. Kişi, kurum ya da tekil çalışma bilgisi içermez.",
+  "creator": {
+    "@type": "Person",
+    "name": "Hayrettin Efe Akpolat"
+  },
+  "datePublished": "2026-12-14",
+  "inLanguage": "tr",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isBasedOn": "https://clinicaltrials.gov/",
+  "temporalCoverage": "2008/2023",
+  "keywords": [
+    "klinik araştırma",
+    "sonuç bildirme",
+    "şeffaflık",
+    "SKA 3.b",
+    "Türkiye"
+  ],
+  "variableMeasured": [
+    "kayit_yili",
+    "bolge",
+    "sponsor_sinifi",
+    "faz_grubu",
+    "calisma_sayisi",
+    "sonuc_bildirilen",
+    "erken_sonlanan",
+    "sonucsuz_tamamlanan",
+    "kayboldu_orani",
+    "kucuk_hucre"
+  ],
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://github.com/hayrettinES/sonuc-bildirmeyen-klinik-arastirmalar/raw/main/acik_veri/kaybolan_calismalar_ozet.csv"
+  }
+}

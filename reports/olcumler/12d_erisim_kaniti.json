@@ -1,0 +1,18 @@
+{
+  "erisim": {
+    "dosya_sayisi": 614,
+    "toplam_bayt": 1826021137,
+    "toplam_gb": 1.826,
+    "kayit_sayisi": 613799,
+    "tekil_nct": 613799,
+    "api_toplam_ile_fark": 0,
+    "ozetlerin_ozeti_sha256": "07d4da453373da7b76bab1ae40f15de23e382410f40ae9a74db178aaeea39558",
+    "sure_sn": 1.92
+  },
+  "acik_veri": {
+    "satir": 945,
+    "toplam_calisma": 213739,
+    "dosya": "acik_veri/kaybolan_calismalar_ozet.csv",
+    "bayt": 50277
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "ornek_n": 4000,
+  "cihaz": "cuda",
+  "max_len": 384,
+  "gpu_toplu": 32,
+  "arrow_toplu": 256,
+  "calismalar": [
+    {
+      "bolum": 1,
+      "sure_sn": 23.86,
+      "satir_per_sn": 167.6
+    },
+    {
+      "bolum": 2,
+      "sure_sn": 22.8,
+      "satir_per_sn": 175.4
+    }
+  ],
+  "karsilastirma": {
+    "eslesen_satir": 4000,
+    "max_mutlak_fark": 0.000351,
+    "ort_mutlak_fark": 0.0,
+    "fark_1e3_alti_oran": 1.0,
+    "roc_auc_pandas_udf": 0.8185,
+    "roc_auc_adim9c": 0.8185
+  },
+  "not": "Farklar fp16 hesaplama ve toplu işlerdeki dolgu (padding) uzunluğunun değişmesinden kaynaklanır. Adım 9c tek süreçte 56.306 satırı 306 sn'de (~184 satır/sn) puanlamıştı. torch'u doğrudan Spark'ın Windows Python işçisinde yüklemek işçinin kapanmasına yol açtığı için model ayrı bir GPU sürecinde sunuldu.",
+  "toplam_sure_sn": 59.91
+}

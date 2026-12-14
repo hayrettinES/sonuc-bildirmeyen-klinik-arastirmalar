@@ -1,0 +1,106 @@
+== Physical Plan ==
+* HashAggregate (17)
++- Exchange (16)
+   +- * HashAggregate (15)
+      +- * HashAggregate (14)
+         +- * HashAggregate (13)
+            +- * Project (12)
+               +- * SortMergeJoin Inner (11)
+                  :- * Sort (5)
+                  :  +- Exchange (4)
+                  :     +- * Filter (3)
+                  :        +- * ColumnarToRow (2)
+                  :           +- Scan parquet  (1)
+                  +- * Sort (10)
+                     +- Exchange (9)
+                        +- * Filter (8)
+                           +- * ColumnarToRow (7)
+                              +- Scan parquet  (6)
+
+
+(1) Scan parquet 
+Output [2]: [nctId#1932, country#1933]
+Batched: true
+Location: InMemoryFileIndex [file:<proje>/data/olcek/p100_sites]
+PushedFilters: [IsNotNull(nctId)]
+ReadSchema: struct<nctId:string,country:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [nctId#1932, country#1933]
+
+(3) Filter [codegen id : 1]
+Input [2]: [nctId#1932, country#1933]
+Condition : isnotnull(nctId#1932)
+
+(4) Exchange
+Input [2]: [nctId#1932, country#1933]
+Arguments: hashpartitioning(nctId#1932, 200), ENSURE_REQUIREMENTS, [plan_id=625]
+
+(5) Sort [codegen id : 2]
+Input [2]: [nctId#1932, country#1933]
+Arguments: [nctId#1932 ASC NULLS FIRST], false, 0
+
+(6) Scan parquet 
+Output [2]: [nctId#1936, etiket#1937]
+Batched: true
+Location: InMemoryFileIndex [file:<proje>/data/olcek/p100_gold]
+PushedFilters: [IsNotNull(nctId)]
+ReadSchema: struct<nctId:string,etiket:int>
+
+(7) ColumnarToRow [codegen id : 3]
+Input [2]: [nctId#1936, etiket#1937]
+
+(8) Filter [codegen id : 3]
+Input [2]: [nctId#1936, etiket#1937]
+Condition : isnotnull(nctId#1936)
+
+(9) Exchange
+Input [2]: [nctId#1936, etiket#1937]
+Arguments: hashpartitioning(nctId#1936, 200), ENSURE_REQUIREMENTS, [plan_id=634]
+
+(10) Sort [codegen id : 4]
+Input [2]: [nctId#1936, etiket#1937]
+Arguments: [nctId#1936 ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin [codegen id : 5]
+Left keys [1]: [nctId#1932]
+Right keys [1]: [nctId#1936]
+Join type: Inner
+Join condition: None
+
+(12) Project [codegen id : 5]
+Output [3]: [nctId#1932, country#1933, etiket#1937]
+Input [4]: [nctId#1932, country#1933, nctId#1936, etiket#1937]
+
+(13) HashAggregate [codegen id : 5]
+Input [3]: [nctId#1932, country#1933, etiket#1937]
+Keys [2]: [country#1933, nctId#1932]
+Functions [1]: [partial_avg(etiket#1937)]
+Aggregate Attributes [1]: [avg(etiket#1937)#1949]
+Results [4]: [country#1933, nctId#1932, sum#1957, count#1958L]
+
+(14) HashAggregate [codegen id : 5]
+Input [4]: [country#1933, nctId#1932, sum#1957, count#1958L]
+Keys [2]: [country#1933, nctId#1932]
+Functions [1]: [merge_avg(etiket#1937)]
+Aggregate Attributes [1]: [avg(etiket#1937)#1949]
+Results [4]: [country#1933, nctId#1932, sum#1957, count#1958L]
+
+(15) HashAggregate [codegen id : 5]
+Input [4]: [country#1933, nctId#1932, sum#1957, count#1958L]
+Keys [1]: [country#1933]
+Functions [2]: [merge_avg(etiket#1937), partial_count(distinct nctId#1932)]
+Aggregate Attributes [2]: [avg(etiket#1937)#1949, count(nctId#1932)#1951L]
+Results [4]: [country#1933, sum#1957, count#1958L, count#1961L]
+
+(16) Exchange
+Input [4]: [country#1933, sum#1957, count#1958L, count#1961L]
+Arguments: hashpartitioning(country#1933, 200), ENSURE_REQUIREMENTS, [plan_id=645]
+
+(17) HashAggregate [codegen id : 6]
+Input [4]: [country#1933, sum#1957, count#1958L, count#1961L]
+Keys [1]: [country#1933]
+Functions [2]: [avg(etiket#1937), count(distinct nctId#1932)]
+Aggregate Attributes [2]: [avg(etiket#1937)#1949, count(nctId#1932)#1951L]
+Results [3]: [country#1933, count(nctId#1932)#1951L AS calisma#1948L, avg(etiket#1937)#1949 AS kayboldu_orani#1950]
+

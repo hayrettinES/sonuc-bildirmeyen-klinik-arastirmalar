@@ -1,0 +1,93 @@
+== Physical Plan ==
+AdaptiveSparkPlan (14)
++- HashAggregate (13)
+   +- Exchange (12)
+      +- HashAggregate (11)
+         +- HashAggregate (10)
+            +- Exchange (9)
+               +- HashAggregate (8)
+                  +- Project (7)
+                     +- BroadcastHashJoin Inner BuildRight (6)
+                        :- Filter (2)
+                        :  +- Scan parquet  (1)
+                        +- BroadcastExchange (5)
+                           +- Filter (4)
+                              +- Scan parquet  (3)
+
+
+(1) Scan parquet 
+Output [2]: [nctId#2142, country#2143]
+Batched: true
+Location: InMemoryFileIndex [file:<proje>/data/olcek/p100_sites]
+PushedFilters: [IsNotNull(nctId)]
+ReadSchema: struct<nctId:string,country:string>
+
+(2) Filter
+Input [2]: [nctId#2142, country#2143]
+Condition : isnotnull(nctId#2142)
+
+(3) Scan parquet 
+Output [2]: [nctId#2146, etiket#2147]
+Batched: true
+Location: InMemoryFileIndex [file:<proje>/data/olcek/p100_gold]
+PushedFilters: [IsNotNull(nctId)]
+ReadSchema: struct<nctId:string,etiket:int>
+
+(4) Filter
+Input [2]: [nctId#2146, etiket#2147]
+Condition : isnotnull(nctId#2146)
+
+(5) BroadcastExchange
+Input [2]: [nctId#2146, etiket#2147]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1279]
+
+(6) BroadcastHashJoin
+Left keys [1]: [nctId#2142]
+Right keys [1]: [nctId#2146]
+Join type: Inner
+Join condition: None
+
+(7) Project
+Output [3]: [nctId#2142, country#2143, etiket#2147]
+Input [4]: [nctId#2142, country#2143, nctId#2146, etiket#2147]
+
+(8) HashAggregate
+Input [3]: [nctId#2142, country#2143, etiket#2147]
+Keys [2]: [country#2143, nctId#2142]
+Functions [1]: [partial_avg(etiket#2147)]
+Aggregate Attributes [1]: [avg(etiket#2147)#2159]
+Results [4]: [country#2143, nctId#2142, sum#2167, count#2168L]
+
+(9) Exchange
+Input [4]: [country#2143, nctId#2142, sum#2167, count#2168L]
+Arguments: hashpartitioning(country#2143, nctId#2142, 16), ENSURE_REQUIREMENTS, [plan_id=1284]
+
+(10) HashAggregate
+Input [4]: [country#2143, nctId#2142, sum#2167, count#2168L]
+Keys [2]: [country#2143, nctId#2142]
+Functions [1]: [merge_avg(etiket#2147)]
+Aggregate Attributes [1]: [avg(etiket#2147)#2159]
+Results [4]: [country#2143, nctId#2142, sum#2167, count#2168L]
+
+(11) HashAggregate
+Input [4]: [country#2143, nctId#2142, sum#2167, count#2168L]
+Keys [1]: [country#2143]
+Functions [2]: [merge_avg(etiket#2147), partial_count(distinct nctId#2142)]
+Aggregate Attributes [2]: [avg(etiket#2147)#2159, count(nctId#2142)#2161L]
+Results [4]: [country#2143, sum#2167, count#2168L, count#2171L]
+
+(12) Exchange
+Input [4]: [country#2143, sum#2167, count#2168L, count#2171L]
+Arguments: hashpartitioning(country#2143, 16), ENSURE_REQUIREMENTS, [plan_id=1288]
+
+(13) HashAggregate
+Input [4]: [country#2143, sum#2167, count#2168L, count#2171L]
+Keys [1]: [country#2143]
+Functions [2]: [avg(etiket#2147), count(distinct nctId#2142)]
+Aggregate Attributes [2]: [avg(etiket#2147)#2159, count(nctId#2142)#2161L]
+Results [3]: [country#2143, count(nctId#2142)#2161L AS calisma#2158L, avg(etiket#2147)#2159 AS kayboldu_orani#2160]
+
+(14) AdaptiveSparkPlan
+Output [3]: [country#2143, calisma#2158L, kayboldu_orani#2160]
+Arguments: isFinalPlan=false
+

@@ -1,0 +1,97 @@
+{
+  "is_yuku": "silver_sites ⨝ gold_features -> ülke başına tekil çalışma ve kaybolma oranı",
+  "tekrar": 3,
+  "temel": {
+    "sureler_sn": [
+      3.693,
+      3.687,
+      3.686
+    ],
+    "ortanca_sn": 3.687,
+    "birlestirme": "SortMergeJoin"
+  },
+  "iyilestirilmis": {
+    "sureler_sn": [
+      0.736,
+      0.512,
+      0.569
+    ],
+    "ortanca_sn": 0.569,
+    "birlestirme": "BroadcastHashJoin"
+  },
+  "hizlanma_kat": 6.48,
+  "olcek_merdiveni": [
+    {
+      "oran_yuzde": 1,
+      "merkez_satiri": 36609,
+      "spark": {
+        "sureler_sn": [
+          0.24,
+          0.222,
+          0.224
+        ],
+        "ortanca_sn": 0.224
+      },
+      "pandas": {
+        "sureler_sn": [
+          0.013,
+          0.013,
+          0.013
+        ],
+        "ortanca_sn": 0.013
+      },
+      "sonuclar_ayni": true
+    },
+    {
+      "oran_yuzde": 10,
+      "merkez_satiri": 354201,
+      "spark": {
+        "sureler_sn": [
+          0.243,
+          0.245,
+          0.253
+        ],
+        "ortanca_sn": 0.245
+      },
+      "pandas": {
+        "sureler_sn": [
+          0.052,
+          0.054,
+          0.053
+        ],
+        "ortanca_sn": 0.053
+      },
+      "sonuclar_ayni": true
+    },
+    {
+      "oran_yuzde": 100,
+      "merkez_satiri": 3569750,
+      "spark": {
+        "sureler_sn": [
+          0.641,
+          0.687,
+          0.694
+        ],
+        "ortanca_sn": 0.687
+      },
+      "pandas": {
+        "sureler_sn": [
+          1.138,
+          1.255,
+          1.124
+        ],
+        "ortanca_sn": 1.138
+      },
+      "sonuclar_ayni": true
+    }
+  ],
+  "spark_ui": {
+    "spark_ui_adresi": "http://localhost:4040",
+    "uygulama_id": "local-1797247948857",
+    "is_sayisi": 157,
+    "asama_sayisi": 238,
+    "toplam_shuffle_okuma_mb": 134.4,
+    "toplam_girdi_mb": 156.3
+  },
+  "olay_gunlugu_dizini": "data/spark_olaylar"
+}

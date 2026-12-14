@@ -15,3 +15,5 @@ derby.log
 durum/*.log
 data/titck/*.pdf
 .env
+data/olcek/
+data/spark_olaylar/

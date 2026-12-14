@@ -116,11 +116,11 @@ pip install torch --index-url https://download.pytorch.org/whl/cu124
 ```
 
 <details>
-<summary><b>Sonuçları baştan üretmek</b> (yaklaşık 3 saat)</summary>
+<summary><b>Sonuçları baştan üretmek</b> (yaklaşık 3,5 saat)</summary>
 
 <br>
 
-Veri ve modeller boyutları nedeniyle depoda yok. `scripts/` içindeki betikleri numara sırasıyla çalıştırın. Aynı anda birden fazla Spark betiği çalıştırmayın.
+Veri ve modeller boyutları nedeniyle depoda yok. Tüm adımları tek komutla çalıştırmak için `python calistir.py` (seçili adımlar: `python calistir.py 6 7 12a`). Betikler sırayla çalışır; aynı anda birden fazla Spark betiği çalıştırmayın.
 
 | Adım | Betikler | Ne yapar? | Süre |
 | :---: | :--- | :--- | :--- |
@@ -129,13 +129,14 @@ Veri ve modeller boyutları nedeniyle depoda yok. `scripts/` içindeki betikleri
 | 2 | `02a`–`02c` | Bronze ve Silver tabloları | 5 dk |
 | 3 | `03a`–`03d` | Gold tablo ve sızıntı denetimi | 3 dk |
 | 4 | `04a`, `04b` | Betimsel analiz ve HyperLogLog | 2 dk |
-| 5 | `05a`, `05b` | Kurum eşleştirme | 6 dk |
+| 5 | `05a`, `05b` | Kurum eşleştirme | 29 dk |
 | 6 | `06a` | MLlib modelleri | 24 dk |
 | 7 | `07a` | Endüstri iddiası | 1 dk |
 | 8 | `08a`–`08c` | Türkiye, Europe PMC ve TİTCK | 29 dk |
 | 9 | `09a`–`09d` | TF-IDF, PubMedBERT ve füzyon | 88 dk |
 | 10 | `10a`, `10b` | Demo verisi ve testi | 2 dk |
 | 11 | `11a`–`11c` | Rapor, sunum ve tutarlılık denetimi | 15 sn |
+| 12 | `12a`–`12e` | Kalite kuralları ve karantina, hata enjeksiyonu, MERGE ile idempotentlik, ölçek merdiveni, PubMedBERT'in `pandas_udf` ile çalıştırılması, SHA-256 ve açık veri | 5 dk |
 
 Adım 10'dan önce, Adım 6'nın `models/` altına kaydettiği GBT modelini `models/s2_gbt_pipeline` adıyla kopyalayın.
 
@@ -151,6 +152,9 @@ Adım 10'dan önce, Adım 6'nın `models/` altına kaydettiği GBT modelini `mod
 | [`reports/figures/`](reports/figures) | 21 grafik |
 | [`durum/`](durum) | Her adımın ayrıntılı sonuçları |
 | [`data/`](data) | Elle etiketlenen küçük örneklemler ve TİTCK özeti |
+| [`reports/olcumler/`](reports/olcumler) | Adım 12 ölçümleri: kalite kuralları, ölçek merdiveni, `explain()` planları, SHA-256 listesi |
+| [`acik_veri/`](acik_veri) | Toplulaştırılmış açık veri seti (CC BY 4.0) ve DCAT / schema.org metaverisi |
+| [`MODEL_KARTI.md`](MODEL_KARTI.md) · [`GUNLUK.md`](GUNLUK.md) | Model kartı ve çalışma günlüğü |
 
 ## Etik ve sınırlılıklar
 

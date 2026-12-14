@@ -1,0 +1,198 @@
+{
+  "kurallar": [
+    {
+      "kod": "R01",
+      "duzey": "hata",
+      "aciklama": "nctId boş değil ve NCT + 8 rakam biçiminde",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R02",
+      "duzey": "hata",
+      "aciklama": "nctId tekil (tekrarın ilk kaydı tutulur)",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R03",
+      "duzey": "hata",
+      "aciklama": "overallStatus izinli değerlerden biri",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R04",
+      "duzey": "hata",
+      "aciklama": "studyType izinli değerlerden biri",
+      "ihlal_satir": 990
+    },
+    {
+      "kod": "R05",
+      "duzey": "hata",
+      "aciklama": "İlk kayıt tarihi dolu ve tarihe çevrilebilir",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R06",
+      "duzey": "hata",
+      "aciklama": "İlk kayıt tarihi veri tarihinden sonra değil",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R07",
+      "duzey": "hata",
+      "aciklama": "kayit_yili, ilk kayıt tarihinin yılıyla aynı",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R08",
+      "duzey": "hata",
+      "aciklama": "Ham başlangıç tarihi varsa tarihe çevrilebilir",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R09",
+      "duzey": "hata",
+      "aciklama": "Ham birincil tamamlanma tarihi varsa tarihe çevrilebilir",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R10",
+      "duzey": "hata",
+      "aciklama": "Katılımcı sayısı negatif değil ve 10 milyonu aşmıyor",
+      "ihlal_satir": 50
+    },
+    {
+      "kod": "R11",
+      "duzey": "hata",
+      "aciklama": "En küçük yaş en büyük yaştan büyük değil",
+      "ihlal_satir": 1
+    },
+    {
+      "kod": "R12",
+      "duzey": "hata",
+      "aciklama": "Sonuç bayrağı varsa sonuç yayın tarihi de var",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R13",
+      "duzey": "uyari",
+      "aciklama": "Birincil tamamlanma, başlangıçtan önce değil",
+      "ihlal_satir": 1
+    },
+    {
+      "kod": "R14",
+      "duzey": "uyari",
+      "aciklama": "Ülke sayısı merkez sayısını aşmıyor",
+      "ihlal_satir": 0
+    },
+    {
+      "kod": "R15",
+      "duzey": "uyari",
+      "aciklama": "lead_sponsor_class izinli değerlerden biri",
+      "ihlal_satir": 990
+    },
+    {
+      "kod": "R16",
+      "duzey": "uyari",
+      "aciklama": "has_tr_site, merkez tablosundaki Türkiye kaydıyla tutarlı",
+      "ihlal_satir": 0
+    }
+  ],
+  "karantina": {
+    "toplam_satir": 613799,
+    "karantinaya_alinan": 1041,
+    "temiz_satir": 612758,
+    "karantina_orani_yuzde": 0.1696,
+    "uyarili_satir": 991,
+    "sure_sn": 20.08
+  },
+  "hata_enjeksiyonu": [
+    {
+      "hata": "E1 tekrarlı kayıt (aynı nctId ikinci kez)",
+      "kural": "R02",
+      "enjekte_edilen": 208,
+      "taban_ihlal": 0,
+      "enjeksiyon_sonrasi_ihlal": 208,
+      "yakalanan": 208,
+      "yakalandi": true
+    },
+    {
+      "hata": "E2 bozuk nctId",
+      "kural": "R01",
+      "enjekte_edilen": 220,
+      "taban_ihlal": 0,
+      "enjeksiyon_sonrasi_ihlal": 220,
+      "yakalanan": 220,
+      "yakalandi": true
+    },
+    {
+      "hata": "E3 geçersiz durum değeri",
+      "kural": "R03",
+      "enjekte_edilen": 201,
+      "taban_ihlal": 0,
+      "enjeksiyon_sonrasi_ihlal": 201,
+      "yakalanan": 201,
+      "yakalandi": true
+    },
+    {
+      "hata": "E4 negatif katılımcı sayısı",
+      "kural": "R10",
+      "enjekte_edilen": 205,
+      "taban_ihlal": 2,
+      "enjeksiyon_sonrasi_ihlal": 207,
+      "yakalanan": 205,
+      "yakalandi": true
+    },
+    {
+      "hata": "E5 gelecekteki kayıt tarihi",
+      "kural": "R06",
+      "enjekte_edilen": 206,
+      "taban_ihlal": 0,
+      "enjeksiyon_sonrasi_ihlal": 206,
+      "yakalanan": 206,
+      "yakalandi": true
+    },
+    {
+      "hata": "E6 sonuç bayrağı var, sonuç tarihi yok",
+      "kural": "R12",
+      "enjekte_edilen": 186,
+      "taban_ihlal": 0,
+      "enjeksiyon_sonrasi_ihlal": 186,
+      "yakalanan": 186,
+      "yakalandi": true
+    }
+  ],
+  "idempotentlik": {
+    "adimlar": [
+      {
+        "adim": "1. yükleme: kaynağın yarısı",
+        "surum": 1,
+        "sure_sn": 5.06,
+        "eklenen": 307630,
+        "guncellenen": 0,
+        "kaynak_satir": 307630
+      },
+      {
+        "adim": "2. yükleme: kaynağın tamamı",
+        "surum": 2,
+        "sure_sn": 13.97,
+        "eklenen": 306169,
+        "guncellenen": 0,
+        "kaynak_satir": 613799
+      },
+      {
+        "adim": "3. yükleme: aynı kaynak tekrar",
+        "surum": 3,
+        "sure_sn": 14.69,
+        "eklenen": 0,
+        "guncellenen": 0,
+        "kaynak_satir": 613799
+      }
+    ],
+    "kaynak_satir": 613799,
+    "hedef_satir": 613799,
+    "kaynak_ozet": -42267705037538015371,
+    "hedef_ozet": -42267705037538015371,
+    "ozetler_ayni": true
+  },
+  "toplam_sure_sn": 74.59
+}
